@@ -1,0 +1,18 @@
+{
+  "name": "crease-to-cap",
+  "version": "1.0.4",
+  "private": true,
+  "description": "Crease to Cap: time your shots, build your career, and earn your national cap.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"console.log('Static site ready')\"",
+    "lint": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

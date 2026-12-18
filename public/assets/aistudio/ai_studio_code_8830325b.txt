@@ -1,0 +1,181 @@
+# Crease to Cap — Master Upgrade & Redesign Plan
+
+> **Scope:** Full-length Quick Play formats (`T10`, `The Hundred`, `T20`, `ODI`), 3-step Quick Match setup wizard, unlimited Career Mode matches, real player names (`V Kohli` / `B Azam` format), **The Hundred** league & 8 franchises, WCC3-inspired Bento Hub menu redesign, and 100% **Crease to Cap** branding.
+>
+> **Architecture Note:** `index.html` loads `src/*.js` sequentially as globals under `TC.*` (without a bundler). Keep script load order intact in `index.html`, and keep internal runtime/bridge identifiers (such as `TC.*` or `TonkNative` if required by the Android shell) safe while replacing all visible branding.
+
+---
+
+## Goals Checklist
+
+1. **Remove the 3-Match Limit in Career Mode** — Allow unlimited consecutive Career matches with no ticket lockouts.
+2. **Replace All Makeshift Names with Real Player Names** — Update Men's Nations, Franchises, Women's, and The Greats; use `FirstInitial Surname` (`V Kohli`, `B Azam`) where full names aren't sourced or for compact HUD display.
+3. **Add The Hundred League & Its 8 Teams** — Add all 8 Men's & Women's franchises, kits, crests, English/Welsh grounds, and the 100-ball league competition.
+4. **Full-Length Quick Play Games** — Support full-length `T10`, `The Hundred`, `T20`, and `ODI` matches while preserving the existing side picker.
+5. **WCC3-Style Bento Menu Redesign** — Replace the stacked title screen with a high-contrast 2-row bento dashboard showing Quick Match, Career Mode, Manager Mode, Tournaments, Women's & Nets, and Squad/Shop tiles.
+6. **100% "Crease to Cap" Branding Everywhere** — Remove all visible `Tonk!` / `Tonk! Cricket` references across pages, graphics, share cards, metadata, and strings.
+7. **Multi-Step Quick Match Setup Wizard (3 Steps)** — Split Quick Match setup into Step 1 (Teams & Format), Step 2 (Stadium & Environment), and Step 3 (Match Options & Lineups).
+
+---
+
+## Phase 1: 100% "Crease to Cap" Branding & Unlimited Career Mode
+
+### 1A. Branding Sweep (Goals #6)
+**Objective:** Ensure zero user-facing occurrences of `Tonk!` or `Tonk! Cricket` appear anywhere in the app, share cards, notifications, or metadata.
+
+* **Audit & Update:**
+  * `vendor/fonts/fonts.css` — Update the header comment (`Tonk! Cricket` → `Crease to Cap`).
+  * `index.html` & `manifest.webmanifest` — Verify `<title>`, `<meta name="description">`, `name`, `short_name`, and boot-splash SVG (`CREASE` / `TO CAP`) contain no `Tonk!` strings.
+  * `src/*.js` — Search case-insensitively for `tonk` across all scripts, especially:
+    * `src/ui.js` (credits, title/menu text, dialogs)
+    * `src/bugreport.js` (report headers/text)
+    * `src/pro-goals.js`, `src/week-card.js`, `src/team-photo.js`, `src/share-xi.js` (share card titles & watermarks)
+    * `src/pro-stories.js`, `src/pro-feed.js`, `src/manager-data.js`, `src/commentary.js` (social handles, hashtags, news copy)
+    * `src/notify.js`, `src/store.js`, `src/lang.js` (notifications, store labels, Hindi translations)
+  * *(Safety)* Keep internal JS bridge keys (`TonkNative` in `src/web-shim.js` if Android WebView binds to that name) intact unless the native wrapper is also updated.
+
+### 1B. Remove the 3-Match Career Limit (Goal #1)
+**Objective:** Players can continue playing Career Mode matches indefinitely with no ticket cap or ad/purchase gate between matches.
+
+* **Target Files:** `src/store.js` (`TC.Store`), `src/remote-config.js` (`TC.Remote`), `src/ui-store.js` (`TC.StoreUI`), `src/pro-career.js`, `src/pro-flow.js`, `src/manager-flow.js`, `src/ui-pro.js`, `src/ui-manager.js`, `src/saves.js`, `styles-store.css`, `styles-pro-premium.css`.
+* **Changes:**
+  1. Remove or bypass the 3-match ticket limit in `TC.Store` / `TC.Remote` so career match availability always evaluates to unlimited.
+  2. Disable ticket deduction calls on career match start/completion in `src/pro-flow.js`, `src/pro-career.js`, and `src/manager-flow.js`.
+  3. Hide/suppress ticket-stub UI elements (`.st-tix`, `.st-stubs`, `.pui-tixnote`, `.pui-startnote-tix`) and the match-ticket gate modal (`.st-card--gate`) on Pro Hub, Manager Hub, and Pre-Match screens.
+  4. Ensure existing saves loaded via `src/saves.js` that were previously blocked at 3 matches unlock immediately.
+
+---
+
+## Phase 2: Real Player Names & The Hundred Franchises
+
+### 2A. Replace Makeshift Player Names (Goal #2)
+**Objective:** Replace all parody/makeshift names (e.g., *Faraway* → `S Farhan` / `Sahibzada Farhan`, *Fakhar Sixer* → `F Zaman` / `Fakhar Zaman`) across **Men's Nations**, **Franchises**, **Women's**, and **The Greats**, keeping skills, roles, batting/bowling hands, and appearance attributes close to real-world counterparts within existing game limits.
+
+* **Naming Standard:**
+  * Use full real names where schema & UI width allow, or **`FirstInitial Surname`** format (`V Kohli`, `B Azam`, `S Farhan`, `F Zaman`, `J Buttler`, `S Mandhana`, `E Perry`) as the standard fallback and compact scoreboard label.
+  * Disambiguate teammates with matching surnames (e.g., `S Curran` / `T Curran`, `M Marsh` / `S Marsh`).
+  * Ensure compatibility with `.tc-fit`, `.hb-nm-f`, and `.hb-nm-s` (`styles-scorebug.css`, `styles-pro.css`) so names never clip on mobile HUDs or scorecards.
+* **Target Files:**
+  * `src/real-data.js` (Men's Nations, Men's Franchises, All-Time Greats)
+  * `src/real-data-w.js` (`TC.RealData.women` — Women's Nations & Women's Franchises)
+  * `src/play-sides.js` (`TC.PlaySides` — Quick Play pools)
+  * `src/famous-sides.js` (`TC.FamousSides` — featured rivalries)
+  * `src/manager-legends.js` & `src/manager-history.js` (All-Time XIs & honours boards)
+  * `src/name-guard.js` (`TC.NameGuard` — ensure local roster names are not blocked/masked during match play or local record-book display)
+  * `src/pro-stories.js`, `src/commentary.js`, `src/pro-tales.js` (remove any leftover parody name references)
+
+### 2B. Add The Hundred League & Its 8 Teams (Goal #3)
+**Objective:** Add all 8 Men's and Women's teams from **The Hundred** (using current 2026 franchise identities) to Quick Play Franchises and as a playable Career franchise league.
+
+* **The 8 Franchises, Home Grounds & Sample Key Players:**
+  1. **Birmingham Phoenix** *(Edgbaston, Birmingham)*
+     * **Men:** `J Bethell`, `R Ahmed`, `D Ferreira`, `M Owen`, `S Mahmood`, `W Smeed`, `J Clarke`, `M Rahman`
+     * **Women:** `E Perry`, `A Capsey`, `T Beaumont`, `L Filer`, `A King`, `L Smith`, `E Lamb`, `D Perrin`, `F Sana`
+  2. **London Spirit** *(Lord's, London)*
+     * **Men:** `L Livingstone`, `J Bairstow`, `D Brevis`, `L Pretorius`, `J Overton`, `D Willey`, `A Milne`, `J Coles`
+     * **Women:** `C Dean`, `M Kapp`, `G Harris`, `D Dottin`, `A Jones`, `N de Klerk`, `M Gaur`, `S Kalis`
+  3. **Manchester Super Giants** *(Old Trafford, Manchester)*
+     * **Men:** `A Markram`, `J Buttler`, `T Seifert`, `H Klaasen`, `G Atkinson`, `J Tongue`, `N Ahmad`, `L Dawson`
+     * **Women:** `M Lanning`, `S Mandhana`, `S Ecclestone`, `R Ghosh`, `K Bryce`, `M Brown`, `M Villiers`, `P Scholfield`
+  4. **MI London** *(The Oval, London)*
+     * **Men:** `S Curran`, `W Jacks`, `N Pooran`, `R Khan`, `T Boult`, `S Rutherford`, `J Vince`, `O Pope`, `T Curran`
+     * **Women:** `H Matthews`, `A Kerr`, `D Wyatt-Hodge`, `H Armitage`, `C Henry`, `N Carey`, `A Davidson-Richards`, `T Norris`
+  5. **Southern Brave** *(Rose Bowl, Southampton)*
+     * **Men:** `J Archer`, `A Rashid`, `J Smith`, `D Miller`, `T Stubbs`, `M Stoinis`, `C Jordan`, `M Ali`, `L Wood`
+     * **Women:** `L Wolvaardt`, `L Bell`, `M Bouchier`, `J Rodrigues`, `S Molineux`, `L Lee`, `S Glenn`, `I Wong`
+  6. **SunRisers Leeds** *(Headingley, Leeds)*
+     * **Men:** `H Brook`, `M Marsh`, `R Rickelton`, `Z Crawley`, `B Carse`, `N Ellis`, `A Ahmed`, `M Potts`, `D Lawrence`
+     * **Women:** `A Sutherland`, `P Litchfield`, `D Sharma`, `J Jonassen`, `K Cross`, `D Gibson`, `B Smith`, `L Winfield-Hill`
+  7. **Trent Rockets** *(Trent Bridge, Nottingham)*
+     * **Men:** `B Duckett`, `F Allen`, `T David`, `M Santner`, `M Henry`, `M Amir`, `T Banton`, `S Billings`, `L Gregory`
+     * **Women:** `N Sciver-Brunt`, `B Mooney`, `A Gardner`, `S Dunkley`, `K Garth`, `B Heath`, `G Adams`, `S Bates`, `K Levick`
+  8. **Welsh Fire** *(Sophia Gardens, Cardiff)*
+     * **Men:** `P Salt`, `J Root`, `R Ravindra`, `M Jansen`, `M Short`, `L Ferguson`, `J Cox`, `C Woakes`, `T Kohler-Cadmore`
+     * **Women:** `S Devine`, `G Wareham`, `G Voll`, `H Graham`, `S Bryce`, `F Kemp`, `F Morris`, `S Smale`
+
+* **Target Files & Integration:**
+  * `src/real-data.js` & `src/real-data-w.js` — Full 14–15 player Men's and Women's squads for all 8 franchises.
+  * `src/kits.js` (`TC.Kits`) & `src/crests.js` (`TC.Crests`) — Primary/clash kits and SVG crests for each team.
+  * `src/ground-homes.js` (`TC.GroundHomes`) & `src/venues*.js` — Map each team to its English/Welsh venue.
+  * `src/pro-leagues.js` (`TC.ProLeagues`), `src/league-world.js` (`TC.LeagueWorld`), `src/pro-calendar.js`, `src/draft-night.js` — Register **The Hundred** (8-team round-robin + Top-3 Eliminator/Final playoffs) in the July–August calendar slot, with draft/auction and league table (`src/ui-league-tables.js`) support.
+  * `src/play-sides.js` (`TC.PlaySides`) — Include all 8 teams under Quick Play's Franchises filter.
+
+---
+
+## Phase 3: Full-Length Quick Play Formats & 100-Ball Rules Engine (Goal #4)
+
+**Objective:** Enable full-length matches in Quick Play across **T10**, **The Hundred**, **T20**, and **ODI**, with authentic 100-ball mechanics for The Hundred.
+
+* **Target Files:** `src/match.js`, `src/sim.js`, `src/fielding.js`, `src/over-plans.js`, `src/board.js`, `src/ui-board.js`, `src/win-predictor.js`, `src/rain.js`, `src/commentary.js`, `src/qp-match.js`, `src/modes.js`, `styles-scorebug.css`.
+* **Match Rules by Format:**
+  * **T10:** 10 overs (60 balls) per innings, 2-over Powerplay, max 2 overs/bowler.
+  * **The Hundred:**
+    * **100 legal balls** per innings.
+    * Bowlers deliver **5-ball sets** (optional 10 consecutive balls = two 5-ball sets; ends change every 10 legal balls).
+    * **Max 20 balls** per bowler (4 sets of 5).
+    * **25-ball Powerplay** (max 2 fielders outside the inner circle in `src/fielding.js` / `src/manager-fields.js`).
+    * Scoreboard/HUD (`src/board.js`, `src/ui-board.js`, `styles-scorebug.css`) shows ball-based progress (`42 / 100 B` / `58 BALLS LEFT`) and 5-dot set indicators (`.hbw-dots`, `.hud-chips`).
+    * Commentary (`src/commentary.js`) and win/rain predictors (`src/win-predictor.js`, `src/rain.js`) adapted for 100-ball pacing.
+  * **T20:** 20 overs (120 balls) per innings, 6-over Powerplay, max 4 overs/bowler.
+  * **ODI:** 50 overs (300 balls) per innings, standard ODI Powerplay & 10-over bowler limit.
+* **Full-Length Flow:** Ensure Quick Play plays complete 2-innings matches (with existing innings-break cards, Match Centre / sim-to-end options if toggled, and full post-match scorecards).
+
+---
+
+## Phase 4: 3-Step Quick Match Setup Wizard (Goal #7)
+
+**Objective:** Replace the single long Quick Match setup page with a clear **3-step wizard** featuring a top stepper bar (`1. TEAMS & FORMAT` → `2. STADIUM` → `3. OPTIONS`).
+
+* **Target Files:** `src/qp-match.js` (`TC.QPMatch`), `src/ui-modes.js` (`TC.ModesUI`), `src/quick-pick.js`, `src/share-xi.js`, `src/grounds.js`, `src/pitch.js`, `styles-qpmatch.css`, `styles-modes.css`.
+* **Step Breakdown:**
+  1. **Step 1 — Format & Teams:**
+     * Format selector cards (`.md-qm-fmts`): **T10**, **THE HUNDRED**, **T20**, **ODI**.
+     * **Your Side** & **Opponent** pickers (`.md-qm-sides` → `.md-qp-pick` modal with search + Men's Nations, Franchises incl. The Hundred, Women's, and The Greats) + quick swap button.
+     * CTA: `NEXT: STADIUM →`
+  2. **Step 2 — Stadium & Environment:**
+     * Ground picker (defaulting to the home side's real stadium) + ground preview (`.md-gp`).
+     * Time of day (`DAY`, `DUSK`, `NIGHT`) & Pitch / Weather conditions (`src/pitch.js`).
+     * CTAs: `← BACK` and `NEXT: OPTIONS →`
+  3. **Step 3 — Match Options & Lineups:**
+     * Difficulty selector (`.dpick`: `ROOKIE`, `CLUB`, `PRO`, `BRUTAL`).
+     * Toss / Innings choice (`TOSS`, `BAT FIRST`, `BOWL FIRST`, plus full-match vs bat-only option if enabled).
+     * **Batting Order** (`src/quick-pick.js` `.qk-row`), **Your XI / Kit** (`src/share-xi.js` `.md-xi`), and format toggles (e.g., Impact Player / Super Over).
+     * Full match summary + CTAs: `← BACK` and **`PLAY MATCH`**.
+* **UX Polish:** Tapping completed steps in the top stepper jumps back directly; persist last selections for quick replay.
+
+---
+
+## Phase 5: WCC3-Style Bento Menu Redesign (Goal #5)
+
+**Objective:** Redesign `.tc-screen--title` (`src/ui.js`, `styles.css`, `styles-front.css`, `styles-tablet.css`, `styles-desktop.css`) into a clean 2-row bento dashboard modeled after the WCC3 menu layout, styled with **Crease to Cap** branding.
+
+* **Top Header Bar:**
+  * Left: Compact **Crease to Cap** badge logo.
+  * Center-Left: Player Profile chip (avatar + active name, opens Profile/Locker).
+  * Right: Coins chip (`.cn-chip`), Stump Shop / Store button, Inbox/News icon (with unread badge), and Settings/Menu button.
+* **Center Bento Grid (All Modes Unlocked — Zero Lock Icons):**
+  * **Row 1:**
+    * **Tournaments & Leagues** card (World Cup, Series Builder, The Hundred & Franchise Leagues)
+    * **Quick Match** hero card (Batsman art + `T10 · THE HUNDRED · T20 · ODI` → opens 3-Step Quick Match Wizard)
+    * **Career Mode (`PRO CAREER`)** card (active Pro card/OVR/level or `START CAREER` → opens `TC.ProUI`)
+    * **Manager Mode** card (club crest/trophy → opens `TC.ManagerUI`)
+  * **Row 2:**
+    * **Women's Cricket & Practice** card (Women's Quick Match, Nets 2.0, Gully/Backyard)
+    * **My Squad / Locker & Kit Hub** card (equipped Bat/Helmet/Stumps preview + `MY LOCKER` / `STUMP SHOP` / `RECORD BOOK` quick actions)
+    * **Daily / Weekly Scenario** card (`DAILY TRIAL` / `THIS WEEK` + streak counter)
+* **Bottom Utility Dock:**
+  * Daily Missions / Streak progress pips on the left; icon shortcuts (`HOME`, `RECORD BOOK`, `SHOT BOOK`, `LEADERBOARDS`, `NEWS`, `HOW TO PLAY`) along the bottom; Share/Shop pill on the right.
+* **Responsiveness:**
+  * Full 2-row bento layout on landscape phones, tablets, and desktop (`styles-tablet.css`, `styles-desktop.css`).
+  * Clean 2-column scrollable bento grid with sticky header & bottom dock on portrait phones, tested with Large Text (`html.tc-lt`).
+
+---
+
+## Phase 6: Verification Checklist
+
+- [ ] **Branding:** Global search for `tonk` across `index.html`, `manifest.webmanifest`, CSS, and visible `src/*.js` strings returns zero user-facing matches.
+- [ ] **Career Mode:** Play/sim more than 5 consecutive matches across seasons in Pro Career & Manager Career with zero ticket-stub limits or paywall prompts.
+- [ ] **Real Rosters:** Verify Men's Nations, Franchises, Women's, and The Greats display real names (or `V Kohli` / `B Azam` format) cleanly across team pickers, `.hb-sub` scorebugs, and `.sbd-tbl` / `.pui-table` scorecards in normal & `tc-lt` modes.
+- [ ] **The Hundred:** Verify all 8 franchises (with 2026 names, crests, kits, home grounds) work in Quick Play and complete a full Hundred season (round-robin + Eliminator + Final) in Career Mode.
+- [ ] **Quick Play Formats & Wizard:** Complete the 3-step wizard and play/sim full-length matches in **T10**, **The Hundred** (100 balls, 5-ball sets, 25-ball powerplay, 20-ball bowler max), **T20**, and **ODI**.
+- [ ] **Menu UI:** Verify the WCC3-style bento menu in portrait mobile, landscape mobile, tablet, and desktop viewports with all buttons `>= 48px` and zero overflow.

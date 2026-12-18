@@ -1,0 +1,113 @@
+/* Desktop Controls Quick-Bar & Shortcuts Modal (only shown on fine-pointer desktops or when installable) */
+.ctc-desktop-bar {
+  position: fixed;
+  bottom: 10px;
+  left: 12px;
+  z-index: 95;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+html.tc-desktop .ctc-desktop-bar {
+  display: flex;
+}
+.ctc-bar-btn {
+  appearance: none;
+  border: 2px solid #0E1210;
+  background: rgba(11, 23, 51, 0.86);
+  color: #F4ECD8;
+  font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #0E1210;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+.ctc-bar-btn:hover {
+  background: #1E3563;
+  transform: translateY(-1px);
+}
+.ctc-bar-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.ctc-bar-btn--accent {
+  background: #C8F03C;
+  color: #0E1210;
+}
+.ctc-bar-btn--accent:hover {
+  background: #D9FF54;
+}
+
+.ctc-keys-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(7, 16, 31, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ctc-keys-card {
+  width: min(440px, 100%);
+  background: #14264A;
+  color: #F4ECD8;
+  border: 3px solid #0E1210;
+  border-radius: 14px;
+  box-shadow: 0 8px 0 #0E1210, 0 18px 40px rgba(0, 0, 0, 0.5);
+  padding: 16px 18px;
+  font-family: "Barlow", Arial, sans-serif;
+}
+.ctc-keys-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  color: #C8F03C;
+}
+.ctc-keys-x {
+  appearance: none;
+  border: 2px solid #0E1210;
+  background: #B81E2A;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ctc-keys-grid {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.ctc-keys-grid > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background: rgba(11, 23, 51, 0.65);
+  border-radius: 8px;
+}
+.ctc-keys-grid kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid #0E1210;
+  background: #F4ECD8;
+  color: #0E1210;
+  font-family: "Barlow Condensed", monospace;
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: 0 2px 0 #0E1210;
+}

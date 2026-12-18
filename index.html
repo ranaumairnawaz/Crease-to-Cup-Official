@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>window.TC_RELEASE=1;(function(){try{var l=window.location,q=l.search,qa=["debug","mgrUnlock","mgrShow","mgrCentre","mgrSeed","mgrWatch","mgrSim","mgrTac","mgrBowl","storeMock","pgsMock","women","perflab"];if(!q)return;var keep=q.slice(1).split("&").filter(function(kv){var k=kv.split("=")[0];try{k=decodeURIComponent(k)}catch(e){}return !!kv&&qa.indexOf(k)<0});var s=keep.length?"?"+keep.join("&"):"";if(s!==q&&window.history&&history.replaceState)history.replaceState(null,"",l.pathname+s+l.hash)}catch(e){}})();</script><!-- Money (1.4): a release build (tools/build.mjs; --qa leaves this out) -->
+  <meta charset="utf-8">
+  <title>Crease to Cap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#14264A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Crease to Cap: time your shots, build your career, and earn your national cap.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+  <!-- non-blocking: a slow/offline font CDN must never hold up the game scripts (fallback stacks in styles.css) -->
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="preload" href="vendor/fonts/barlow-condensed-700-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/lilita-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-career.css">
+  <link rel="stylesheet" href="styles-pro.css">
+  <link rel="stylesheet" href="styles-bowl.css">
+  <link rel="stylesheet" href="styles-set-field-button.css"><!-- REAL-FIELDS (11 Dec): SET · FIELD, the one button that sets a field (TC.SetFieldButton) -->
+  <link rel="stylesheet" href="styles-catch.css">
+  <link rel="stylesheet" href="styles-manual-run.css"><!-- MANUAL RUNNING (11 Dec): RUN and SEND BACK -->
+  <link rel="stylesheet" href="styles-runout.css"><!-- FIELDING (1.3.9): the run-out mini-game (TC.RunOutMode) -->
+  <link rel="stylesheet" href="styles-broadcast.css"><!-- C-match (Update 1.3): the broadcast layer -->
+  <link rel="stylesheet" href="styles-captain.css"><!-- CAPTAINCY (1.3.8): the captain's cards, the field editor, the toss, the book -->
+  <link rel="stylesheet" href="styles-modes.css">
+  <link rel="stylesheet" href="styles-qpmatch.css"><!-- QP-MATCH (30 Nov): PLAY A MATCH's tile, setup, side picker, MATCH CENTRE, STAY IN --><!-- C-modes (Update 1.3): Quick Play's party modes, World Cup, Nets 2.0, pass-and-play -->
+  <link rel="stylesheet" href="styles-seasons.css"><!-- SEASONS (19 Nov): THE SUMMER OF TESTS on PLAY NOW, its goals' sheet (TC.SeasonsUI) -->
+  <link rel="stylesheet" href="styles-series.css"><!-- MAKE-A-SERIES (19 Nov): MAKE A SERIES / A TOURNAMENT, the builder's side pickers, the series' score -->
+  <link rel="stylesheet" href="styles-book.css"><!-- MY-BOOK (1.3.4): My Book, his record book -->
+  <link rel="stylesheet" href="styles-recordbook.css"><!-- RECORD BOOK (1.3.24): the lifetime record book, every career and mode -->
+  <link rel="stylesheet" href="styles-shotbook.css"><!-- SHOT-BOOK (19 Nov): THE SHOT BOOK, every shot and ball -->
+  <link rel="stylesheet" href="styles-leaderboards.css"><!-- THE LEADERBOARDS (25 Oct): the game's own boards (TC.LeaderboardsUI) -->
+  <link rel="stylesheet" href="styles-oddballs.css"><!-- THE ODDBALLS (15 Nov): the odd records' cards (TC.OddballsUI) -->
+  <link rel="stylesheet" href="styles-form.css"><!-- FORM (1.3.4): form and fitness (peaks, slumps, injuries) -->
+  <link rel="stylesheet" href="styles-skills.css"><!-- REWORK-1 (13 Nov): the playing style, the forecast, the ceilings on the Skills screen -->
+  <link rel="stylesheet" href="styles-economy.css"><!-- ECONOMY (1.3.4): MONEY, career money (TC.ProEconomyUI) -->
+  <link rel="stylesheet" href="styles-pro-big.css"><!-- PRO-HUB-LINES (19 Nov): THE BIG ONE line on the Pro hub, THE FIRST SEASON card (TC.ProBigUI) -->
+  <link rel="stylesheet" href="styles-legend.css"><!-- LEGEND TRAITS (1.3.15): the LEGEND screen, THE LEGEND YEARS -->
+  <link rel="stylesheet" href="styles-manager.css"><!-- MANAGER CAREER (1.4): the manager's screens and the auction room -->
+  <link rel="stylesheet" href="styles-manager-match.css"><!-- MANAGER CAREER (1.4): the match centre (TC.ManagerCentre) -->
+  <link rel="stylesheet" href="styles-manager-field.css"><!-- MANAGER CAREER (1.4): THE FIELD EDITOR (TC.ManagerFieldUI) -->
+  <link rel="stylesheet" href="styles-store.css"><!-- MONEY (1.4): the store's cards (TC.StoreUI) -->
+  <link rel="stylesheet" href="styles-daily.css"><!-- THE DAILY LOOP (1.3.24): the hub's missions card, the daily reward cards (TC.DailyUI) -->
+  <link rel="stylesheet" href="styles-board.css"><!-- LIVE SCOREBOARD (wave 2): the in-match scoreboard, the field's flash, the one-time hint -->
+  <link rel="stylesheet" href="styles-namecard.css"><!-- NAME TAPS (15 Nov): a name in a list is a button; the card over a held match, Play Now, the Record Book (TC.NameCard) -->
+  <link rel="stylesheet" href="styles-gfx.css"><!-- THE BROADCAST GRAPHICS (1.3.25): the match's TV graphics, one look and one motion language -->
+  <link rel="stylesheet" href="styles-move.css"><!-- MOVE BUTTONS (12 Dec): a moved button, and the editor -->
+  <link rel="stylesheet" href="styles-duck.css"><!-- DUCK-CAM (5 Dec): the duck on a batter's 0 (TC.DuckCam) -->
+  <link rel="stylesheet" href="styles-showcase.css"><!-- SHOWCASE (23 Oct): the premium pass over the cabinet, the awards night, the press, the calendar, the books, the Manager's moments, the shop, the share cards -->
+  <link rel="stylesheet" href="styles-front.css"><!-- FRONT DOOR (24 Oct): the title, PLAY NOW's cards, Match Setup's floodlit fixture, the party results, the loading screen -->
+  <link rel="stylesheet" href="styles-manager-premium.css"><!-- MANAGER PREMIUM (24 Oct): the manager's screens, the auction room, the tables and the match centre's sheets, finished as a paid mode -->
+  <link rel="stylesheet" href="styles-manager-legends.css"><!-- LEGENDS AND HISTORY (the launch build): LEGENDS, the club history, the honours boards, the season's card -->
+  <link rel="stylesheet" href="styles-pro-premium.css"><!-- PRO PREMIUM (24 Oct): the Pro Career's everyday screens: the player as a collectible card, the hub, SKILLS' wells and bars, offers, the feed, form, the rival, the call-up and the cap -->
+  <link rel="stylesheet" href="styles-manager-club.css"><!-- YOUR CLUB (1.4): the Manager's editor, the haggling table, loans and injury cover, the planning card -->
+  <link rel="stylesheet" href="styles-formats.css"><!-- FORMAT RETIREMENT (29 Oct): CAREER PLANS, the announcement, the calendar's format left; the NEXT WORLD CUP line -->
+  <link rel="stylesheet" href="styles-u19.css"><!-- UNDER-19 (30 Oct): the youth level's colour, the next Under-19 World Cup line, the youth call-up card, the U19 book -->
+  <link rel="stylesheet" href="styles-crossroads.css"><!-- FLOW-B (30 Oct): THE CROSSROADS: the crossroads cards, the comeback trail, THE OFF-SEASON, WHERE YOU CAN PLAY, BORN IN -->
+  <link rel="stylesheet" href="styles-pro-custom.css"><!-- CUSTOM CAREER (29 Oct): NEW PRO's two ways in, the custom start (age, level, team, ratings), the CUSTOM chip -->
+  <link rel="stylesheet" href="styles-pathway.css"><!-- FLOW-A (30 Oct): THE PATHWAY, the hub's SELECTORS ARE WATCHING meter and its sheet, the A side's call-up -->
+  <link rel="stylesheet" href="styles-tablet.css"><!-- THE TABLET PASS (25 Oct): tablets and iPads use their room (the title, the pause card, the hubs, the match HUD); its scale tokens (--tab-k ...) at its top -->
+  <link rel="stylesheet" href="styles-manager-tour.css"><!-- MANAGER TOUR (launch): the assistant's coach marks, the "?" pages, the tour card -->
+  <link rel="stylesheet" href="styles-batadv.css"><!-- ADVANCED BATTING (28 Oct): the stick, the modes and PLAY, the choice and NEW cards (TC.BatAdvUI) -->
+  <link rel="stylesheet" href="styles-batswipe.css"><!-- SWIPE-BAT (17 Nov): SWIPE batting: LOFT and CHEEKY pills, the coach mark, the commit streak (TC.BatSwipeUI) -->
+  <link rel="stylesheet" href="styles-call-back.css"><!-- CALL-BACK (10 Dec): YOU'RE CALLED BACK, the first career match's card (TC.CallBack) -->
+  <link rel="stylesheet" href="styles-drinks.css"><!-- THE DRINKS BREAK (8 Nov): the DRINKS card at the dead ball between overs (TC.Drinks) -->
+  <link rel="stylesheet" href="styles-coins.css"><!-- COINS (8 Nov): THE STUMP SHOP, the coin chip, a mission's coins (TC.CoinsUI) -->
+  <link rel="stylesheet" href="styles-cheat.css"><!-- THE CHEAT CAREER (12 Nov): the CHEAT chip, NEW PRO's third way in, the CHEATS card and sheet, the unlock card -->
+  <link rel="stylesheet" href="styles-locker.css"><!-- THE LOCKER (12 Nov): the earned helmets and stumps (TC.LockerUI) -->
+  <link rel="stylesheet" href="styles-auction-night.css"><!-- AUCTION NIGHT (12 Nov): the franchise auction watched or skipped (TC.AuctionNightUI) -->
+  <link rel="stylesheet" href="styles-draft-night.css"><!-- LEAGUES-S2 (20 Nov): DRAFT NIGHT, a draft league's night watched or skipped (TC.DraftNightUI) -->
+  <link rel="stylesheet" href="styles-leagues.css"><!-- LEAGUES-S2 (20 Nov): THE LEAGUES on CONTRACTS, THE LEAGUES card (TC.ProLeaguesUI) -->
+  <link rel="stylesheet" href="styles-league-tables.css"><!-- LEAGUES-S3A (21 Nov): THE LEAGUES' tables (TC.LeagueTablesUI) -->
+  <link rel="stylesheet" href="styles-ask.css"><!-- ASK THE SCORER (12 Nov): the scorer's screen (TC.ProAskUI) -->
+  <link rel="stylesheet" href="styles-now.css"><!-- MENUS-A (13 Nov): the NOW strip, WHERE WE ARE NOW, the pause card's row and sheets, LEADERS, THE SELECTORS, YOUR COUNTRY (TC.ProNowUI) -->
+  <link rel="stylesheet" href="styles-goals.css"><!-- CAREER-GOALS (15 Nov): THE SELECTORS' LETTER, the season goal card, THE BUCKET LIST, the share cards (TC.ProGoalsUI) -->
+  <link rel="stylesheet" href="styles-share.css"><!-- SHARE-XI (19 Nov): YOUR XI's sheet (the code, the kit) and YOUR FIRST WEEK's card (TC.ShareXI, TC.WeekCard) -->
+  <link rel="stylesheet" href="styles-career-score.css"><!-- CAREER-SCORE (15 Nov): the career score on the hub's card and the Hall of Fame, PAST CAREERS (TC.CareerScoreUI) -->
+  <link rel="stylesheet" href="styles-retire-mgr.css"><!-- RETIRE-MGR (16 Nov): TAKE A JOB AS A COACH on the Hall of Fame, PLAYED WITH YOU (TC.ManagerRetireUI) -->
+  <link rel="stylesheet" href="styles-heir.css"><!-- HEIR (15 Nov): THE HEIR, Alfie's card (TC.ProHeirUI) -->
+  <link rel="stylesheet" href="styles-home.css"><!-- HOME-PLACE (27 Nov): HOME, where he lives and the people there (TC.ProHomeUI) -->
+  <link rel="stylesheet" href="styles-pitch.css"><!-- PITCHES (13 Nov): THE PITCH REPORT block and Manager's GROUNDSMAN'S BRIEF (TC.PitchUI) -->
+  <link rel="stylesheet" href="styles-hudbar.css"><!-- HUDBAR (9 Nov): the score bug, one box (the score row, the batters' and the bowler's lines flush under it) -->
+  <link rel="stylesheet" href="styles-scorebug.css"><!-- SCOREBUG-SIMPLE (27 Nov): the basic score bug (fixed boxes, the batters in fixed halves) and the eye tile under the pause button -->
+  <link rel="stylesheet" href="styles-manager-tabs.css"><!-- MGR-TABS (13 Nov): the Manager career's five tabs, CLUB · SQUAD · FIXTURES · LEAGUE · INBOX (a bar upright, a rail on its side) -->
+  <link rel="stylesheet" href="styles-manager-season.css"><!-- MGR-SEASON (17 Nov): THE SEASON AHEAD, the hub's THE SUMMER strip, the match centre's record stamp -->
+  <link rel="stylesheet" href="styles-manager-rival.css"><!-- MGR-RIVAL (17 Nov): THE RIVAL MANAGER's card, the squad moments in the inbox -->
+  <link rel="stylesheet" href="styles-manager-challenges.css"><!-- MGR-CHALLENGES (19 Nov): the Manager's set starts: the list, the letter, the hub line, the end card -->
+  <link rel="stylesheet" href="styles-manager-story.css"><!-- MGR-STORY (15 Nov): the report's turning point and WHAT THE TACTICS DID, THE OPENER, the season's beats, THE LEADERS -->
+  <link rel="stylesheet" href="styles-race.css"><!-- TOURNEY-2 (15 Nov): the race's line, Q / E, results elsewhere, the roll of honour -->
+  <link rel="stylesheet" href="styles-trophy-stage.css"><!-- SIM-TROPHY (22 Nov): the title's stage moment: its card over the menu world -->
+  <link rel="stylesheet" href="styles-keepsakes.css"><!-- KEEPSAKES (22 Nov): the team photo's print, the cabinet's photo corner -->
+  <link rel="stylesheet" href="styles-partner.css"><!-- PARTNER-ORDERS (19 Nov): the sim strip's PARTNER chip and its orders -->
+  <link rel="stylesheet" href="styles-update.css"><!-- IN-APP-UPDATE (4 Dec): the title's A NEW VERSION IS OUT / RESTART TO UPDATE chip -->
+  <link rel="stylesheet" href="styles-perf.css"><!-- E4 (Update 1.3): low-end overrides under html.tier-lowend; keep it last -->
+  <link rel="stylesheet" href="styles-desktop.css">
+</head>
+<body>
+  <div id="app">
+    <div id="stage"></div>
+    <!-- The boot splash (24 Oct, the first-minute pass): the loading screen exactly as TC.UI builds it (ui.js buildLoading,
+         logoSVG, the tc-defs), in the page itself, so a phone shows it at its first paint instead of a blank navy screen
+         while the scripts load. It is still (is-cont: no entrance animation: frames animating while the scripts parse would
+         hold the parse up, and the boot's logo never got to slam in before either, the main thread being busy); TC.UI.init
+         replaces it with its own loading screen, which carries on from it. tests/boot-splash.test.mjs keeps it the same as
+         ui.js draws it. -->
+    <div id="ui-root" class="tc-ui has-screen" data-screen="loading"><div class="tc-defs" aria-hidden="true"><svg width="0" height="0" focusable="false"><defs><linearGradient id="tcg-lime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEFF9A"></stop><stop offset=".45" stop-color="#C8F03C"></stop><stop offset="1" stop-color="#86B41A"></stop></linearGradient><linearGradient id="tcg-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCF2"></stop><stop offset=".6" stop-color="#F4ECD8"></stop><stop offset="1" stop-color="#D9CBA6"></stop></linearGradient><linearGradient id="tcg-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D23446"></stop><stop offset=".55" stop-color="#B81E2A"></stop><stop offset="1" stop-color="#8E1520"></stop></linearGradient><g id="tcl-word"><text x="0" y="54" text-anchor="middle" font-family="'Lilita One','Arial Black',Impact,sans-serif" font-size="146" letter-spacing="4">CREASE</text></g><clipPath id="tcl-clip"><text x="0" y="54" text-anchor="middle" font-family="'Lilita One','Arial Black',Impact,sans-serif" font-size="146" letter-spacing="4">CREASE</text></clipPath><linearGradient id="tcl-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2FFA8"></stop><stop offset=".38" stop-color="#D4F74A"></stop><stop offset=".72" stop-color="#BDE82E"></stop><stop offset="1" stop-color="#95C81C"></stop></linearGradient><linearGradient id="tcl-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"></stop><stop offset=".7" stop-color="#FFFFFF" stop-opacity=".12"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient><linearGradient id="tcl-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".85"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient><linearGradient id="tcl-rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4424F"></stop><stop offset=".5" stop-color="#C4232F"></stop><stop offset="1" stop-color="#951622"></stop></linearGradient><filter id="tcl-soft" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs></svg></div><div class="tc-screens"><div role="dialog" aria-label="Loading" class="tc-screen tc-screen--loading is-in is-cont" data-nav="fade"><div class="ld-center"><div class="ld-logo"><svg class="logo" viewBox="0 0 680 318" role="img" aria-label="Crease to Cap" focusable="false"><g transform="translate(340 118) rotate(-5) skewX(-7)"><g filter="url(#tcl-soft)" opacity=".42"><use xlink:href="#tcl-word" y="24" fill="#07101F" stroke="#07101F" stroke-width="30" stroke-linejoin="round"></use></g><use xlink:href="#tcl-word" y="13" fill="#0E1210" stroke="#0E1210" stroke-width="27" stroke-linejoin="round"></use><use xlink:href="#tcl-word" y="6" fill="#0E1210" stroke="#0E1210" stroke-width="27" stroke-linejoin="round"></use><use xlink:href="#tcl-word" fill="#0E1210" stroke="#0E1210" stroke-width="27" stroke-linejoin="round"></use><use xlink:href="#tcl-word" y="9" fill="#5E8A10" stroke="#5E8A10" stroke-width="10" stroke-linejoin="round"></use><use xlink:href="#tcl-word" fill="#0E1210" stroke="#0E1210" stroke-width="14" stroke-linejoin="round"></use><use xlink:href="#tcl-word" fill="url(#tcl-face)" stroke="url(#tcl-face)" stroke-width="9" stroke-linejoin="round"></use><g clip-path="url(#tcl-clip)"><rect x="-320" y="-86" width="640" height="78" fill="url(#tcl-gloss)"></rect></g></g><g transform="translate(340 262) rotate(-3) skewX(-10)"><path d="M-236 -18H-176V36H-236L-218 9Z" fill="#6E0E17" stroke="#0E1210" stroke-width="6" stroke-linejoin="round" transform="translate(0 10)"></path><path d="M236 -18H176V36H236L218 9Z" fill="#6E0E17" stroke="#0E1210" stroke-width="6" stroke-linejoin="round" transform="translate(0 10)"></path><rect x="-200" y="-32" width="400" height="66" rx="6" fill="#0E1210" transform="translate(0 9)"></rect><rect x="-200" y="-32" width="400" height="66" rx="6" fill="url(#tcl-rib)" stroke="#0E1210" stroke-width="6" stroke-linejoin="round"></rect><rect x="-192" y="-26" width="384" height="10" rx="4" fill="#FFFFFF" opacity=".16"></rect><path d="M-184 -21H184M-184 23H184" stroke="#F4ECD8" stroke-opacity=".6" stroke-width="2.4" stroke-dasharray="8 7" stroke-linecap="round"></path><text x="0" y="20" text-anchor="middle" class="logo-cricket logo-cricket--sh" textLength="240" lengthAdjust="spacingAndGlyphs">TO CAP</text><text x="0" y="16" text-anchor="middle" class="logo-cricket" textLength="240" lengthAdjust="spacingAndGlyphs">TO CAP</text></g></svg></div><div class="ld-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span class="ld-fill"></span></div><div class="ld-text" data-auto="1">Mowing the stripes…</div></div></div></div></div>
+  </div>
+
+  <!-- Engine (UMD build, global THREE). tools/build.mjs swaps this CDN tag (and the Google Fonts link above) for
+       vendor/three.min.js and vendor/fonts/fonts.css when they exist, so the APK / PWA / single file run fully offline. -->
+  <script src="vendor/three.min.js"></script>
+
+  <!-- Load order matters: core → data/pure logic (incl. career rules) → 3D modules → UI (+ career screens) →
+       orchestration (game, then the career flow that hooks into it) → main (boot). -->
+  <script src="src/web-shim.js"></script><!-- WEB SHIM: browser TonkNative bridge for standalone web play -->
+  <script src="src/remote-config.js"></script><!-- REMOTE CONFIG (6 Nov): TC.Remote, the app's tuning values, read once at boot (before core.js: it reads them) -->
+  <script src="src/core.js"></script>
+  <script src="src/fresh-start.js"></script><!-- FRESH-START (27 Nov): TC.FreshStart, the one-time clean slate at 1.0.0 (every save wiped, purchases kept), before any script reads a key -->
+  <script src="src/lang.js"></script><!-- HINDI-GAME (27 Nov): TC.Lang, the game in Hindi (Settings > LANGUAGE): the words swapped on their way to the screen; English picked = nothing loads -->
+  <script src="src/region.js"></script><!-- INDIA-A (28 Nov): TC.Region, the phone's region (IN, PK, BD, LK, AF) for a NEW install's defaults: the Pro's nation, Quick Play's sides and ground, faces and crowds by country, the one-time ENGLISH / हिन्दी card -->
+  <script src="src/a11y.js"></script><!-- SCREEN-READER (20 Nov): TC.A11y, the menus for TalkBack: cards as dialogs (the focus in and back, the page behind out of reach), a new screen says its name -->
+  <script src="src/saves.js"></script><!-- UPDATE_1_3 "Saves": TC.Saves, the saves in IndexedDB (they start loading here) -->
+  <script src="src/calm.js"></script><!-- CALM (17 Nov): TC.Calm, a new player's pacing: the hub's sections, ONE TO TRY, SHOW EVERYTHING -->
+  <script src="src/flags.js"></script>
+  <script src="src/crests.js"></script><!-- BADGES (29 Oct): TC.Crests, every club's, province's, franchise's and school's own crest -->
+  <script src="src/device-tier.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/umpires.js"></script><!-- UMPIRES (18 Nov): TC.Umpires, each match's two umpires by region and level (women mostly in a women's match), their kit (pure) -->
+  <script src="src/crowd-voices.js"></script><!-- AE-WORKER (20 Nov): TC.CrowdVoices, the crowd's voice model; src/audio.js runs it in a Web Worker made from this same file -->
+  <script src="src/audio.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/skip-tap.js"></script><!-- SKIP-ALL (16 Nov): TC.SkipTap, one rule for tap to skip: a single tap anywhere on a skippable moment skips it at once -->
+  <script src="src/store.js"></script><!-- MONEY (1.4): TC.Store, match tickets, entitlements, adverts, purchases -->
+  <script src="src/grounds.js"></script><!-- THE PREMIUM GROUNDS: TC.Grounds, who may play at which ground (any purchase) -->
+  <script src="src/ground-previews.js"></script><!-- THE PREMIUM GROUNDS: the locked grounds' stills (tools/ground-previews.mjs) -->
+  <script src="src/coins.js"></script><!-- COINS (8 Nov): TC.Coins, the wallet (earned in the daily loop, never bought) and THE STUMP SHOP's catalogue -->
+  <script src="src/daily.js"></script><!-- THE DAILY LOOP (1.3.24): TC.Daily, the three daily missions, the streak, the daily reward, the welcome back -->
+  <script src="src/coin-double.js"></script><!-- ADS-B (12 Nov): TC.CoinDouble, one rewarded advert a day doubles the coins he earned that day (after store.js, coins.js and daily.js) -->
+  <script src="src/ad-skip.js"></script><!-- REDDIT-3 (5 Dec): TC.AdSkip, any advert skipped for 1,000 coins on the card before it (after store.js and coins.js) -->
+  <script src="src/notify.js"></script><!-- THE DAILY LOOP (1.3.24): TC.Notify, the local notifications (one a day, quiet hours) -->
+  <script src="src/physics.js"></script>
+  <script src="src/ball-look.js"></script><!-- BALL-AGE (19 Nov): TC.BallLook, the ball's worn look and its scoreboard line -->
+  <script src="src/pitch-now.js"></script><!-- PITCH-NOW (11 Dec): TC.PitchNow, the pitch and the ball during a match, in words -->
+  <script src="src/pitch.js"></script><!-- PITCHES (13 Nov): TC.Pitch, every ground's pitch profile, the home tilt and Manager's prepared pitches, the pitch report, the pitch's look (pure; TC.Conditions.make reads it) -->
+  <script src="src/shots.js"></script>
+  <script src="src/opp-mind.js"></script><!-- REWORK-2: TC.Mind, the opposition's mind (the field follows his scoring, the bowlers go to a plan; FIERY and BRUTAL) -->
+  <script src="src/over-plans.js"></script><!-- AI-OVER-PLANS: TC.OverPlan, the AI bowler bowls an over to a plan (his weights reordered across it) -->
+  <script src="src/bat-advanced.js"></script><!-- ADVANCED BATTING (28 Oct): TC.BatAdv, the stick + DEFEND / LOFT / CHEEKY + PLAY engine (pure) -->
+  <script src="src/swipe-kit.js"></script><!-- SWIPE-BAT (17 Nov): TC.Swipe, the swipe numbers and the pure reading, shared with swipe bowling (pure) -->
+  <script src="src/bat-trail.js"></script><!-- BAT-TRAIL (5 Dec): TC.BatTrail, the finger's blue stroke for TAP, SWIPE and AIM (the look only) -->
+  <script src="src/bat-swipe.js"></script><!-- SWIPE-BAT (17 Nov): TC.BatSwipe, a gesture as AIM's press, the coach mark, TRY IT (pure) -->
+  <script src="src/fielding.js"></script>
+  <script src="src/manual-run.js"></script><!-- MANUAL RUNNING (11 Dec): TC.ManualRun, the rule of his own calls (pure) -->
+  <script src="src/match.js"></script>
+  <script src="src/commentary.js"></script>
+  <script src="src/impact-rule.js"></script><!-- IMPACT (30 Nov): TC.ImpactRule, the TPL's impact player and the Big Biff League's designated batter and fielder (pure) -->
+  <script src="src/sim.js"></script>
+  <script src="src/rare-moments.js"></script><!-- RARE-MOMENTS (19 Nov): TC.Rare, the day's umpire's habit, the front-foot check, the odd dismissals (pure) -->
+  <script src="src/small-rules.js"></script><!-- SMALL-RULES (20 Nov): TC.SmallRules, five penalty runs (the helmet, a fake throw) and the home crowd edge (pure) -->
+  <script src="src/rain.js"></script><!-- RAIN-WB (19 Nov): TC.Rain, rain in a Pro T20 / ODI: the plan, our own resource table, the revised target, PAR (pure) -->
+  <script src="src/bowl-mode.js"></script>
+  <script src="src/ui-timing-read.js"></script><!-- MATCH-HUD (13 Nov): EARLY / LATE BY .. MS after a catch, a rope stop, a pickup, a release (TC.TimingRead) -->
+  <script src="src/catch-mode.js"></script>
+  <script src="src/crease.js"></script><!-- THE CREASE (6 Nov): TC.Crease, the picture at the popping crease agrees with the verdict (the rule, the ruler) -->
+  <script src="src/runout-mode.js"></script><!-- FIELDING (1.3.9): the run-out mini-game (TC.RunOutMode) -->
+  <script src="src/keeper.js"></script><!-- WICKETKEEPER (2026-10-29): the keeper career's moments (TC.Keeper) -->
+  <script src="src/career-data.js"></script>
+  <script src="src/career.js"></script>
+  <script src="src/pro-career-data.js"></script>
+  <script src="src/ground-homes.js"></script><!-- REAL-GROUNDS (11 Dec): each side at its own ground, each ground in its city -->
+  <script src="src/pro-u19-data.js"></script><!-- UNDER-19 (30 Oct): TC.ProU19Data, the facts, the season-1 youth squads' shape under original names -->
+  <script src="src/home-folk.js"></script><!-- INDIA-C (28 Nov): TC.HomeFolk, the people at home look like the player (skin, lane kids, names by nation) (pure) -->
+  <script src="src/kits.js"></script><!-- KITS (1.4): TC.Kits, every side's kit design and change kit (dresses the data above), the match clash rule -->
+  <script src="src/real-data.js"></script>
+  <script src="src/real-data-w.js"></script><!-- (2026-10-25) THE WOMEN'S WORLD: two JSON strings, parsed only for a woman's career (TC.RealData.women) -->
+  <script src="src/name-pack.js"></script><!-- NAME-PACK (16 Nov): TC.NamePack, any player and side renamed in every mode, shared as a file (Settings, MORE, NAMES) -->
+  <script src="src/logo-pack.js"></script><!-- LOGO-PACK (27 Nov): TC.LogoPack, the player's own team logos from one file, kept on this phone (Settings, MORE, NAMES, LOGOS) -->
+  <script src="src/share-xi.js"></script><!-- SHARE-XI (19 Nov): TC.ShareXI, his Quick Play XI (names, kit, crest) as a code a mate pastes; QUICK MATCH's YOUR XI row -->
+  <script src="src/quick-pick.js"></script><!-- QUICK-PICK (4 Dec): TC.QuickPick, QUICK MATCH's BATTING ORDER (his side's eleven in the order he picks, kept per side) -->
+  <script src="src/event-records.js"></script><!-- TOURNAMENT RECORDS (1.1): TC.EventRecords, every event's own record book (pure) -->
+  <script src="src/comp.js"></script><!-- TOURNEY (13 Nov): TC.Comp, the one tournament engine: tables, playoffs, Super Overs, the rain (pure) -->
+  <script src="src/tournaments.js"></script><!-- C-career (Update 1.3 C11): TC.Tourney, the global events -->
+  <script src="src/ceremony.js"></script><!-- (25 Oct) TC.Ceremony: the trophy presentation scaled to the competition (club / domestic / big) -->
+  <script src="src/cap-ring.js"></script><!-- CAP-RING (22 Nov): TC.CapRing, the cap ring before play (who presents it, its beats, its layout) and the Player of the Match award by level (pure) -->
+  <script src="src/cap-moments.js"></script><!-- CAREER-B (22 Nov): TC.CapMoments, the 100th cap (and a 50th / 100th Test): which match, who presented his first, the words (pure) -->
+  <script src="src/world.js"></script>
+  <script src="src/pro-calendar.js"></script><!-- THE CRICKET CALENDAR: TC.ProCal, the season's months and its special fixtures (pure) -->
+  <script src="src/match-clock.js"></script><!-- THE MATCH CLOCK (30 Oct): TC.Clock, a match's start time, the time now, the light by the hour, the season's days (pure) -->
+  <script src="src/pro-career.js"></script>
+  <script src="src/pro-titles.js"></script><!-- SIM-TROPHY (22 Nov): TC.ProTitles, the titles he has not seen lifted (a simmed final, a title on the table): the stage moment once each (pure) -->
+  <script src="src/title-keeps.js"></script><!-- KEEPSAKES (22 Nov): TC.TitleKeeps, a title's team photo record and the champions board at its ground (pure) -->
+  <script src="src/pro-race.js"></script><!-- TOURNEY-2 (15 Nov): TC.ProRace, the qualification race and the dead rubbers (pure) -->
+  <script src="src/pro-u19.js"></script><!-- UNDER-19 (30 Oct): TC.ProU19, the youth sides, tours, the Under-19 World Cup and its qualifier -->
+  <script src="src/pro-custom.js"></script><!-- CUSTOM CAREER (29 Oct): TC.ProCustom, the Full Game's custom start (presets, levels, the gate, no boards / achievements) -->
+  <script src="src/pro-challenges.js"></script><!-- CHALLENGE-STARTS (17 Nov): TC.ProChallenge, career challenges: set custom starts with a goal and a Locker reward -->
+  <script src="src/cheat.js"></script><!-- THE CHEAT CAREER (12 Nov): TC.Cheat, the limits, the sandbox, the unlock (3 adverts or the Full Game) -->
+  <script src="src/pro-partner.js"></script><!-- PARTNER-ORDERS (19 Nov): TC.ProPartner, his word to the partner on strike -->
+  <script src="src/pro-form.js"></script><!-- FORM (1.3.4): TC.ProForm, form with momentum, injuries and the way back -->
+  <script src="src/pro-skills.js"></script><!-- REWORK-1 (13 Nov): TC.ProSkills, the playing style at 17, the scouts' forecast, the re-scale, niggles, rotation, THE LONG YEAR, the remodel -->
+  <script src="src/pro-setbacks.js"></script><!-- SETBACKS-2 (15 Nov): TC.ProSetbacks, surgery or not, prove your fitness, the drought, a flaw, the tour, a new coach, the contract, a row in the papers, the quiet years -->
+  <script src="src/pro-pathway.js"></script><!-- FLOW-A (30 Oct): TC.ProPathway, the career's flow: talent fast-tracks, the national A side, the selectors' cases (pure) -->
+  <script src="src/pro-leagues.js"></script><!-- LEAGUES (20 Nov): TC.ProLeagues, the world's franchise leagues: registration, the nights, the deals (pure) -->
+  <script src="src/pro-freedom.js"></script><!-- CAREER-FREEDOM (10 Dec): TC.ProFreedom, saying no to an offer, the transfer window (pure) -->
+  <script src="src/pro-season.js"></script><!-- FIRST-BALL (11 Dec): TC.ProSeason, a split competition stops and comes back, how far the season is (pure) -->
+  <script src="src/pro-standing.js"></script><!-- CONSEQUENCES (11 Dec): TC.ProStanding, what a poor season costs him at his province (pure) -->
+  <script src="src/pro-easier.js"></script><!-- EASIER-START (11 Dec): TC.ProEasier, the first career seasons a bit easier with the bat (pure) -->
+  <script src="src/league-world.js"></script><!-- LEAGUES-S3A (21 Nov): TC.LeagueWorld, every league's table, champions and records, worked out when asked (pure) -->
+  <script src="src/pro-stories.js"></script>
+  <script src="src/pro-captain.js"></script><!-- C-career: captaincy (TC.ProCaptain) -->
+  <script src="src/pro-feed.js"></script><!-- C-career: the social feed (TC.ProFeed) -->
+  <script src="src/pro-team.js"></script><!-- 1.3.15: PLAY THE WHOLE TEAM in Pro Career (TC.ProTeam) -->
+  <script src="src/nicknames.js"></script><!-- NICKNAMES (1.0.3): TC.Nicknames, a name for how he plays at each level, a hair of an edge there -->
+  <script src="src/pro-legend.js"></script><!-- LEGEND TRAITS (1.3.15): TC.Legend, the legend years after 80 OVR (points, the signature, the slots) -->
+  <script src="src/pro-care.js"></script><!-- WAVE 3: TC.ProCare, the caring touches (keepsakes, the coach's note, birthdays, the spirit of cricket, tributes) -->
+  <script src="src/manager-data.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerData, the words -->
+  <script src="src/manager-fields.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerFields, the field editor's spots and laws -->
+  <script src="src/field-control.js"></script><!-- FIELD-CONTROL (17 Nov): TC.FieldControl, the bowler's own field (SET FIELD) -->
+  <script src="src/manager-feel.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerFeel, what the sliders show, the pitch report, the speed gun, their captain -->
+  <script src="src/manager-story.js"></script><!-- MGR-STORY (15 Nov): TC.ManagerStory, the turning point, the phases against his average, the words of THE OPENER, the beats and the leaders (pure) -->
+  <script src="src/manager.js"></script><!-- MANAGER CAREER (1.4): TC.Manager, the core and the auction -->
+  <script src="src/manager-history.js"></script><!-- LEGENDS AND HISTORY: TC.ManagerHistory, the honours boards, the club history, the season's card (pure) -->
+  <script src="src/manager-legends.js"></script><!-- LEGENDS AND HISTORY: TC.ManagerLegends, the all-time XIs, the classic moments (pure) -->
+  <script src="src/play-sides.js"></script><!-- MAKE-A-SERIES (19 Nov): TC.PlaySides, PLAY NOW's sides in sets (NATIONS, THE GREATS; a hook for more) -->
+  <script src="src/manager-club.js"></script><!-- YOUR CLUB (1.4): TC.Manager.club, the editor, contract haggling, loans and injury cover, the planning card -->
+  <script src="src/manager-retire.js"></script><!-- RETIRE-MGR (16 Nov): TC.ManagerRetire, TAKE A JOB AS A COACH: a retired Pro's world carried into a Manager career (pure) -->
+  <script src="src/manager-charter.js"></script><!-- CONTENT-B2: TC.ManagerCharter, THE CLUB CHARTER (one rule for the club, scored, never enforced; pure) -->
+  <script src="src/manager-season.js"></script><!-- MGR-SEASON (17 Nov): TC.ManagerSeason, THE SEASON AHEAD, RECORDS IN THE MOMENT, THE SUMMER (words and bookkeeping; pure) -->
+  <script src="src/manager-rival.js"></script><!-- MGR-RIVAL (17 Nov): TC.ManagerRival, THE RIVAL MANAGER and SQUAD MOMENTS (pure) -->
+  <script src="src/manager-challenges.js"></script><!-- MGR-CHALLENGES (19 Nov): TC.ManagerChallenge, six set Manager starts with one goal and a deadline (pure) -->
+  <script src="src/pro-book.js"></script><!-- MY-BOOK (1.3.4): TC.ProBook, his record book and the scorecard archive -->
+  <script src="src/oddballs.js"></script><!-- THE ODDBALLS (15 Nov): TC.Oddballs, the odd records (the slowest fifty, the longest duck ...) for his book, the world's and Play Now's (pure) -->
+  <script src="src/pro-economy.js"></script><!-- ECONOMY (1.3.4): TC.ProEconomy, career money: the wallet, facilities, staff, bats, bat deals, lifestyle -->
+  <script src="src/pro-tales.js"></script><!-- CONTENT (30 Oct): TC.ProTales, OFF THE FIELD: the career's small stories with a choice -->
+  <script src="src/pro-crossroads.js"></script><!-- FLOW-B (30 Oct): TC.ProXroads, THE CROSSROADS: the career's choices, the off-season, the comeback trail, another country -->
+  <script src="src/pro-class.js"></script><!-- CONTENT-B1 (6 Nov): TC.ProClass, THE CLASS: five school peers who come through with him (pure) -->
+  <script src="src/pro-select.js"></script><!-- CONTENT-B1 (6 Nov): TC.ProSelect, SELECTION MEETINGS: the captain's XI for a big match (pure) -->
+  <script src="src/pro-skipper.js"></script><!-- THE CAPTAIN'S ASK (19 Nov): TC.ProSkipper, one small in-match job a Pro match from his captain: trigger, judge, words (pure) -->
+  <script src="src/pro-ask.js"></script><!-- ASK THE SCORER (12 Nov): TC.ProAsk, questions about his career answered from the save; logs the ground and how he got out (pure) -->
+  <script src="src/pro-ask-help.js"></script><!-- SCORER-HELP (15 Nov): TC.ProAskHelp, the scorer answers where things are in the game (the cheat menu, a backup ...): one table of topics, paths and TAKE ME THERE (pure) -->
+  <script src="src/pro-now.js"></script><!-- MENUS-A (13 Nov): TC.ProNow, where we are now (the table, the leaders), the selectors' page, the national side's log and history (pure) -->
+  <script src="src/pro-goals.js"></script><!-- CAREER-GOALS (15 Nov): TC.ProGoals, THE SELECTORS' LETTER (a season goal from three), THE BUCKET LIST, the share cards' numbers (pure) -->
+  <script src="src/pro-big.js"></script><!-- PRO-HUB-LINES (19 Nov): TC.ProBig, THE BIG ONE (the next match that matters) and the first season's three hooks (pure) -->
+  <script src="src/pro-return.js"></script><!-- PRO-SCHOOL (17 Nov): TC.ProReturn, WHERE YOU ARE: the return card's three lines (his last match, what is next, one live thread; pure) -->
+  <script src="src/career-score.js"></script><!-- CAREER-SCORE (15 Nov): TC.CareerScore, the career score and PAST CAREERS (the Hall of Fame list), best first (pure) -->
+  <script src="src/pro-heir.js"></script><!-- HEIR (15 Nov): TC.ProHeir, THE HEIR: Alfie, coached by him from 30 (pure) -->
+  <script src="src/pro-family.js"></script><!-- FAMILY (16 Nov): TC.ProFamily, THE PEOPLE AT HOME: his mum or dad, his first coach, a mate, a partner at the big moments (pure) -->
+  <script src="src/bat-brands.js"></script><!-- BATBRANDS (7 Nov): TC.BatBrands, the bat makers' logos (the 3D bat's sticker and the screens' chips; pure) -->
+  <script src="src/characters.js"></script>
+  <script src="src/shot-clips.js"></script><!-- POSE EDITOR (1.3.14): the owner's authored shots (tools/shot-import.mjs) over the game's clips -->
+  <script src="src/lift-roles.js"></script><!-- LIFT-CELEB (22 Nov): who does what at the trophy lift, the game's own clips (TC.LiftRoles) -->
+  <script src="src/lift-celeb.js"></script><!-- LIFT-CELEB (b, 22 Nov): new lift celebrations, clip data (TC.LiftCeleb); the owner's yes 23 Nov (LIFT-CELEB-B) -->
+  <script src="src/stadium.js"></script>
+  <script src="src/venues.js"></script>
+  <script src="src/venues-areas.js"></script><!-- THE AREAS (GROUNDS, 18 Nov): a school, a club and a stadium per area, sharing its view -->
+  <script src="src/venues-iconic.js"></script><!-- THE ICONIC GROUNDS (ICONIC-GROUNDS, 22 Nov): two free parodies of the most famous grounds -->
+  <script src="src/venues-maidan.js"></script><!-- THE MAIDANS (INDIA-D, 28 Nov): the club grounds of India and Pakistan -->
+  <script src="src/venues-kit.js"></script><!-- REAL-GROUNDS (10 Dec): TC.GroundKit, a ground built from a small data spec -->
+  <script src="src/venues-world-west-parts.js"></script>
+  <script src="src/venues-world-west.js"></script><!-- REAL-GROUNDS (11 Dec): the second builder's grounds -->
+  <script src="src/venues-world-india.js"></script><!-- REAL-GROUNDS (10 Dec): the sides' own grounds, one spec each -->
+  <script src="src/venues-world-africa.js"></script>
+  <script src="src/venues-world-asia.js"></script>
+  <script src="src/venues-world-oceania.js"></script>
+  <script src="src/venues-world-europe.js"></script>
+  <script src="src/venues-world-america.js"></script>
+  <script src="src/venues-premium.js"></script><!-- THE PREMIUM GROUNDS (the owner, 23 Oct): three grounds that come with any purchase -->
+  <script src="src/gully-ground.js"></script><!-- GULLY (19 Nov): TC.GullyGround, the two street grounds (Rain Tree Lane, Gali No. 4), never in a ground picker -->
+  <script src="src/garden-ground.js"></script><!-- BACK-GARDEN (24 Nov): TC.GardenGround, the back garden's ground (never in a ground picker) -->
+  <script src="src/terrace-ground.js"></script><!-- INDIA-D (28 Nov): TC.TerraceGround, THE ROOFTOP: the back garden's other day (never in a ground picker) -->
+  <script src="src/hallway-ground.js"></script><!-- HALLWAY (27 Nov): TC.HallwayGround, the four homes' hallways (never in a ground picker) -->
+  <script src="src/hallway-colony.js"></script><!-- INDIA-C (28 Nov): THE HALLWAY's fifth home, THE FLAT IN THE COLONY (an Indian front room; the ceiling fan is out) -->
+  <script src="src/gulls.js"></script><!-- GULLS (5 Dec): TC.Gulls, a small flock on the outfield at the Australian and New Zealand grounds (built with the stadium) -->
+  <script src="src/season-dress.js"></script><!-- SEASON-DRESS (27 Nov): TC.SeasonDress (not TC.Seasons), Christmas (18 Dec - 1 Jan) and Halloween (24 - 31 Oct) dressing in the garden, on the roof, in the hallways and HOME (the phone's date; only the look) -->
+  <script src="src/stump-look.js"></script><!-- COINS (8 Nov): TC.StumpLook, the shop's stump designs on the ground (both ends) and on its cards -->
+  <script src="src/home-kit.js"></script><!-- HOME-KIT (27 Nov): TC.HomeKit, the garden's, the hallway's and the lane's clothes (kit.outfit), wickets, bats and balls; after characters.js and stump-look.js -->
+  <script src="src/helmet-look.js"></script><!-- THE HELMET SHOP (9 Nov): TC.HelmetLook, the novelty helmet on his own batter only, the shop's cards and turning stage -->
+  <script src="src/fx.js"></script>
+  <script src="src/see-through.js"></script><!-- SEE-THROUGH (27 Nov): TC.SeeThrough, the striker fades while he hides the ball or the pitch marker from the camera; after characters.js and fx.js -->
+  <script src="src/real-nets.js"></script><!-- REAL-NETS (17 Nov): TC.RealNets, the practice nets every practice is batted in (lanes, netting, mats) -->
+  <script src="src/six-arc.js"></script><!-- MATCH-LOOK (15 Nov): the six replay's arc and metres, a TV stand's wide shot (TC.SixArc) -->
+  <script src="src/camera.js"></script>
+  <script src="src/duck-cam.js"></script><!-- DUCK-CAM (5 Dec): TC.DuckCam, the duck on a batter's 0 (the walk-off line, the OUT plate) -->
+  <script src="src/ui.js"></script>
+  <script src="src/hstrip.js"></script><!-- FE5-MISC (16 Nov): every sideways strip fades at the edge with more past it (TC.HStrip) -->
+  <script src="src/high-contrast.js"></script><!-- COMFORT-3 (19 Nov): HIGH CONTRAST, html.tc-hc: full-strength words and edges, outlines on the ball, stumps and pitch ring (TC.HighContrast) -->
+  <script src="src/comfort-size.js"></script><!-- COMFORT-3 (19 Nov): BIGGER BUTTONS (html.tc-big) and NO HOLDS' confirm card (html.tc-nohold) (TC.ComfortSize) -->
+  <script src="src/ui-career.js"></script>
+  <script src="src/ui-pro.js"></script>
+  <script src="src/ui-pro-stories.js"></script>
+  <script src="src/ui-pro-world.js"></script><!-- C-career: tournaments, captaincy, records, the feed, players, saves, what's new -->
+  <script src="src/ui-pro-custom.js"></script><!-- CUSTOM CAREER (29 Oct): TC.ProCustomUI, NEW PRO's second way in, the custom start, the CUSTOM chip -->
+  <script src="src/ui-pro-challenges.js"></script><!-- CHALLENGE-STARTS (17 Nov): TC.ProChallengeUI, NEW PRO's CHALLENGES row and the list -->
+  <script src="src/ui-cheat.js"></script><!-- THE CHEAT CAREER (12 Nov): TC.CheatUI, the CHEAT chip, the hub's CHEATS card, the CHEATS sheet, the unlock card -->
+  <script src="src/ui-pro-book.js"></script><!-- MY-BOOK (1.3.4): TC.ProBookUI, the My Book screen -->
+  <script src="src/ui-oddballs.js"></script><!-- THE ODDBALLS (15 Nov): TC.OddballsUI, the oddball cards (My Book, Records, the Record Book, the leaderboards) -->
+  <script src="src/ui-pro-stats.js"></script><!-- MORE STATS (1.4): TC.ProStatsUI, the stats cards (the Record Book LEDGER tab, MY BOOK SPLITS tab) -->
+  <script src="src/record-book.js"></script><!-- RECORD BOOK (1.3.24): TC.RecordBook, the lifetime stats model (pure) -->
+  <script src="src/ui-record-book.js"></script><!-- RECORD BOOK (1.3.24): TC.RecordBookUI, the lifetime record book's screen -->
+  <script src="src/ui-leaderboards.js"></script><!-- THE LEADERBOARDS (25 Oct): TC.LeaderboardsUI, the game's own boards (Play Games' top scores, your place, your bests) -->
+  <script src="src/ui-pro-form.js"></script><!-- FORM (1.3.4): TC.ProFormUI, the hub strip, the injured match day, the moments -->
+  <script src="src/ui-pro-skills.js"></script><!-- REWORK-1 (13 Nov): TC.ProSkillsUI, the Skills screen's style and forecast, the style sheet -->
+  <script src="src/ui-pro-pathway.js"></script><!-- FLOW-A (30 Oct): TC.ProPathwayUI, the hub's SELECTORS ARE WATCHING meter and its sheet -->
+  <script src="src/ui-pro-economy.js"></script><!-- ECONOMY (1.3.4): TC.ProEconomyUI, the MONEY screen, the pay packet, the season's accounts -->
+  <script src="src/ui-nicknames.js"></script><!-- NICKNAMES (1.0.3): TC.NicknamesUI, A NEW NICKNAME's card and the NICKNAMES screen -->
+  <script src="src/ui-pro-legend.js"></script><!-- LEGEND TRAITS (1.3.15): TC.LegendUI, the LEGEND screen and THE LEGEND YEARS -->
+  <script src="src/ui-pro-u19.js"></script><!-- UNDER-19 (30 Oct): TC.ProU19UI, the youth roll of honour and the U19 book -->
+  <script src="src/ui-pro-formats.js"></script><!-- FORMAT RETIREMENT (29 Oct): TC.ProFormatsUI, CAREER PLANS and the announcement -->
+  <script src="src/ui-pro-crossroads.js"></script><!-- FLOW-B (30 Oct): TC.ProXroadsUI, the crossroads cards, THE OFF-SEASON, WHERE YOU CAN PLAY -->
+  <script src="src/ui-pro-class.js"></script><!-- CONTENT-B1 (6 Nov): TC.ProClassUI, THE CLASS tab of RIVALS, the selection meeting -->
+  <script src="src/ui-pro-tables.js"></script><!-- FIX-2B (6 Nov): TC.ProTablesUI, THE TABLE (the season's standings) and STEP UP? -->
+  <script src="src/ui-pro-ask.js"></script><!-- ASK THE SCORER (12 Nov): TC.ProAskUI, the scorer's screen -->
+  <script src="src/ui-pitch.js"></script><!-- PITCHES (13 Nov): TC.PitchUI, THE PITCH REPORT block (Pro and Manager Match Day) and THE GROUNDSMAN'S BRIEF -->
+  <script src="src/ui-pro-now.js"></script><!-- MENUS-A (13 Nov): TC.ProNowUI, the NOW strip, the pause row, LEADERS, THE SELECTORS, YOUR COUNTRY -->
+  <script src="src/ui-pro-standing.js"></script><!-- CONSEQUENCES (11 Dec): TC.ProStandingUI, his place at his province on the hub, CONTRACTS, YOUR SIDE and the season review -->
+  <script src="src/ui-pro-big.js"></script><!-- PRO-HUB-LINES (19 Nov): TC.ProBigUI, THE BIG ONE on the hub's next-match card, THE FIRST SEASON's card -->
+  <script src="src/ui-pro-goals.js"></script><!-- CAREER-GOALS (15 Nov): TC.ProGoalsUI, the hub's goal card, GOALS AND DREAMS, the share cards, the report's SEASON GOAL -->
+  <script src="src/ui-career-score.js"></script><!-- CAREER-SCORE (15 Nov): TC.CareerScoreUI, the score on the hub's card and the Hall of Fame, PAST CAREERS -->
+  <script src="src/ui-pro-heir.js"></script><!-- HEIR (15 Nov): TC.ProHeirUI, the hub card hub-heir, the ALFIE screen -->
+  <script src="src/ui-cap-moments.js"></script><!-- CAREER-B (22 Nov): TC.CapMomentsUI, the hub cards YOUR 100TH CAP and Alfie's cap -->
+  <script src="src/ui-manager-retire.js"></script><!-- RETIRE-MGR (16 Nov): TC.ManagerRetireUI, the Hall of Fame's AFTER THE GAME card, the squad's PLAYED WITH YOU -->
+  <script src="src/ui-store.js"></script><!-- MONEY (1.4): TC.StoreUI, the store's cards -->
+  <script src="src/ui-daily.js"></script><!-- THE DAILY LOOP (1.3.24): TC.DailyUI, the hub card, the daily reward and welcome-back cards, the nudge -->
+  <script src="src/ui-coins.js"></script><!-- COINS (8 Nov): TC.CoinsUI, THE STUMP SHOP, the coin chip, a mission's coins (after ui-daily.js) -->
+  <script src="src/ui-locker.js"></script><!-- THE LOCKER (12 Nov): TC.LockerUI, the earned helmets and stumps (after ui-coins.js) -->
+  <script src="src/call-back.js"></script><!-- CALL-BACK (10 Dec): TC.CallBack, out within 18 balls of his first career match: called back, then three balls that wait for him -->
+  <script src="src/first-ball.js"></script><!-- FIRST-BALL (11 Dec): TC.FirstBall, a new player's one-time helps: his first ball waits for a tap, NEW PRO's line on the hard settings, CHEEKY's first press -->
+  <script src="src/drinks.js"></script><!-- THE DRINKS BREAK (8 Nov): TC.Drinks, the one non-rewarded advert, as cricket's drinks break (after ui-store.js: its Full Game link opens THE SHOP) -->
+  <script src="src/postmatch-ad.js"></script><!-- ADS-B (12 Nov): TC.PostAd, the post-match advert as he taps on from the result (after drinks.js: its interstitial) -->
+  <script src="src/ui-manager.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerUI, the manager's screens -->
+  <script src="src/ui-manager-match.js"></script><!-- MANAGER CAREER (1.4): Match Day and the match report -->
+  <script src="src/auction-night.js"></script><!-- AUCTION NIGHT (12 Nov): TC.AuctionNight, an auction already held as a show (pure) -->
+  <script src="src/draft-night.js"></script><!-- LEAGUES (20 Nov): TC.DraftNight, a draft league's night as a show (pure) -->
+  <script src="src/ui-auction-night.js"></script><!-- AUCTION NIGHT (12 Nov): TC.AuctionNightUI, the show's screen (Pro draft, Manager auction day) -->
+  <script src="src/ui-draft-night.js"></script><!-- LEAGUES-S2 (20 Nov): TC.DraftNightUI, DRAFT NIGHT's screen -->
+  <script src="src/ui-pro-leagues.js"></script><!-- LEAGUES-S2 (20 Nov): TC.ProLeaguesUI, THE LEAGUES on CONTRACTS and the nights on the hub -->
+  <script src="src/ui-league-tables.js"></script><!-- LEAGUES-S3A (21 Nov): TC.LeagueTablesUI, THE LEAGUES: every franchise league's table, roll of champions and records -->
+  <script src="src/ui-manager-auction.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerAuctionUI, the auction room -->
+  <script src="src/ui-manager-dynasty.js"></script><!-- MANAGER CAREER (1.4): THE DYNASTY's screens (the academy, the club, the development report) -->
+  <script src="src/ui-manager-career.js"></script><!-- MANAGER CAREER (1.4): MY CAREER (jobs, the market, the record, history), THE INTERVIEW, THE OFFER -->
+  <script src="src/ui-manager-legends.js"></script><!-- LEGENDS AND HISTORY: LEGENDS, its picker, the XIs, the moments, the result -->
+  <script src="src/ui-manager-history.js"></script><!-- LEGENDS AND HISTORY: the club history, the honours board, the season's card -->
+  <script src="src/ui-manager-club.js"></script><!-- YOUR CLUB (1.4): THE OFFICE, EDIT PLAYERS, EDIT MY CLUB, THE TABLE, LOANS, WHO MIGHT RETIRE OR LEAVE -->
+  <script src="src/ui-manager-charter.js"></script><!-- CONTENT-B2: THE CLUB CHARTER (THE CLUB's CHARTER tab, the signing sheet, the review's card, the honours board's banners) -->
+  <script src="src/ui-manager-season.js"></script><!-- MGR-SEASON (17 Nov): THE SEASON AHEAD card, the hub's THE SUMMER strip, THE BOARD's link -->
+  <script src="src/ui-manager-rival.js"></script><!-- MGR-RIVAL (17 Nov): the rival on Match Day, the report, the hub, MY CAREER; a squad moment in the inbox -->
+  <script src="src/ui-manager-challenges.js"></script><!-- MGR-CHALLENGES (19 Nov): the CHALLENGES row and list, the letter's block, the hub line, the end card, MY CAREER's card -->
+  <script src="src/ui-manager-field.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerFieldUI, THE FIELD EDITOR -->
+  <script src="src/manager-match.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerCentre, the match centre (the 2D top-down view, WATCH, SIM TO, the sliders) -->
+  <script src="src/set-field-button.js"></script><!-- REAL-FIELDS (11 Dec): TC.SetFieldButton, SET · FIELD, the one button that sets a field -->
+  <script src="src/ui-bowl.js"></script>
+  <script src="src/ui-bat-advanced.js"></script><!-- ADVANCED BATTING (28 Oct): TC.BatAdvUI, its controls and cards -->
+  <script src="src/ui-bat-swipe.js"></script><!-- SWIPE-BAT (17 Nov): TC.BatSwipeUI, the swipe pad and its pills -->
+  <script src="src/field-button.js"></script>
+  <script src="src/manual-run-ui.js"></script><!-- MANUAL RUNNING (11 Dec): TC.ManualRunUI, RUN and SEND BACK -->
+  <script src="src/move-buttons.js"></script><!-- MOVE BUTTONS (12 Dec): TC.MoveButtons, the saved layout and its rules -->
+  <script src="src/ui-catch.js"></script>
+  <script src="src/catch-nets.js"></script><!-- CATCH-NETS (17 Nov): TC.CatchNets, catch practice beside the nets (a Nets drill) -->
+  <script src="src/keeper-nets.js"></script><!-- BALL-AGE (19 Nov): TC.KeeperNets, THE KEEPER'S NETS (a Nets drill for the gloves) -->
+  <script src="src/catch-lesson.js"></script><!-- CATCH-LESSON (5 Dec): TC.CatchLesson, the catching lesson after the batting tutorial and the guided first dive's flag -->
+  <script src="src/ui-modes.js"></script><!-- C-modes (Update 1.3): TC.ModesUI, the mode screens -->
+  <script src="src/ui-series.js"></script><!-- MAKE-A-SERIES (19 Nov): TC.SeriesUI, MAKE A SERIES' builder and screens on TC.ModesUI's layer -->
+  <script src="src/broadcast.js"></script><!-- C-match (Update 1.3): the broadcast layer (DRS, the toss, cards, captaincy, photo mode, clips, the first five minutes) -->
+  <script src="src/field-plot.js"></script><!-- THE FIELD PLOT (8 Nov): TC.FieldPlot, the one bird's-eye field map (the captain's editor, the scoreboard's FIELD tab, the field's flash) -->
+  <script src="src/ui-captain.js"></script><!-- CAPTAINCY (1.3.8): TC.CaptainUI (the call card, the field editor, the toss's cards, the armband, the book) -->
+  <script src="src/win-predictor.js"></script><!-- WIN-PREDICTOR (19 Nov): TC.WinPredictor, the chance of winning from a table per format (pure) -->
+  <script src="src/board.js"></script><!-- LIVE SCOREBOARD (wave 2): TC.Board, a match in play as the scoreboard's data (pure) -->
+  <script src="src/moments.js"></script><!-- MOMENTS (8 Nov): TC.Moments, the innings break's key moments and the near misses' thresholds (pure) -->
+  <script src="src/name-card.js"></script><!-- NAME TAPS (15 Nov): TC.NameCard, a name a button that opens his card -->
+  <script src="src/ui-board.js"></script><!-- LIVE SCOREBOARD (wave 2): TC.BoardUI, the scoreboard panel, the field's flash, the one-time hint -->
+  <script src="src/game.js"></script>
+  <script src="src/career-flow.js"></script>
+  <script src="src/trophy-stage.js"></script><!-- SIM-TROPHY (22 Nov): TC.TrophyStage, the trophy on its stand in the menu world (Quick Play's stage path; the Pro Career's short title moment) -->
+  <script src="src/team-photo.js"></script><!-- KEEPSAKES (22 Nov): TC.TeamPhoto, the team photo drawn from its record; the short moment after a title -->
+  <script src="src/pro-flow.js"></script>
+  <script src="src/manager-flow.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerFlow, the mode's flow -->
+  <script src="src/ui-manager-tour.js"></script><!-- MANAGER TOUR (launch): TC.ManagerTour, the assistant's guided first season, the "?" pages, How to Play's Manager pages -->
+  <script src="src/famous-sides.js"></script><!-- FAMOUS-SIDES (27 Nov): TC.FamousSides, the big rivalries for the practice match and the Daily Challenge -->
+  <script src="src/scenarios.js"></script><!-- Update 1.3 Phase 4: TC.Scenarios, the weekly scenario challenges -->
+  <script src="src/name-guard.js"></script><!-- WEEKLY-REAL (15 Nov): TC.NameGuard, real names (as hashes) kept out of words sent after launch -->
+  <script src="src/scenario-weeks.js"></script><!-- WEEKLY-REAL (15 Nov): TC.ScenarioWeeks, THIS WEEK follows the real cricket calendar (built-in or Remote Config) -->
+  <script src="src/first-chase.js"></script><!-- OWNER-CALLS-19 (19 Nov): TC.FirstChase, a new player's first Quick Chase asks about 10 an over -->
+  <script src="src/first-five.js"></script><!-- FIRST-FIVE (27 Nov): TC.FirstFive, the first chase's script: one control a ball, the NOW ring, the safe first over, the counters -->
+  <script src="src/timing-help.js"></script><!-- BATTING-BALANCE (10 Dec): TC.TimingHelp, EARLY (or LATE) twice running: one line under the chip says what to do -->
+  <script src="src/learn-find.js"></script><!-- LEARN-FIND (5 Dec): TC.LearnFind, the title's LEARN TO BAT card: the video link (Remote Config how_to_bat_url) and its analytics -->
+  <script src="src/practice-match.js"></script><!-- FTUE (12 Nov): TC.PracticeMatch, the free 5-over practice match after the first chase (the whole team) -->
+  <script src="src/modes.js"></script><!-- C-modes (Update 1.3): TC.Modes, the Quick Play mode flows -->
+  <script src="src/qp-match.js"></script><!-- QP-MATCH (30 Nov): TC.QPMatch, PLAY A MATCH (T10, T20, 50 overs, Test; any two sides) and its flow (after modes.js) -->
+  <script src="src/match-keep.js"></script><!-- RENDERER-KILLS (12 Dec): TC.MatchKeep, the live match on disk at every dead ball; a match lost with the renderer comes straight back -->
+  <script src="src/series.js"></script><!-- MAKE-A-SERIES (19 Nov): TC.Series, MAKE A SERIES / A TOURNAMENT on TC.Comp (after modes.js: its flow) -->
+  <script src="src/gully.js"></script><!-- GULLY (19 Nov): TC.Gully, street cricket with house rules (a PLAY NOW mode through TC.Modes.addMode) -->
+  <script src="src/gully-invite.js"></script><!-- GULLY (19 Nov): TC.GullyInvite, the Pro Career's rare invite to play a round on a retired big hitter's street-cricket channel -->
+  <script src="src/garden.js"></script><!-- BACK-GARDEN (24 Nov): TC.Garden, THE BACK GARDEN: a daily 12-ball target round (a PLAY NOW mode through TC.Modes.addMode) -->
+  <script src="src/hallway.js"></script><!-- HALLWAY (27 Nov): TC.Hallway, THE HALLWAY: twelve balls in a hallway in four homes (a PLAY NOW mode through TC.Modes.addMode; TC.Hallway.start for the career) -->
+  <script src="src/pro-home.js"></script><!-- HOME-PLACE (27 Nov): TC.ProHome, HOME in the Pro Career: where he lives, the people there, the moments (pure) -->
+  <script src="src/ui-pro-home.js"></script><!-- HOME-PLACE (27 Nov): TC.ProHomeUI, the hub tile tile-home, the HOME screen, its message line -->
+  <script src="src/analytics.js"></script><!-- wave 2: TC.Analytics, Firebase Analytics' few events (the app only, consent respected) -->
+  <script src="src/ad-ledger.js"></script><!-- ADS-BEST (27 Nov): TC.AdLedger, the game's own count of its adverts (minutes between them, the rewarded opt-in; the hour cap, off by default; after analytics.js: its tap) -->
+  <script src="src/achievement-ids.js"></script><!-- wave 2: TC.PGS_IDS, our achievement / leaderboard names -> Play Games ids -->
+  <script src="src/achievements.js"></script><!-- wave 2: TC.Achievements, the 45, kept on the phone first -->
+  <script src="src/locker.js"></script><!-- THE LOCKER (12 Nov): TC.Locker, the earned cosmetics' rules from the real saves (never a cheat career) -->
+  <script src="src/seasons.js"></script><!-- SEASONS (19 Nov): TC.Seasons, a window on the real calendar with three goals, a Locker item and a cabinet medal (THE SUMMER OF TESTS); after locker.js -->
+  <script src="src/ui-seasons.js"></script><!-- SEASONS (19 Nov): TC.SeasonsUI, its PLAY NOW strip, the goals' sheet, the honours board (after ui-modes.js and ui-coins.js) -->
+  <script src="src/pro-stats.js"></script><!-- MORE STATS (1.4): TC.ProStats, running totals (phases, bowler types, shots, timing ...) and the lifetime ledger; after game.js: it listens to TC.Game ball_live -->
+  <script src="src/pro-coach-notes.js"></script><!-- COACH-NOTES (17 Nov): TC.ProCoachNotes, THE COACH'S NOTES: his batting timing every five matches played by hand, in words (pure); after game.js: it listens to TC.Game ball_live -->
+  <script src="src/timing-card.js"></script><!-- TIMING-CARD (17 Nov): TC.TimingCard, YOUR TIMING on the result card in plain words (MIDDLED 6 OUT OF 10 · USUALLY A TOUCH LATE), the tap-along check offered once; after game.js: it listens to TC.Game ball_live -->
+  <script src="src/quick-stats.js"></script><!-- STATS BY DIFFICULTY (25 Oct): TC.QuickStats, Play Now's matches kept per difficulty; after game.js: it listens to TC.Game match_end -->
+  <script src="src/week-card.js"></script><!-- SHARE-XI (19 Nov): TC.WeekCard, YOUR FIRST WEEK: one share card on the seventh day he plays (the title, nothing else up); after game.js: it listens to TC.Game ball_live -->
+  <script src="src/shot-book.js"></script><!-- SHOT-BOOK (19 Nov): TC.ShotBook, every shot and ball, the input per scheme, the counts (pure) -->
+  <script src="src/shot-book-stage.js"></script><!-- SHOT-BOOK (19 Nov): TC.ShotBookStage, one existing clip on a loop in a small 3D view -->
+  <script src="src/ui-shot-book.js"></script><!-- SHOT-BOOK (19 Nov): TC.ShotBookUI, THE SHOT BOOK's screens; after game.js: it listens to TC.Game ball_live -->
+  <script src="src/ui-move-buttons.js"></script><!-- MOVE BUTTONS (12 Dec): TC.MoveButtonsUI, the editor (Settings > CONTROLS) -->
+  <script src="src/play-games.js"></script><!-- wave 2: TC.PlayGames, Google Play Games (sign-in, achievements, leaderboards, the cloud save) -->
+  <script src="src/save-backup.js"></script><!-- SAVES, 12 Nov: TC.SaveBackup, every career in one file (Settings: SAVE BACKUP) -->
+  <script src="src/your-saves.js"></script><!-- YOUR-SAVES, 6 Dec: TC.YourSaves, every career and its older copies, with RESTORE (Settings: SAVE BACKUP) -->
+  <script src="src/phone-audio.js"></script><!-- AE-SHELL, 20 Nov: TC.PhoneAudio, the game's sound holds for a phone call; the phone's audio output delay (after store.js: chains TC.Native._push) -->
+  <script src="src/bugreport.js"></script><!-- 1.3.14: TC.BugReport, REPORT A PROBLEM (the flight recorder and the bug file) -->
+  <script src="src/review.js"></script><!-- build item 11: TC.Review, when Google Play's own rating card may be asked for (Android; after analytics.js: its tap) -->
+  <script src="src/referrer.js"></script><!-- REFERRER (17 Nov): TC.Referrer, a friend's code from Play's install referrer, opened after the first chase -->
+  <script src="src/app-update.js"></script><!-- IN-APP-UPDATE (4 Dec): TC.AppUpdate, Google Play's In-App Updates (FLEXIBLE only): the title's update chip -->
+  <script src="src/full-moment.js"></script><!-- FULL-GAME-MOMENT (11 Dec): TC.FullMoment, what the Full Game gives, said once after a first hundred, five-for or trophy (after review.js: its rules ask it) -->
+  <script src="src/main.js"></script>
+  <script src="src/desktop-controls.js"></script>
+</body>
+</html>
