@@ -716,8 +716,8 @@ pl('Xavier Bartlett','bowler','R','R','seam','RFM',44,78)
 ]
 },
 {
-id:'PSL',pdId:'sup',name:'Pakistan Super League',short:'PSL 2026',season:'2026',nation:'PAK',format:'T20',
-blurb:'Season 11 with 8 franchises including Hyderabad Kingsmen & Rawalpindiz.',
+id:'PSL',pdId:'sup',name:'Pakistan Super League',short:'PSL 2026',season:'2026',nation:'PAK',format:'T20',formatDesc:'ROUND ROBIN · PSL PLAYOFFS',
+blurb:'Season 11 with 8 franchises including Hyderabad Kingsmen & Rawalpindiz. Round Robin + PSL Playoffs.',
 teams:[
 {code:'PZ',name:'Peshawar Zalmi',short:'Zalmi',city:'Peshawar',ground:'Arbab Niaz Stadium',stadium:'oldbazaar',strength:0.82,
 kit:{shirt:'#F7D21E',trousers:'#141414',accent:'#141414',helmet:'#141414',cap:'#F7D21E'},
@@ -735,7 +735,8 @@ pl('Aamir Jamal','allrounder','R','R','fast','RFM',66,76),
 pl('Mirza Tahir Baig','batter','R','R',null,null,71,30),
 pl('Sufiyan Muqeem','bowler','L','L','legspin','LAC',36,78),
 pl('Nahid Rana','bowler','R','R','fast','RF',32,79),
-pl('Ali Raza','bowler','R','R','fast','RF',34,74)
+pl('Ali Raza','bowler','R','R','fast','RF',34,74),
+pl('Luke Wood','bowler','L','L','fast','LF',40,77)
 ]},
 {code:'HK',name:'Hyderabad Kingsmen',short:'Kingsmen',city:'Hyderabad',ground:'Niaz Stadium',stadium:'westville',strength:0.79,
 kit:{shirt:'#1A1A1A',trousers:'#800010',accent:'#C9A227',helmet:'#1A1A1A',cap:'#800010'},
@@ -752,7 +753,9 @@ pl('Mohammad Hasnain','bowler','R','R','fast','RF',34,77),
 pl('Akif Javed','bowler','L','L','fast','LF',34,74),
 pl('Faisal Akram','bowler','L','L','legspin','LAC',34,73),
 pl('Ihsanullah','bowler','R','R','fast','RF',32,78),
-pl('Shahnawaz Dahani','bowler','R','R','fast','RF',32,74)
+pl('Shahnawaz Dahani','bowler','R','R','fast','RF',32,74),
+pl('Dawid Malan','batter','L','R',null,null,79,30),
+pl('Riley Meredith','bowler','R','R','fast','RF',32,78)
 ]},
 {code:'IU',name:'Islamabad United',short:'United',city:'Islamabad',ground:'Rawalpindi Cricket Stadium',stadium:'starring',strength:0.81,
 kit:{shirt:'#002051',trousers:'#0A1020',accent:'#F21F23',helmet:'#0A1020',cap:'#F21F23'},
@@ -769,7 +772,9 @@ pl('Azam Khan','keeper','R','R',null,null,76,30),
 pl('Mohammad Wasim Jr','bowler','R','R','fast','RF',48,79),
 pl('Shamar Joseph','bowler','R','R','fast','RF',36,81),
 pl('Richard Gleeson','bowler','R','R','fast','RF',32,76),
-pl('Salman Irshad','bowler','R','R','fast','RF',34,74)
+pl('Salman Irshad','bowler','R','R','fast','RF',34,74),
+pl('Matthew Short','allrounder','R','R','offspin','OB',79,64),
+pl('Ben Dwarshuis','allrounder','L','L','fast','LF',54,78)
 ]},
 {code:'KK',name:'Karachi Kings',short:'Kings',city:'Karachi',ground:'National Bank Stadium',stadium:'seaview',strength:0.8,
 kit:{shirt:'#1530C8',trousers:'#0A1428',accent:'#C8102E',helmet:'#0A1428',cap:'#1530C8'},
@@ -778,7 +783,7 @@ squad:[
 pl('David Warner','batter','L','R',null,null,83,30,0,1),
 pl('Johnson Charles','keeper','R','R',null,null,77,30,1,0),
 pl('Shan Masood','batter','L','R',null,null,77,30),
-pl('Salman Ali Agha','allrounder','R','R','offspin','OB',79,66),
+pl('Tim Seifert','keeper','R','R',null,null,78,30),
 pl('Khushdil Shah','allrounder','L','L','offspin','SLA',74,66),
 pl('Moeen Ali','allrounder','L','R','offspin','OB',77,74),
 pl('Mohammad Nawaz','allrounder','L','L','offspin','SLA',68,75),
@@ -786,7 +791,9 @@ pl('Hasan Ali','bowler','R','R','fast','RFM',46,80),
 pl('Adam Zampa','bowler','R','R','legspin','LB',36,83),
 pl('Mir Hamza','bowler','L','L','seam','LF',34,76),
 pl('Abbas Afridi','bowler','R','R','fast','RFM',44,76),
-pl('Zahid Mahmood','bowler','R','R','legspin','LB',34,74)
+pl('Zahid Mahmood','bowler','R','R','legspin','LB',34,74),
+pl('Irfan Khan Niazi','batter','R','R',null,null,74,30),
+pl('Arafat Minhas','allrounder','L','L','offspin','SLA',64,72)
 ]},
 {code:'LQ',name:'Lahore Qalandars',short:'Qalandars',city:'Lahore',ground:'Gaddafi Stadium',stadium:'riverside',strength:0.82,
 kit:{shirt:'#0E7C3A',trousers:'#082B16',accent:'#C8102E',helmet:'#082B16',cap:'#0E7C3A'},
@@ -803,7 +810,9 @@ pl('Haris Rauf','bowler','R','R','fast','RF',36,85),
 pl('Usama Mir','bowler','R','R','legspin','LB',44,78),
 pl('Gudakesh Motie','bowler','L','L','offspin','SLA',48,80),
 pl('Ubaid Shah','bowler','R','R','fast','RF',32,74),
-pl('Zaman Khan','bowler','R','R','fast','RF',30,78)
+pl('Zaman Khan','bowler','R','R','fast','RF',30,78),
+pl('Mohammad Naeem','batter','R','R',null,null,73,30),
+pl('Asif Afridi','bowler','L','L','offspin','SLA',42,74)
 ]},
 {code:'MS',name:'Multan Sultans',short:'Sultans',city:'Multan',ground:'Multan Cricket Stadium',stadium:'orchard',strength:0.79,
 kit:{shirt:'#0E6B4B',trousers:'#08261B',accent:'#E8B83A',helmet:'#08261B',cap:'#0E6B4B'},
@@ -813,14 +822,16 @@ pl('Ashton Turner','batter','R','R','offspin','OB',78,52,0,1),
 pl('Yasir Khan','batter','R','R',null,null,74,30),
 pl('Kamran Ghulam','batter','R','R','offspin','SLA',75,48),
 pl('Shai Hope','keeper','R','R',null,null,81,30,1,0),
-pl('Iftikhar Ahmed','allrounder','R','R','offspin','OB',75,64),
+pl('Hussain Talat','allrounder','L','R','seam','RM',74,62),
 pl('Chris Jordan','bowler','R','R','fast','RF',56,79),
 pl('David Willey','allrounder','L','L','seam','LF',64,77),
 pl('Mohammad Ali','bowler','R','R','seam','RFM',34,76),
 pl('Usman Qadir','bowler','L','R','legspin','LB',38,73),
 pl('Reece Topley','bowler','R','L','fast','LF',34,79),
-pl('Khushdil Shah','allrounder','L','L','offspin','SLA',72,62),
-pl('Muhammad Amir Khan','bowler','R','R','fast','RF',34,73)
+pl('Michael Neser','allrounder','R','R','seam','RFM',64,78),
+pl('Muhammad Amir Khan','bowler','R','R','fast','RF',34,73),
+pl('Tayyab Abbas','bowler','R','R','seam','RFM',32,72),
+pl('Shahid Aziz','allrounder','R','R','seam','RM',64,71)
 ]},
 {code:'QG',name:'Quetta Gladiators',short:'Gladiators',city:'Quetta',ground:'Bugti Stadium',stadium:'valleyround',strength:0.79,
 kit:{shirt:'#5B21B6',trousers:'#230A44',accent:'#E8B83A',helmet:'#230A44',cap:'#5B21B6'},
@@ -832,12 +843,14 @@ pl('Rilee Rossouw','batter','L','R',null,null,81,30),
 pl('Kusal Perera','keeper','L','L',null,null,78,30),
 pl('Hassan Nawaz','batter','R','R',null,null,74,30),
 pl('Tom Curran','allrounder','R','R','seam','RFM',64,77),
-pl('Faheem Ashraf','allrounder','L','R','seam','RFM',66,74),
+pl('Wanindu Hasaranga','allrounder','R','R','legspin','LB',66,84),
 pl('Abrar Ahmed','bowler','R','R','legspin','LB',32,83),
 pl('Spencer Johnson','bowler','L','L','fast','LF',34,81),
 pl('Usman Tariq','bowler','R','R','offspin','OB',34,75),
 pl('Mohammad Amir','bowler','L','L','fast','LF',40,81),
-pl('Khurram Shahzad','bowler','R','R','seam','RFM',36,75)
+pl('Khurram Shahzad','bowler','R','R','seam','RFM',36,75),
+pl('Finn Allen','batter','R','R',null,null,80,30),
+pl('Kyle Jamieson','bowler','R','R','fast','RF',48,79)
 ]},
 {code:'RDZ',name:'Rawalpindiz',short:'Pindiz',city:'Rawalpindi',ground:'Rawalpindi Cricket Stadium',stadium:'starring',strength:0.8,
 kit:{shirt:'#1E3A8A',trousers:'#0A1428',accent:'#E8B83A',helmet:'#0A1428',cap:'#1E3A8A'},
@@ -847,14 +860,16 @@ pl('Mohammad Rizwan','keeper','R','R',null,null,86,30,1,1),
 pl('Sam Billings','keeper','R','R',null,null,77,30),
 pl('Daryl Mitchell','allrounder','R','R','seam','RM',83,64),
 pl('Imam-ul-Haq','batter','L','R',null,null,78,30),
-pl('Shoaib Malik','allrounder','R','R','offspin','OB',75,62),
-pl('Mohammad Hafeez','allrounder','R','R','offspin','OB',74,64),
-pl('Shadab Khan','allrounder','R','R','legspin','LB',75,78),
+pl('Rovman Powell','batter','R','R','seam','RM',80,48),
+pl('Mohammad Huraira','batter','R','R',null,null,74,30),
+pl('Aamer Yamin','allrounder','R','R','seam','RFM',62,72),
 pl('Naseem Shah','bowler','R','R','fast','RF',42,84),
-pl('Zaman Khan','bowler','R','R','fast','RF',30,78),
 pl('Haris Sohail','batter','L','L',null,null,74,40),
 pl('Mehran Mumtaz','bowler','L','L','offspin','SLA',40,73),
-pl('Akif Javed','bowler','L','L','fast','LF',32,74)
+pl('Sajid Khan','bowler','R','R','offspin','OB',44,76),
+pl('Noman Ali','bowler','L','L','offspin','SLA',42,77),
+pl('Mohammad Abbas','bowler','R','R','seam','RM',36,78),
+pl('Hunain Shah','bowler','R','R','fast','RF',32,74)
 ]}
 ]
 },
@@ -986,7 +1001,7 @@ kit:{shirt:'#97D700',trousers:'#141414',accent:'#141414',helmet:'#141414',cap:'#
 blurb:'Electric pace and Warner-led aggression in Western Sydney.',
 squad:[
 pl('David Warner','batter','L','R',null,null,84,30,0,1),
-pl('Cameron Bancroft','batter','R','R',null,null,76,30),
+pl('Jason Sangha','batter','R','R','legspin','LB',74,46),
 pl('Sam Billings','keeper','R','R',null,null,78,30,1,0),
 pl('Matthew Gilkes','keeper','L','R',null,null,74,30),
 pl('Oliver Davies','batter','R','R',null,null,75,30),
@@ -996,7 +1011,7 @@ pl('Nathan McAndrew','allrounder','R','R','seam','RFM',58,76),
 pl('Lockie Ferguson','bowler','R','R','fast','RF',36,83),
 pl('Wes Agar','bowler','R','R','fast','RF',36,75),
 pl('Tanveer Sangha','bowler','R','R','legspin','LB',38,78),
-pl('Liam Hatcher','bowler','R','R','fast','RF',32,74)
+pl('Sam Konstas','batter','R','R',null,null,74,30)
 ]}
 ]
 },
@@ -1027,7 +1042,7 @@ blurb:'Season 4 runners-up brimming with match-winners at Centurion.',
 squad:[
 pl('Phil Salt','keeper','R','R',null,null,84,30,1,0),
 pl('Temba Bavuma','batter','R','R',null,null,79,30),
-pl('Rassie van der Dussen','batter','R','R',null,null,81,30),
+pl('Kyle Mayers','allrounder','L','R','seam','RM',78,70),
 pl('Dewald Brevis','batter','R','R','legspin','LB',79,52),
 pl('Sherfane Rutherford','batter','L','R','seam','RM',78,48),
 pl('Andre Russell','allrounder','R','R','fast','RF',80,76),
@@ -1086,7 +1101,7 @@ pl('Sikandar Raza','allrounder','R','R','offspin','OB',79,76),
 pl('Bjorn Fortuin','bowler','R','L','offspin','SLA',44,77),
 pl('Mujeeb Ur Rahman','bowler','R','R','offspin','OB',42,81),
 pl('Ottneil Baartman','bowler','R','R','seam','RFM',34,79),
-pl('Kwena Maphaka','bowler','L','L','fast','LF',34,76),
+pl('Dayyaan Galiem','allrounder','R','R','seam','RFM',58,73),
 pl('Andile Phehlukwayo','allrounder','L','R','seam','RFM',64,74)
 ]},
 {code:'JSK',name:'Joburg Super Kings',short:'Super Kings',city:'Johannesburg',ground:'Wanderers Stadium',stadium:'koppie',strength:0.81,
@@ -1109,8 +1124,8 @@ pl('Daniel Worrall','bowler','R','R','seam','RFM',44,75)
 ]
 },
 {
-id:'CPL',pdId:'crn',name:'Caribbean Premier League',short:'CPL 2026',season:'2026',nation:'WIN',format:'T20',
-blurb:'Seven Caribbean franchises including Jamaica Kingsmen & Barbados Tridents.',
+id:'CPL',pdId:'crn',name:'Caribbean Premier League',short:'CPL 2026',season:'2026',nation:'WIN',format:'T20',formatDesc:'ROUND ROBIN · PAGE PLAYOFFS',
+blurb:'Seven Caribbean franchises including Jamaica Kingsmen & Barbados Tridents. Zero overlap 2026 squads.',
 teams:[
 {code:'ABF',name:'Antigua & Barbuda Falcons',short:'Falcons',city:'St John\'s',ground:'Sir Vivian Richards Stadium',stadium:'docks',strength:0.8,
 kit:{shirt:'#FCD116',trousers:'#141414',accent:'#CE1126',helmet:'#141414',cap:'#FCD116'},
@@ -1118,33 +1133,33 @@ blurb:'Defending CPL champions blending island power and spin.',
 squad:[
 pl('Evin Lewis','batter','L','R',null,null,80,30),
 pl('Amir Jangoo','keeper','L','L',null,null,74,30,1,0),
-pl('Brandon King','batter','R','R',null,null,79,30),
-pl('Moeen Ali','allrounder','L','R','offspin','OB',77,74,0,1),
+pl('Jewel Andrew','keeper','R','R',null,null,73,30),
+pl('Fakhar Zaman','batter','L','L',null,null,82,30),
 pl('Fabian Allen','allrounder','R','L','offspin','SLA',71,74),
 pl('Roshon Primus','allrounder','R','R','seam','RM',68,68),
-pl('Shadab Khan','allrounder','R','R','legspin','LB',76,79),
+pl('Shadab Khan','allrounder','R','R','legspin','LB',76,79,0,1),
 pl('Imad Wasim','allrounder','L','L','offspin','SLA',71,77),
-pl('Alzarri Joseph','bowler','R','R','fast','RF',48,82),
-pl('Jayden Seales','bowler','L','R','fast','RF',36,80),
-pl('Mohammad Amir','bowler','L','L','fast','LF',40,81),
-pl('Chris Green','allrounder','R','R','offspin','OB',64,75)
+pl('Chris Green','allrounder','R','R','offspin','OB',64,75),
+pl('Hassan Ali','bowler','R','R','fast','RFM',44,79),
+pl('Kelvin Pitman','bowler','R','R','fast','RF',32,71),
+pl('Kofi James','allrounder','R','R','offspin','OB',68,66)
 ]},
 {code:'JK',name:'Jamaica Kingsmen',short:'Kingsmen',city:'Kingston',ground:'Sabina Park',stadium:'bluemountain',strength:0.79,
 kit:{shirt:'#141414',trousers:'#0A0A0A',accent:'#F4C430',helmet:'#0A0A0A',cap:'#F4C430'},
-blurb:'Jamaica\'s dynamic 2026 entrants led by Rovman Powell at Sabina Park.',
+blurb:'Jamaica\'s dynamic 2026 entrants led by Brandon King at Sabina Park.',
 squad:[
-pl('Brandon King','batter','R','R',null,null,79,30),
-pl('Shai Hope','keeper','R','R',null,null,81,30,1,0),
-pl('Rovman Powell','batter','R','R','seam','RM',81,50,0,1),
-pl('Kyle Mayers','allrounder','L','R','seam','RM',78,70),
-pl('Shimron Hetmyer','batter','L','R',null,null,80,30),
-pl('Roston Chase','allrounder','R','R','offspin','OB',74,76),
-pl('Jason Holder','allrounder','R','R','seam','RFM',70,79),
-pl('Akeal Hosein','bowler','L','L','offspin','SLA',52,79),
-pl('Shamar Joseph','bowler','R','R','fast','RF',36,80),
-pl('Obed McCoy','bowler','L','L','fast','LF',34,76),
+pl('Brandon King','batter','R','R',null,null,80,30,0,1),
+pl('Kennar Lewis','keeper','R','R',null,null,73,30,1,0),
+pl('Jermaine Blackwood','batter','R','R',null,null,73,34),
+pl('Kirk McKenzie','batter','L','R',null,null,72,30),
+pl('Nkrumah Bonner','batter','R','R','legspin','LB',72,48),
+pl('Raymon Reifer','allrounder','L','L','seam','LMF',68,71),
+pl('Odean Smith','allrounder','R','R','fast','RFM',64,74),
 pl('Oshane Thomas','bowler','L','R','fast','RF',32,76),
-pl('Keemo Paul','allrounder','R','R','seam','RFM',64,74)
+pl('Marquino Mindley','bowler','R','R','fast','RFM',34,72),
+pl('Chris Gayle','batter','L','R','offspin','OB',76,46),
+pl('Michael Bracewell','allrounder','L','R','offspin','OB',76,74),
+pl('Imran Khan','bowler','R','R','legspin','LB',40,74)
 ]},
 {code:'TKR',name:'Trinbago Knight Riders',short:'Knight Riders',city:'Port of Spain',ground:'Queen\'s Park Oval',stadium:'grand',strength:0.82,
 kit:{shirt:'#C8102E',trousers:'#141414',accent:'#D1AB3E',helmet:'#141414',cap:'#C8102E'},
@@ -1177,7 +1192,7 @@ pl('Dwaine Pretorius','allrounder','R','R','seam','RFM',66,76),
 pl('Gudakesh Motie','bowler','L','L','offspin','SLA',48,81),
 pl('Imran Tahir','bowler','R','R','legspin','LB',32,81,0,1),
 pl('Shamar Joseph','bowler','R','R','fast','RF',36,81),
-pl('Khary Pierre','bowler','L','L','offspin','SLA',40,74),
+pl('Keemo Paul','allrounder','R','R','seam','RFM',64,74),
 pl('Junior Sinclair','allrounder','R','R','offspin','OB',64,70)
 ]},
 {code:'SLK',name:'Saint Lucia Kings',short:'Kings',city:'Gros Islet',ground:'Daren Sammy Stadium',stadium:'westville',strength:0.79,
@@ -1202,30 +1217,30 @@ kit:{shirt:'#1E5AA8',trousers:'#0E1F3A',accent:'#F7D21E',helmet:'#0E1F3A',cap:'#
 blurb:'Iconic blue and gold restored at Kensington Oval with de Kock.',
 squad:[
 pl('Quinton de Kock','keeper','L','L',null,null,84,30,1,1),
-pl('Brandon King','batter','R','R',null,null,79,30),
+pl('Kraigg Brathwaite','batter','R','R',null,null,72,30),
 pl('Rovman Powell','batter','R','R','seam','RM',80,48),
 pl('Sherfane Rutherford','batter','L','R','seam','RM',78,48),
 pl('David Miller','batter','L','R',null,null,83,30),
-pl('Alick Athanaze','batter','L','R','offspin','OB',75,46),
+pl('Rahkeem Cornwall','allrounder','R','R','offspin','OB',68,75),
 pl('Jason Holder','allrounder','R','R','seam','RFM',70,79),
-pl('Gudakesh Motie','bowler','L','L','offspin','SLA',48,80),
 pl('Maheesh Theekshana','bowler','R','R','offspin','OB',38,80),
 pl('Obed McCoy','bowler','L','L','fast','LF',34,76),
 pl('Kemar Roach','bowler','R','R','fast','RF',38,77),
-pl('Ramon Simmonds','bowler','L','L','fast','LF',32,73)
+pl('Ramon Simmonds','bowler','L','L','fast','LF',32,73),
+pl('Nyeem Young','allrounder','R','R','seam','RFM',64,71)
 ]},
 {code:'SNP',name:'St Kitts & Nevis Patriots',short:'Patriots',city:'Basseterre',ground:'Warner Park',stadium:'sugartrain',strength:0.78,
 kit:{shirt:'#C8102E',trousers:'#141414',accent:'#14264A',helmet:'#141414',cap:'#C8102E'},
 blurb:'Short boundaries and huge sixes at Warner Park.',
 squad:[
-pl('Evin Lewis','batter','L','R',null,null,80,30),
+pl('Joshua Da Silva','keeper','R','R',null,null,73,30),
 pl('Andre Fletcher','keeper','R','R',null,null,77,30,1,0),
 pl('Alick Athanaze','batter','L','R','offspin','OB',75,46),
-pl('Kyle Mayers','allrounder','L','R','seam','RM',78,70),
-pl('Jason Holder','allrounder','R','R','seam','RFM',70,80,0,1),
+pl('Kyle Mayers','allrounder','L','R','seam','RM',78,70,0,1),
+pl('Mikyle Louis','batter','R','R',null,null,71,30),
 pl('Mohammad Nawaz','allrounder','L','L','offspin','SLA',68,75),
 pl('Wanindu Hasaranga','allrounder','R','R','legspin','LB',68,85),
-pl('Odean Smith','allrounder','R','R','fast','RFM',64,73),
+pl('Tristan Stubbs','batter','R','R','offspin','OB',82,48),
 pl('Fazalhaq Farooqi','bowler','R','L','fast','LF',32,80),
 pl('Anrich Nortje','bowler','R','R','fast','RF',34,84),
 pl('Dominic Drakes','bowler','L','L','fast','LF',48,74),
@@ -1318,7 +1333,7 @@ pl('Romario Shepherd','allrounder','R','R','seam','RFM',70,76),
 pl('Rashid Khan','bowler','R','R','legspin','LB',60,91),
 pl('Trent Boult','bowler','R','L','fast','LF',38,86),
 pl('Fazalhaq Farooqi','bowler','R','L','fast','LF',32,80),
-pl('Chris Jordan','bowler','R','R','fast','RF',56,79),
+pl('Akeal Hosein','bowler','L','L','offspin','SLA',52,79),
 pl('Allah Ghazanfar','bowler','R','R','offspin','OB',34,78),
 pl('Dwayne Bravo','allrounder','R','R','seam','RFM',62,76)
 ]},
@@ -1331,7 +1346,7 @@ pl('Tom Kohler-Cadmore','batter','R','R',null,null,78,30),
 pl('James Vince','batter','R','R',null,null,79,30),
 pl('Tim David','batter','R','R','offspin','OB',83,42),
 pl('Tom Abell','batter','R','R','seam','RM',74,56),
-pl('Sikandar Raza','allrounder','R','R','offspin','OB',80,77,0,1),
+pl('Jason Roy','batter','R','R',null,null,79,30,0,1),
 pl('Dwaine Pretorius','allrounder','R','R','seam','RFM',66,76),
 pl('Chris Woakes','allrounder','R','R','seam','RFM',62,80),
 pl('Adam Milne','bowler','R','R','fast','RF',38,79),
@@ -1411,16 +1426,21 @@ nation:ld.nation,strength:t.strength,set:'lg-'+ld.id.toLowerCase(),franchise:tru
 };
 });
 }
+function leagueFormatDesc(id){
+var Cup=TC.Party&&TC.Party.worldCup;
+var lf=Cup&&Cup.LEAGUE_FORMATS&&Cup.LEAGUE_FORMATS[id];
+return lf?lf.formatDesc:'ROUND ROBIN · PLAYOFFS';
+}
 function leagueList(){
 var out=LEAGUE_DEFS.map(function(ld){
 return{
 id:ld.id,pdId:ld.pdId,name:ld.name,short:ld.short,season:ld.season,nation:ld.nation,
-format:ld.format,teams:ld.teams.length,blurb:ld.blurb,women:false
+format:ld.format,teams:ld.teams.length,blurb:ld.blurb,women:false,formatDesc:ld.formatDesc||leagueFormatDesc(ld.id)
 };
 });
 out.splice(2,0,{
 id:'HUNDRED',pdId:'hat',name:'The Hundred',short:'THE HUNDRED',season:'2026',nation:'ENG',
-format:'HUNDRED',teams:HUNDRED_TEAMS.length,blurb:HUNDRED_NOTE,women:true
+format:'HUNDRED',teams:HUNDRED_TEAMS.length,blurb:HUNDRED_NOTE,women:true,formatDesc:'ROUND ROBIN · TOP 3 PLAYOFFS'
 });
 return out;
 }
@@ -1461,9 +1481,9 @@ PS.leagueList=leagueList;
 PS.leagueTeams=leagueTeams;
 PS.leagueMeta=function(id){
 var u=String(id||'').toUpperCase();
-if(u==='HUNDRED')return{id:'HUNDRED',pdId:'hat',name:'The Hundred',short:'THE HUNDRED',season:'2026',nation:'ENG',format:'HUNDRED',teams:HUNDRED_TEAMS.length,blurb:HUNDRED_NOTE,women:true};
+if(u==='HUNDRED')return{id:'HUNDRED',pdId:'hat',name:'The Hundred',short:'THE HUNDRED',season:'2026',nation:'ENG',format:'HUNDRED',teams:HUNDRED_TEAMS.length,blurb:HUNDRED_NOTE,women:true,formatDesc:'ROUND ROBIN · TOP 3 PLAYOFFS'};
 var d=findLeagueDef(u);
-return d?{id:d.id,pdId:d.pdId,name:d.name,short:d.short,season:d.season,nation:d.nation,format:d.format,teams:d.teams.length,blurb:d.blurb,women:false}:null;
+return d?{id:d.id,pdId:d.pdId,name:d.name,short:d.short,season:d.season,nation:d.nation,format:d.format,teams:d.teams.length,blurb:d.blurb,women:false,formatDesc:d.formatDesc||leagueFormatDesc(d.id)}:null;
 };
 PS.teamMeta=teamMeta;
 PS.reset=function(){BUILT={stamp:null,t:{}};H_BUILT={stamp:null,t:{}};LG_BUILT={stamp:null,t:{}};};

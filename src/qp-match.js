@@ -214,10 +214,21 @@ writeJ(RECENT_KEY,{v:1,l:l.slice(0,6)});
 
 
 
-function team(ref,fmt){
+function rawTeam(ref,fmt){
 var P=Pro(),g=gOf(ref),b=baseRef(ref);
-if(b.indexOf('ps:')===0&&TC.Data&&typeof TC.Data.getTeam==='function'){
-var pt=TC.Data.getTeam(b.slice(3));
+if(b.indexOf('ps:')===0){
+var pid=b.slice(3),pt=null,PS=TC.PlaySides;
+if(PS){
+try{
+if(typeof PS.isGreat==='function'&&PS.isGreat(pid)&&typeof PS.greatsTeam==='function')pt=PS.greatsTeam(pid);
+else if(typeof PS.isHundred==='function'&&PS.isHundred(pid)&&typeof PS.hundredTeam==='function')pt=PS.hundredTeam(pid);
+else if(typeof PS.isLeagueTeam==='function'&&PS.isLeagueTeam(pid)&&typeof PS.leagueTeam==='function')pt=PS.leagueTeam(pid);
+}catch(e){}
+}
+if(!pt&&TC.Data&&typeof TC.Data.getTeam==='function'){
+var dt=TC.Data.getTeam(pid);
+if(dt&&String(dt.id||'').toUpperCase()===pid.toUpperCase())pt=dt;
+}
 if(pt&&Array.isArray(pt.players)&&pt.players.length>=11){
 var pc=clone(pt);
 pc.ref=ref;
@@ -234,7 +245,22 @@ t.ref=ref;
 return t;
 });
 }
+function team(ref,fmt){
+var t=rawTeam(ref,fmt);
+if(!t)return null;
+if(TC.SquadXI&&typeof TC.SquadXI.applyTeam==='function'){
+try{
+var applied=TC.SquadXI.applyTeam(ref,t);
+if(applied&&Array.isArray(applied.players)&&applied.players.length>=11){
+applied.ref=ref;
+return applied;
+}
+}catch(e){}
+}
+return t;
+}
 var FORMAT_SQ={T10:'T10',HUNDRED:'T20',T20:'T20',ODI:'ODI',TEST:'TEST'};
+QM._rawTeam=rawTeam;
 QM.team=team;
 
 

@@ -1411,17 +1411,70 @@ K.openModal(box,{cls:'pui-modal-card--capmo',label:'Captaincy',onClose:function(
 WU.orderEditor=function(team,onSave){
 var list=arr(team&&team.players).slice();
 var box=h('div','pw-order');
-var paint=function(){
-box.innerHTML='';
-append(box,[h('h3','pui-celebs-t',{text:'BATTING ORDER'}),h('p','sec-note',{text:'This match only.'}),
-h('ol','pw-order-l',null,list.map(function(pl,i){
-var up=btn('btn-icon pw-ord-btn',icon('back'),function(){if(i>0){var x=list[i-1];list[i-1]=list[i];list[i]=x;paint();}},{label:'Up',disabled:i===0});
-var dn=btn('btn-icon pw-ord-btn pw-ord-btn--dn',icon('back'),function(){if(i<list.length-1){var x=list[i+1];list[i+1]=list[i];list[i]=x;paint();}},{label:'Down',disabled:i===list.length-1});
-return h('li',pl.isPlayer?'is-you':'',null,[h('b','num',{text:String(i+1)}),h('span',null,[h('b','tc-fit pw-order-n',null,K.nameEl('span',null,upper(pl.isPlayer?'YOU':pl.short||pl.name))),h('small',null,{text:(ROLE_SHORT[pl.role]||'')+(pl.keeper?' · WK':'')+(pl.captain?' · (C)':'')})]),up,dn]);
-})),
-btn('btn-primary btn-block',[h('span',null,{text:'SAVE THE ORDER'}),icon('next')],function(){K.closeModal(true);if(onSave)onSave(list.map(function(x){return x.id;}));},{fid:'order-save'})]);
+var ol=h('ol','pw-order-l');
+var syncRows=function(){
+var rows=ol.children;
+for(var i=0;i<rows.length;i++){
+var li=rows[i];
+li.setAttribute('data-ord-idx',String(i));
+if(li.children[0])li.children[0].textContent=String(i+1);
+var u=li.children[2],d=li.children[3];
+if(u){
+var uDis=i===0;
+if(uDis){u.setAttribute('aria-disabled','true');u.classList.add('is-disabled');}
+else{u.removeAttribute('aria-disabled');u.classList.remove('is-disabled');}
+}
+if(d){
+var dDis=i===rows.length-1;
+if(dDis){d.setAttribute('aria-disabled','true');d.classList.add('is-disabled');}
+else{d.removeAttribute('aria-disabled');d.classList.remove('is-disabled');}
+}
+}
 };
-paint();
+var move=function(from,delta){
+var to=from+delta;
+if(from<0||from>=list.length||to<0||to>=list.length)return;
+var x=list[from];list[from]=list[to];list[to]=x;
+var rows=ol.children;
+var a=rows[from],b=rows[to];
+if(a&&b){
+if(delta<0)ol.insertBefore(a,b);
+else ol.insertBefore(b,a);
+syncRows();
+}else{
+paintRows();
+}
+};
+var rowIndexOf=function(el){
+var n=el;
+while(n&&n!==ol){
+if(n.hasAttribute&&n.hasAttribute('data-ord-idx')){
+var v=parseInt(n.getAttribute('data-ord-idx'),10);
+return isFinite(v)?v:-1;
+}
+n=n.parentNode;
+}
+return -1;
+};
+var paintRows=function(){
+ol.innerHTML='';
+list.forEach(function(pl,i){
+var up=btn('btn-icon pw-ord-btn',icon('back'),function(ev,el){
+var idx=rowIndexOf(el);
+if(idx>0)move(idx,-1);
+},{label:'Up',disabled:i===0});
+var dn=btn('btn-icon pw-ord-btn pw-ord-btn--dn',icon('back'),function(ev,el){
+var idx=rowIndexOf(el);
+if(idx>=0&&idx<list.length-1)move(idx,1);
+},{label:'Down',disabled:i===list.length-1});
+var li=h('li',pl.isPlayer?'is-you':'',{'data-ord-idx':String(i)},[h('b','num',{text:String(i+1)}),h('span',null,[h('b','tc-fit pw-order-n',null,K.nameEl('span',null,upper(pl.isPlayer?'YOU':pl.short||pl.name))),h('small',null,{text:(ROLE_SHORT[pl.role]||'')+(pl.keeper?' · WK':'')+(pl.captain?' · (C)':'')})]),up,dn]);
+ol.appendChild(li);
+});
+};
+paintRows();
+append(box,[h('h3','pui-celebs-t',{text:'BATTING ORDER'}),h('p','sec-note',{text:'This match only.'}),
+ol,
+btn('btn-primary btn-block',[h('span',null,{text:'SAVE THE ORDER'}),icon('next')],function(){K.closeModal(true);if(onSave)onSave(list.map(function(x){return x.id;}));},{fid:'order-save'})]);
 K.openModal(box,{cls:'pui-modal-card--order',label:'Batting order'});
 };
 WU.sideEl=sideEl;

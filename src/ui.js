@@ -6639,64 +6639,88 @@ img.addEventListener('error',function(){img.style.opacity='0';});
 return img;
 }
 function bentoMain(){
-var pt=proTeaser(),ct=careerTeaser(),mt=null;
+var pt=proTeaser(),mt=null,cup=null;
 try{mt=TC.ManagerFlow&&typeof TC.ManagerFlow.teaser==='function'?TC.ManagerFlow.teaser():null;}catch(e){mt=null;}
+try{cup=TC.Modes&&typeof TC.Modes.cupInProgress==='function'?TC.Modes.cupInProgress():null;}catch(e){cup=null;}
 mt=mt&&typeof mt==='object'?mt:{has:false};
-var cont=continuePick(continueCtx(pt));
 var dayWaits=dailyWaiting();
 var streak=bentoDailyStreak();
 
-// ROW 1 — 4 cards: Tournaments, Quick Play Hero, Career Mode, Manager Mode
-var tournCard=btn('bento-card bento-card--tourn',[
-h('span','bento-crest-wrap',{'aria-hidden':'true'},icon('trophy')),
-h('span','bento-card-eyebrow',{text:'LEAGUES & CUPS'}),
-h('span','bento-card-title',{text:'TOURNAMENTS'}),
-h('span','bento-card-sub',{text:'WC 2027 \u00b7 IPL \u00b7 PSL \u00b7 HUNDRED'})
+// 3 tall RC Swipe–style portrait cards on the left
+var tournTitle=cup?'ONGOING TOURNAMENT':'TOURNAMENTS';
+var tournSub=cup?upper(cup.name)+' \u00b7 '+upper(cup.nationName):'WC 2027 \u00b7 IPL \u00b7 PSL \u00b7 BBL';
+var tournCard=btn('rc-card rc-card--tourn',[
+h('span','rc-card-title',{text:tournTitle}),
+h('span','rc-card-emblem',{'aria-hidden':'true'},[
+h('span','rc-emblem-ring',null,[icon('trophy')])
+]),
+h('span','rc-card-sub',{text:tournSub})
 ],function(ev){
 afterPaint(ev,'hub',function(){
+if(cup&&TC.Modes&&typeof TC.Modes.cupResume==='function'){TC.Modes.cupResume();return;}
 if(TC.ModesUI&&typeof TC.ModesUI.openHub==='function'){TC.ModesUI.openHub('title');return;}
 bentoOpenQM();
 });
-},{label:'Tournaments and Leagues: ODI World Cup 2027, T20 World Cup 2028, IPL, PSL, The Hundred'});
+},{label:tournTitle+': '+tournSub});
 
-var qpCard=btn('bento-card bento-card--qp',[
-bentoCardImg(BENTO_IMG.qp,'Batter swinging through a stadium drive'),
-h('span','bento-scrim',{'aria-hidden':'true'}),
-h('span','bento-card-body',null,[
-h('span','bento-card-eyebrow bento-accent',{text:'INSTANT MATCH'}),
-h('span','bento-card-title bento-card-title--lg',{text:'QUICK PLAY'}),
-h('span','bento-card-sub',{text:'T10 \u00b7 THE HUNDRED \u00b7 T20 \u00b7 ODI'})
+var qpCard=btn('rc-card rc-card--img',[
+h('span','rc-card-title',{text:'QUICK MATCH'}),
+h('span','rc-card-media',{'aria-hidden':'true'},[
+bentoCardImg(BENTO_IMG.qp,'Batter playing a cricket shot','rc-card-photo')
 ]),
-h('span','bento-go',{'aria-hidden':'true',html:ICONS.play})
+h('span','rc-card-sub',{text:'T10 \u00b7 100 \u00b7 T20 \u00b7 ODI \u00b7 TEST'})
 ],function(ev){
 afterPaint(ev,'qmatch',function(){bentoOpenQM();});
-},{label:'Quick Play: T10, The Hundred, T20, ODI',fid:'bento-qp'});
+},{label:'Quick Match: pick teams, Playing XI, format and stadium',fid:'bento-qp'});
 qpCard.setAttribute('data-primary','');
 
 var carName=pt.has&&pt.name?upper(pt.name):'PRO CAREER';
-var carMeta=pt.has?['SEASON '+(pt.season||1),pt.team?upper(pt.team):'',pt.ovr?'OVR '+pt.ovr:''].filter(Boolean).join(' \u00b7 '):'UNLIMITED MATCHES \u00b7 NO TICKETS';
-var carCard=btn('bento-card bento-card--career',[
-bentoCardImg(BENTO_IMG.career,'Cricket batter wearing helmet ready at the crease'),
-h('span','bento-scrim',{'aria-hidden':'true'}),
-h('span','bento-card-body',null,[
-h('span','bento-card-eyebrow bento-accent-cyan',{text:pt.has?'MY CAREER':'START CAREER'}),
-h('span','bento-card-title',{text:carName}),
-h('span','bento-card-sub num',{text:carMeta})
+var carSub=pt.has?['S'+(pt.season||1),pt.team?upper(pt.team):'',pt.ovr?'OVR '+pt.ovr:''].filter(Boolean).join(' \u00b7 '):'CAREER & LEGENDS';
+var carCard=btn('rc-card rc-card--img',[
+h('span','rc-card-title',{text:'TEST & CAREER'}),
+h('span','rc-card-media',{'aria-hidden':'true'},[
+bentoCardImg(BENTO_IMG.career,'Cricket batter ready at the crease','rc-card-photo')
 ]),
-pt.points>0?h('span','bento-badge num',{text:'+'+pt.points+' PTS'}):null
+h('span','rc-card-sub num',{text:carName+' \u00b7 '+carSub})
 ],function(ev){
 afterPaint(ev,'pro',function(){call('onPro');});
 },{label:'Pro Career Mode: Unlimited matches',fid:'bento-career'});
 
-var mgrMeta=mt.has?[mt.team?upper(mt.team):'',mt.season?'S'+mt.season:''].filter(Boolean).join(' \u00b7 '):'RUN A FRANCHISE OR CLUB';
-var mgrCard=btn('bento-card bento-card--mgr',[
-bentoCardImg(BENTO_IMG.mgr,'Golden championship trophy under floodlights'),
-h('span','bento-scrim',{'aria-hidden':'true'}),
-h('span','bento-card-body',null,[
-h('span','bento-card-eyebrow bento-accent-gold',{text:'DUGOUT'}),
-h('span','bento-card-title',{text:'MANAGER'}),
-h('span','bento-card-sub',{text:mgrMeta||'TACTICS \u00b7 AUCTION \u00b7 SEASONS'})
+var cardsCol=h('div','rc-cards-row',null,[tournCard,qpCard,carCard]);
+
+// Right showcase hero panel (sharp athletic cricket visual + quick label)
+var heroCard=btn('rc-showcase',[
+h('span','rc-showcase-media',{'aria-hidden':'true'},[
+bentoCardImg(BENTO_IMG.women,'Cricket action showcase','rc-showcase-img')
+]),
+h('span','rc-showcase-cap',null,[
+h('span','rc-showcase-k',{text:'WOMEN\'S & FRANCHISE CRICKET'}),
+h('span','rc-showcase-t',{text:'THE HUNDRED \u00b7 2026 SQUADS'}),
+h('span','rc-showcase-a',{text:'PLAY NOW \u2192'})
 ])
+],function(ev){
+afterPaint(ev,'women',function(){bentoOpenQM({g:'f'});});
+},{label:'Women\'s Cricket and 2026 franchise squads'});
+
+// Far-right stacked square utility tiles (matching RC Swipe right edge)
+var dailyTile=btn('rc-sq'+(dayWaits?' has-dot':''),[
+icon('star'),
+h('span','rc-sq-l',{text:'DAILY REWARDS'})
+],function(ev){
+afterPaint(ev,'daily',function(){bentoOpenMode('scenario');});
+},{label:'Daily Rewards and Challenges'});
+
+var squadsTile=btn('rc-sq rc-sq--accent',[
+icon('batbowl'),
+h('span','rc-sq-l',{text:'TEAM SQUADS'})
+],function(){
+if(TC.SquadXI&&typeof TC.SquadXI.openHub==='function')TC.SquadXI.openHub({cat:'intl'});
+else bentoOpenLocker();
+},{label:'Manage Teams, Player Pools and Playing XI'});
+
+var mgrTile=btn('rc-sq',[
+icon('trophy'),
+h('span','rc-sq-l',{text:'MANAGER MODE'})
 ],function(ev){
 afterPaint(ev,'mgr',function(){
 try{if(TC.ManagerFlow&&typeof TC.ManagerFlow.open==='function'){TC.ManagerFlow.open();return;}}catch(e){}
@@ -6704,61 +6728,10 @@ bentoOpenQM();
 });
 },{label:'Manager Mode: Run a club or franchise',fid:'bento-mgr'});
 
-// ROW 2 — 3 cards: Women's Cricket & Practice, My Squad & Kit Hub, Daily Challenge
-var womenSubNets=btn('bento-mini-btn',[h('span',null,{text:'NETS'})],function(ev){
-if(ev&&ev.stopPropagation)ev.stopPropagation();
-bentoOpenMode('nets');
-},{label:'Nets practice'});
-var womenSubGully=btn('bento-mini-btn',[h('span',null,{text:'GULLY'})],function(ev){
-if(ev&&ev.stopPropagation)ev.stopPropagation();
-bentoOpenMode('gully');
-},{label:'Gully cricket'});
-var womenMain=btn('bento-card-hit',[
-bentoCardImg(BENTO_IMG.women,'Women cricketer playing a lofted cover drive'),
-h('span','bento-scrim',{'aria-hidden':'true'}),
-h('span','bento-card-body',null,[
-h('span','bento-card-eyebrow bento-accent-pink',{text:'NATIONS & THE HUNDRED'}),
-h('span','bento-card-title',{text:'WOMEN\'S CRICKET'}),
-h('span','bento-card-sub',{text:'FULL MATCH \u00b7 PRACTICE'})
-])
-],function(ev){
-afterPaint(ev,'women',function(){bentoOpenQM({g:'f'});});
-},{label:'Women\'s Cricket Quick Match'});
-var womenCard=h('div','bento-card bento-card--women',null,[womenMain,h('div','bento-mini-row',null,[womenSubNets,womenSubGully])]);
+var rightRail=h('aside','rc-right-rail',null,[dailyTile,squadsTile,mgrTile]);
 
-var squadCard=h('div','bento-card bento-card--squad',null,[
-h('div','bento-squad-head',null,[
-h('span','bento-card-title bento-card-title--sm',{text:'MY SQUAD & KIT'}),
-h('span','bento-card-sub',{text:'GEAR \u00b7 BATS \u00b7 STUMPS'})
-]),
-h('div','bento-gear-row',null,[
-h('div','bento-gear-slot',null,[icon('batbowl'),h('span',null,{text:'BAT'})]),
-h('div','bento-gear-slot',null,[icon('star'),h('span',null,{text:'HELMET'})]),
-h('div','bento-gear-slot',null,[icon('trophy'),h('span',null,{text:'STUMPS'})])
-]),
-h('div','bento-squad-actions',null,[
-btn('bento-act bento-act--blue','MY LOCKER',function(){bentoOpenLocker();},{label:'My Locker and Kit'}),
-btn('bento-act bento-act--gold','STUMP SHOP',function(){bentoOpenCoinShop();},{label:'Stump Shop'})
-])
-]);
-
-var dailyCard=btn('bento-card bento-card--daily'+(dayWaits?' has-dot':''),[
-bentoCardImg(BENTO_IMG.daily,'Cricket ball flying under stadium floodlights at night'),
-h('span','bento-scrim',{'aria-hidden':'true'}),
-h('span','bento-card-body',null,[
-h('span','bento-card-eyebrow bento-accent-gold',{text:dayWaits?'NEW TODAY':'DAILY CHALLENGE'}),
-h('span','bento-card-title',{text:'DAILY TRIAL'}),
-h('span','bento-card-sub num',{text:streak>0?streak+'-DAY STREAK \u00b7 PLAY NOW':'WIN COINS & BRAGGING RIGHTS'})
-]),
-dayWaits?h('span','bento-dot',{'aria-hidden':'true'}):null
-],function(ev){
-afterPaint(ev,'daily',function(){bentoOpenMode('scenario');});
-},{label:'Daily Trial challenge'});
-
-var row1=h('div','bento-row bento-row--top',null,[tournCard,qpCard,carCard,mgrCard]);
-var row2=h('div','bento-row bento-row--bot',null,[womenCard,squadCard,dailyCard]);
-var contBar=cont?h('div','bento-cont-wrap',null,[continueBtn(cont)]):null;
-return h('div','bento-main',null,[contBar,row1,row2]);
+var stageRow=h('div','rc-stage-grid',null,[cardsCol,heroCard,rightRail]);
+return h('div','bento-main rc-main',null,[stageRow]);
 }
 
 function buildTitle(d){
@@ -6768,63 +6741,76 @@ if(d.career!==undefined)S.career=d.career;
 
 var pt=proTeaser(),ct=careerTeaser(),bal=bentoBalance(),streak=bentoDailyStreak();
 var profName=bentoProfileName(pt,ct);
+var pts=pt.points||0;
+var lv=pt.has?(pt.level||1):1;
 
-var topBar=h('header','bento-top',null,[
-h('div','bento-brand',null,[
-h('div','bento-logo',{html:logoSVG('',{shine:false})})
+// Top Bar: italic RC-style wordmark left, skewed dark status bar right
+var topBar=h('header','rc-top',null,[
+h('div','rc-brand',null,[
+h('span','rc-brand-a',{text:'CREASE '}),
+h('span','rc-brand-b',{text:'TO CAP'})
 ]),
-btn('bento-profile',[
-h('span','bento-avatar',{'aria-hidden':'true'},icon('star')),
-h('span','bento-prof-txt',null,[
-h('span','bento-prof-name tc-name',{text:profName}),
-h('span','bento-prof-sub',{text:pt.has?'LV '+(pt.level||1)+' PRO':'PROFILE'})
+h('div','rc-top-right',null,[
+h('div','rc-status-bar',null,[
+btn('rc-stat',[h('span','rc-stat-ic rc-stat-ic--gem',{'aria-hidden':'true'},'\u25c6'),h('span','rc-stat-v num',{text:String(streak)})],function(){bentoOpenMode('scenario');},{label:'Streak days: '+streak}),
+h('span','rc-stat-sep',{'aria-hidden':'true'},'/'),
+btn('rc-stat',[h('span','rc-stat-ic rc-stat-ic--coin',{'aria-hidden':'true'},'C'),h('span','rc-stat-v num',{text:bal.toLocaleString?bal.toLocaleString():String(bal)})],function(){bentoOpenCoinShop();},{label:'Coins: '+bal+'. Open shop'}),
+h('span','rc-stat-sep',{'aria-hidden':'true'},'/'),
+btn('rc-stat',[h('span','rc-stat-tag',{text:'PTS'}),h('span','rc-stat-v num',{text:String(pts)})],function(){call('onPro');},{label:'Career points: '+pts}),
+h('span','rc-stat-sep',{'aria-hidden':'true'},'/'),
+btn('rc-stat rc-stat--prof',[
+h('span','rc-stat-tag rc-stat-tag--xp',{text:'LV'}),
+h('span','rc-stat-v num',{text:String(lv)}),
+h('span','rc-avatar',{'aria-hidden':'true'},icon('star'))
+],function(){if(pt.has)call('onPro');else bentoOpenLocker();},{label:'Profile: '+profName})
+]),
+h('div','rc-prof-line',{text:'LEVEL: '+lv+'  '+upper(profName)})
 ])
-],function(){if(pt.has)call('onPro');else bentoOpenLocker();},{label:'Player profile: '+profName}),
-h('div','bento-top-r',null,[
-btn('bento-coins',[
-h('span','bento-coin-ic',{'aria-hidden':'true'},'C'),
-h('span','bento-coin-v num',{text:bal.toLocaleString?bal.toLocaleString():String(bal)}),
-h('span','bento-coin-plus',{'aria-hidden':'true'},'+')
-],function(){bentoOpenCoinShop();},{label:'Coins: '+bal+'. Open shop'}),
-btn('bento-icbtn',icon('bag'),function(){openShop();},{label:'Shop'}),
-btn('bento-icbtn',icon('book'),function(){
+]);
+
+// Horizontal Utility Text Strip (matching QUESTS · MODS · PROFILE · NETS · TIPS · SETTINGS)
+var utilNav=h('nav','rc-util-nav',{'aria-label':'Menu shortcuts'},[
+btn('rc-util-link','QUESTS',function(){bentoOpenMode('scenario');},{label:'Daily Quests'}),
+btn('rc-util-link','SQUADS',function(){if(TC.SquadXI&&TC.SquadXI.openHub)TC.SquadXI.openHub({cat:'intl'});},{label:'Team Squads and Playing XI'}),
+btn('rc-util-link','PROFILE',function(){if(pt.has)call('onPro');else bentoOpenLocker();},{label:'Profile'}),
+btn('rc-util-link','NETS',function(){bentoOpenMode('nets');},{label:'Practice Nets'}),
+btn('rc-util-link','LOCKER',function(){bentoOpenLocker();},{label:'Locker and Kit'}),
+btn('rc-util-link','TIPS',function(){learnCard();},{label:'How to play tips'}),
+btn('rc-util-link','SETTINGS',function(ev){afterPaint(ev,'settings',function(){if(S.screen==='title')openScreen('settings',null,'title');});},{label:'Settings'})
+]);
+
+// Bottom 5-Tile Navigation Dock (matching HOME · MISSIONS · TOURNAMENTS · MODES · STORE)
+var dock=h('footer','rc-dock-wrap',null,[
+h('nav','rc-dock',{'aria-label':'Primary navigation'},[
+btn('rc-dock-b is-on',[icon('play'),h('span','rc-dock-t',{text:'HOME'})],function(){refreshContinue();},{label:'Home'}),
+btn('rc-dock-b',[icon('star'),h('span','rc-dock-t',{text:'MISSIONS'})],function(){bentoOpenMode('scenario');},{label:'Missions and Daily Challenges'}),
+btn('rc-dock-b',[icon('trophy'),h('span','rc-dock-t',{text:'TOURNAMENTS'})],function(){
+if(TC.ModesUI&&typeof TC.ModesUI.openHub==='function')TC.ModesUI.openHub('title');
+},{label:'Tournaments: ODI WC 2027, T20 WC 2028, IPL, PSL, BBL, SA20, CPL, ILT20, The Hundred'}),
+btn('rc-dock-b',[icon('batbowl'),h('span','rc-dock-t',{text:'MODES'})],function(){
+if(TC.ModesUI&&typeof TC.ModesUI.openHub==='function')TC.ModesUI.openHub('title');
+else bentoOpenQM();
+},{label:'All Game Modes'}),
+btn('rc-dock-b',[icon('bag'),h('span','rc-dock-t',{text:'STORE'})],function(){bentoOpenCoinShop();},{label:'Stump Shop and Store'})
+]),
+h('div','rc-dock-utils',null,[
+btn('rc-icon-u',icon('book'),function(){
 if(TC.RecordBookUI&&typeof TC.RecordBookUI.open==='function')TC.RecordBookUI.open('title');
-else if(TC.LeaderboardsUI&&typeof TC.LeaderboardsUI.open==='function')TC.LeaderboardsUI.open('title');
-},{label:'Records and News'}),
-btn('bento-icbtn',icon('gear'),function(ev){
+},{label:'Record Book'}),
+btn('rc-icon-u',icon('podium'),function(){
+if(TC.LeaderboardsUI&&typeof TC.LeaderboardsUI.open==='function')TC.LeaderboardsUI.open('title');
+},{label:'Leaderboards'}),
+btn('rc-icon-u',icon('gear'),function(ev){
 afterPaint(ev,'settings',function(){if(S.screen==='title')openScreen('settings',null,'title');});
 },{label:'Settings'})
 ])
 ]);
 
-var pips=[];
-for(var i=0;i<5;i++)pips.push(h('span','bento-pip'+(i<Math.min(5,streak)?' is-on':''),{'aria-hidden':'true'}));
-
-var dock=h('footer','bento-dock',null,[
-h('div','bento-streak',{'aria-label':'Daily streak: '+streak+' days'},[
-h('span','bento-streak-l',{text:'STREAK'}),
-h('div','bento-pips',null,pips)
-]),
-h('nav','bento-nav',{'aria-label':'Quick links'},[
-btn('bento-nav-b is-on',[icon('play'),h('span',null,{text:'HOME'})],function(){refreshContinue();},{label:'Home'}),
-btn('bento-nav-b',[icon('book'),h('span',null,{text:'RECORDS'})],function(){
-if(TC.RecordBookUI&&typeof TC.RecordBookUI.open==='function')TC.RecordBookUI.open('title');
-},{label:'Record Book'}),
-btn('bento-nav-b',[icon('podium'),h('span',null,{text:'BOARDS'})],function(){
-if(TC.LeaderboardsUI&&typeof TC.LeaderboardsUI.open==='function')TC.LeaderboardsUI.open('title');
-},{label:'Leaderboards'}),
-btn('bento-nav-b',[icon('batbowl'),h('span',null,{text:'TUTORIAL'})],function(){learnCard();},{label:'Tutorial'})
-]),
-btn('bento-dock-cta',[icon('trophy'),h('span',null,{text:tourOn()?'CAP TOUR':'ALL MODES'})],function(){
-if(tourOn()){call('onCareer');return;}
-if(TC.ModesUI&&typeof TC.ModesUI.openHub==='function')TC.ModesUI.openHub('title');
-},{label:'All Modes and Cap Tour'})
-]);
-
-var el=h('div','bento-shell',{role:'dialog','aria-label':'Crease to Cap'},[
-h('div','bento-bg',{'aria-hidden':'true'}),
+var el=h('div','bento-shell rc-shell',{role:'dialog','aria-label':'Crease to Cap'},[
+h('div','rc-bg',{'aria-hidden':'true'}),
 topBar,
-h('main','bento-stage',null,[bentoMain()]),
+utilNav,
+h('main','rc-stage',null,[bentoMain()]),
 dock
 ]);
 return el;

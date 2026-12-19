@@ -2298,8 +2298,37 @@ var out=[],i,j;
 for(i=0;i<codes.length;i++)for(j=i+1;j<codes.length;j++)out.push([codes[i],codes[j]]);
 return out;
 }
+function doubleRoundRobin(codes){
+var out=roundRobin(codes),rev=out.map(function(p){return[p[1],p[0]];});
+return out.concat(rev);
+}
+var LEAGUE_FORMATS={
+IPL:{playoffType:'page',doubleRR:false,adv:4,formatDesc:'ROUND ROBIN · PAGE PLAYOFFS',flow:['LEAGUE','Q1 (1v2) · ELIM (3v4)','Q2 (L Q1 v W ELIM)','FINAL']},
+PSL:{playoffType:'psl',doubleRR:false,adv:4,formatDesc:'ROUND ROBIN · PSL PLAYOFFS',flow:['LEAGUE','QUALIFIER (1v2) · ELIM 1 (3v4)','ELIM 2 (L Q v W E1)','FINAL']},
+HUNDRED:{playoffType:'top3',doubleRR:false,adv:3,formatDesc:'ROUND ROBIN · TOP 3 PLAYOFFS',flow:['LEAGUE','ELIMINATOR (2v3)','FINAL (1 v W ELIM)']},
+BBL:{playoffType:'bbl',doubleRR:false,adv:4,formatDesc:'ROUND ROBIN · BBL FINALS',flow:['LEAGUE','QUALIFIER (1v2) · KO (3v4)','CHALLENGER (L Q v W KO)','FINAL']},
+SA20:{playoffType:'page',doubleRR:true,adv:4,formatDesc:'DOUBLE RR · PAGE PLAYOFFS',flow:['DOUBLE RR','Q1 (1v2) · ELIM (3v4)','Q2 (L Q1 v W ELIM)','FINAL']},
+CPL:{playoffType:'page',doubleRR:false,adv:4,formatDesc:'ROUND ROBIN · PAGE PLAYOFFS',flow:['LEAGUE','Q1 (1v2) · ELIM (3v4)','Q2 (L Q1 v W ELIM)','FINAL']},
+ILT20:{playoffType:'page',doubleRR:true,adv:4,formatDesc:'DOUBLE RR · PAGE PLAYOFFS',flow:['DOUBLE RR','Q1 (1v2) · ELIM (3v4)','Q2 (L Q1 v W ELIM)','FINAL']}
+};
+var PLAYOFF_LABELS={
+q1:'QUALIFIER 1',elim:'ELIMINATOR',elim1:'ELIMINATOR 1',elim2:'ELIMINATOR 2',
+q2:'QUALIFIER 2',ko:'KNOCKOUT',challenger:'CHALLENGER',semi:'SEMI-FINAL',final:'FINAL'
+};
+var PLAYOFF_FINISH={
+final:'Runners-up',challenger:'Challenger',elim2:'Eliminator 2',q2:'Qualifier 2',
+ko:'Knockout',elim1:'Eliminator 1',elim:'Eliminator',q1:'Qualifier 1',semi:'Semi-finals'
+};
 var Cup={
 TUNING:WC,
+LEAGUE_FORMATS:LEAGUE_FORMATS,
+stageLabel:function(stage,wc){
+if(stage==='group')return wc&&wc.groups&&wc.groups.length===1?'LEAGUE':'GROUP';
+if(stage==='super8')return'SUPER 8';
+if(stage==='super10')return'SUPER 10';
+if(stage==='super6')return'SUPER 6';
+return PLAYOFF_LABELS[stage]||String(stage||'').toUpperCase();
+},
 
 
 quickInnings:function(rng,o,bat,bowl,target){return quickInnings(rng,{overs:o.overs,difficultyId:diffOf(o.difficultyId)},bat,bowl,target);},
@@ -2313,6 +2342,7 @@ var ed=cfg.edition&&WC.editions[cfg.edition]?WC.editions[cfg.edition]:null;
 var lgId=cfg.league?String(cfg.league).toUpperCase():null;
 var PS=TC.PlaySides;
 var lgMeta=lgId&&PS&&typeof PS.leagueMeta==='function'?PS.leagueMeta(lgId):null;
+var lgFmt=lgMeta?LEAGUE_FORMATS[lgMeta.id]||LEAGUE_FORMATS.IPL:null;
 var women= !!cfg.women;
 var format=lgMeta?lgMeta.format:ed?ed.format:(cfg.format==='ODI'?'ODI':'T20');
 var ev=eventShape(format==='HUNDRED'?'T20':format);
@@ -2320,7 +2350,7 @@ var shape,pool,eventId,cupName,hosts=null,dates=null,schedule=null,venues=null;
 if(lgMeta){
 var lTeams=PS.leagueTeams(lgId,women);
 pool=lTeams.map(function(t){return t.id;});
-shape={teams:pool.length,groups:1,then:'semis'};
+shape={teams:pool.length,groups:1,then:lgFmt.playoffType};
 eventId='lg-'+lgId.toLowerCase()+(women?'-w':'');
 cupName=lgMeta.name+(women?' Women':'')+' '+lgMeta.season;
 dates=lgMeta.season;
@@ -2359,14 +2389,21 @@ difficultyId:diffOf(cfg.difficultyId),teams:teams,groups:groups,fixtures:[],tabl
 champion:null,playerOut:false,log:[]};
 if(women)wc.women=true;
 if(ed)wc.edition=ed.id;
-if(lgMeta)wc.league=lgMeta.id;
+if(lgMeta){
+wc.league=lgMeta.id;
+wc.playoffType=lgFmt.playoffType;
+wc.adv=lgFmt.adv;
+wc.doubleRR= !!lgFmt.doubleRR;
+wc.formatDesc=lgFmt.formatDesc;
+}
 if(hosts)wc.hosts=hosts;
 if(dates)wc.dates=dates;
 if(schedule)wc.schedule=schedule;
 if(venues)wc.venues=venues;
 var n=0;
 groups.forEach(function(gr){
-roundRobin(gr.teams).forEach(function(p){wc.fixtures.push({id:'f'+(++n),stage:'group',group:gr.id,grp:tableKey(wc,gr.id),a:p[0],b:p[1],played:false,result:null});});
+var pairs=(lgFmt&&lgFmt.doubleRR)?doubleRoundRobin(gr.teams):roundRobin(gr.teams);
+pairs.forEach(function(p){wc.fixtures.push({id:'f'+(++n),stage:'group',group:gr.id,grp:tableKey(wc,gr.id),a:p[0],b:p[1],played:false,result:null});});
 });
 
 var mine=wc.fixtures.filter(function(f){return f.a===nation||f.b===nation;}),rest=wc.fixtures.filter(function(f){return f.a!==nation&&f.b!==nation;});
@@ -2413,7 +2450,7 @@ var pre=f.pre,cfg={mode:'chase',overs:wc.overs,wickets:wcWickets(wc.overs),batti
 difficultyId:wc.difficultyId,seed:(wc.seed^Math.imul(wc.fixtures.indexOf(f)+1,0x9E3779B1))>>>0,
 final:f.stage==='final'};
 if(pre.ai)cfg.target=pre.ai.runs+1;else cfg.setTotal=true;
-var label=f.stage==='group'?(wc.groups.length===1?'LEAGUE':'GROUP '+f.group):f.stage==='super8'?'SUPER 8 · GROUP '+f.group:f.stage==='super10'?'SUPER 10 · GROUP '+f.group:f.stage==='super6'?'SUPER 6':f.stage==='semi'?'SEMI-FINAL':'FINAL';
+var label=f.stage==='group'?(wc.groups.length===1?'LEAGUE':'GROUP '+f.group):f.stage==='super8'?'SUPER 8 · GROUP '+f.group:f.stage==='super10'?'SUPER 10 · GROUP '+f.group:f.stage==='super6'?'SUPER 6':(PLAYOFF_LABELS[f.stage]||'FINAL');
 return{fixture:f.id,opp:opp,stage:f.stage,label:label,toss:pre.toss,aiInnings:pre.ai,matchConfig:cfg,
 soDue:f.soDue?{playerFirst:f.soDue.first==='ai',mine:f.soDue.mine,ai:f.soDue.ai}:null};
 },
@@ -2454,7 +2491,7 @@ var finish=null;
 if(wc.champion===wc.nation)finish='Champions';
 else if(wc.champion||wc.playerOut){
 var last=path.length?path[path.length-1].stage:'group';
-finish=last==='final'?'Runners-up':last==='semi'?'Semi-finals':last==='super10'?'Super 10':last==='super8'?'Super 8':last==='super6'?'Super 6':(wc.league?'League stage':'Group stage');
+finish=PLAYOFF_FINISH[last]||(last==='super10'?'Super 10':last==='super8'?'Super 8':last==='super6'?'Super 6':(wc.league?'League stage':'Group stage'));
 }
 return{name:wc.name,format:wc.format,stage:wc.stage,champion:wc.champion,finish:finish,played:path.length,won:won,lost:lost,path:path};
 }
@@ -2483,11 +2520,16 @@ return{w:sx.w==='a'?f.a:f.b,n:sx.n};
 }
 return{w:rng()<0.5+0.3*(A.strength-B.strength)?f.a:f.b,n:1};
 }
+function isEliminationStage(stage){
+return stage==='semi'||stage==='final'||stage==='elim'||stage==='elim1'||stage==='elim2'||stage==='q2'||stage==='ko'||stage==='challenger';
+}
 function bookResult(wc,f,ia,ib,firstCode,soCode){
 var winner=ia.runs>ib.runs?f.a:ib.runs>ia.runs?f.b:null;
-var knockout=f.stage==='semi'||f.stage==='final';
+// Losing Qualifier 1 (q1) is NOT elimination — the loser drops to Q2 / Elim 2 / Challenger!
+var knockout=isEliminationStage(f.stage);
 var wn=null,chaser=firstCode===f.a?f.b:f.a,wl=wcWickets(wc.overs),so=null;
 if(!winner){so=cupSuperOver(wc,f,chaser,soCode);winner=so.w;}
+var loser=winner===f.a?f.b:f.a;
 wn=teamOf(wc,winner);
 var chaseInn=chaser===f.a?ia:ib,firstInn=chaser===f.a?ib:ia;
 var soWords=so?(TC.Comp&&TC.Comp.soText?TC.Comp.soText(wn.short,so.n):wn.short+' won the Super Over'):'';
@@ -2495,7 +2537,7 @@ var text=so?'Match tied. '+soWords:winner===chaser&&chaseInn.runs>firstInn.runs?
 wn.short+' won by '+Math.abs(firstInn.runs-chaseInn.runs)+' run'+(Math.abs(firstInn.runs-chaseInn.runs)===1?'':'s');
 f.played=true;
 delete f.soDue;
-f.result={winner:winner,a:ia,b:ib,first:firstCode,text:text};
+f.result={winner:winner,loser:loser,a:ia,b:ib,first:firstCode,text:text};
 if(so){f.result.tied=true;f.result.so=so.n;}
 if(f.grp)bookTable(wc,f.grp,f.a,f.b,ia,ib,winner);
 wc.log.push({id:f.id,stage:f.stage,a:f.a,b:f.b,text:text});
@@ -2503,15 +2545,20 @@ if(wc.log.length>80)wc.log.shift();
 if(f.stage==='final'){wc.champion=winner;wc.stage='done';}
 if((f.a===wc.nation||f.b===wc.nation)&&winner&&winner!==wc.nation&&knockout)wc.playerOut=true;
 }
-
+function findFixByStage(wc,stage){
+for(var i=0;i<wc.fixtures.length;i++)if(wc.fixtures[i].stage===stage)return wc.fixtures[i];
+return null;
+}
 function advanceStage(wc){
 if(wc.champion)return;
 var open=wc.fixtures.some(function(f){return!f.played;});
 if(open)return;
 var n=wc.fixtures.length;
+var pt=wc.playoffType||wc.then;
 if(wc.stage==='group'){
 var keys=wc.groups.map(function(g){return tableKey(wc,g.id);});
-var through={},adv=wc.then==='super6'?3:keys.length===1?4:2;
+var adv=wc.adv||(pt==='top3'?3:wc.then==='super6'?3:keys.length===1?4:2);
+var through={};
 keys.forEach(function(k){for(var p=1;p<=adv;p++){var c=placeOf(wc,k,p);if(c)through[c]=true;}});
 if(!through[wc.nation])wc.playerOut=true;
 if(wc.then==='super6'&&keys.length===2){
@@ -2543,6 +2590,22 @@ roundRobin(codes).forEach(function(p){wc.fixtures.push({id:'f'+(++n),stage:'supe
 });
 return;
 }
+if(pt==='page'||pt==='psl'||pt==='bbl'){
+var k0=keys[0],t1=placeOf(wc,k0,1),t2=placeOf(wc,k0,2),t3=placeOf(wc,k0,3),t4=placeOf(wc,k0,4);
+var eStage=pt==='psl'?'elim1':pt==='bbl'?'ko':'elim';
+wc.stage='q1';
+wc.fixtures.push({id:'f'+(++n),stage:'q1',group:null,a:t1,b:t2,neutral:true,played:false,result:null});
+wc.fixtures.push({id:'f'+(++n),stage:eStage,group:null,a:t3,b:t4,neutral:true,played:false,result:null});
+if([t1,t2,t3,t4].indexOf(wc.nation)<0)wc.playerOut=true;
+return;
+}
+if(pt==='top3'){
+var kh=keys[0],h1=placeOf(wc,kh,1),h2=placeOf(wc,kh,2),h3=placeOf(wc,kh,3);
+wc.stage='elim';
+wc.fixtures.push({id:'f'+(++n),stage:'elim',group:null,a:h2,b:h3,neutral:true,played:false,result:null});
+if([h1,h2,h3].indexOf(wc.nation)<0)wc.playerOut=true;
+return;
+}
 semis(wc,keys,n);
 return;
 }
@@ -2558,6 +2621,37 @@ var sk=[tableKey(wc,'X'),tableKey(wc,'Y')],top={};
 sk.forEach(function(k){[1,2].forEach(function(p){var c=placeOf(wc,k,p);if(c)top[c]=true;});});
 if(!top[wc.nation])wc.playerOut=true;
 semis(wc,sk,n);
+return;
+}
+if(wc.stage==='q1'){
+var q1f=findFixByStage(wc,'q1');
+var elStage=pt==='psl'?'elim1':pt==='bbl'?'ko':'elim';
+var elf=findFixByStage(wc,elStage);
+if(q1f&&elf&&q1f.result&&elf.result){
+var q2Stage=pt==='psl'?'elim2':pt==='bbl'?'challenger':'q2';
+var q1Loser=q1f.result.loser||(q1f.result.winner===q1f.a?q1f.b:q1f.a);
+var elWinner=elf.result.winner;
+wc.stage=q2Stage;
+wc.fixtures.push({id:'f'+(++n),stage:q2Stage,group:null,a:q1Loser,b:elWinner,neutral:true,played:false,result:null});
+}
+return;
+}
+if(wc.stage==='q2'||wc.stage==='elim2'||wc.stage==='challenger'){
+var q1Done=findFixByStage(wc,'q1');
+var q2Done=findFixByStage(wc,wc.stage);
+if(q1Done&&q2Done&&q1Done.result&&q2Done.result){
+wc.stage='final';
+wc.fixtures.push({id:'f'+(++n),stage:'final',group:null,a:q1Done.result.winner,b:q2Done.result.winner,neutral:true,played:false,result:null});
+}
+return;
+}
+if(wc.stage==='elim'&&pt==='top3'){
+var elTop=findFixByStage(wc,'elim');
+var firstSeed=placeOf(wc,tableKey(wc,wc.groups[0].id),1);
+if(elTop&&elTop.result&&firstSeed){
+wc.stage='final';
+wc.fixtures.push({id:'f'+(++n),stage:'final',group:null,a:firstSeed,b:elTop.result.winner,neutral:true,played:false,result:null});
+}
 return;
 }
 if(wc.stage==='semi'){

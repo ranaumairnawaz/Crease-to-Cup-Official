@@ -3663,6 +3663,12 @@ if(!car&& !cfg.tutorial&&cfg.mode!=='nets'&& !mcfg.conditions&&P().wx!=='0'&&TC.
 try{mcfg.conditions=TC.Conditions.make({seed:seed,venue:cfg.venue,time:matchTime(cfg)||undefined});mcfg.inningsNo=cfg.mode==='chase'?1:0;}catch(e){report(e,'conditions');}
 }
 if(!car&& !cfg.full&&cfg.modes&&cfg.modes.match)mcfg=U.shallowMerge(mcfg,cfg.modes.match);
+if(!car&& !cfg.tutorial&& !cfg.tutTeams&& !cfg.full&& !cfg.ftue&&TC.SquadXI&&typeof TC.SquadXI.applyTeam==='function'){
+try{
+if(mcfg.battingTeam){var sxB=TC.SquadXI.applyTeam(mcfg.battingTeam);if(sxB&&sxB._customXI)mcfg.battingTeam=sxB;}
+if(mcfg.bowlingTeam){var sxW=TC.SquadXI.applyTeam(mcfg.bowlingTeam);if(sxW&&sxW._customXI)mcfg.bowlingTeam=sxW;}
+}catch(eSX){report(eSX,'squadxi');}
+}
 
 if(!car&& !cfg.resume){var fct=firstChaseTarget(cfg,seed);if(fct)mcfg.target=fct;}
 var rs=cfg.resume&& !cfg.full?resumedState(cfg.resume):null;

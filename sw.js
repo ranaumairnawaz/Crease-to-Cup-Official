@@ -1,4 +1,4 @@
-const CACHE_NAME = 'crease-to-cap-v2';
+const CACHE_NAME = 'crease-to-cap-v3';
 const CORE_ASSETS = [
   './',
   './assets/audio/crowd/bed-club.m4a',
@@ -483,7 +483,7 @@ self.addEventListener('fetch', (event) => {
   const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
   if (isCode) {
     event.respondWith(
-      fetch(event.request).then((resp) => {
+      fetch(event.request, { cache: 'no-cache' }).then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));

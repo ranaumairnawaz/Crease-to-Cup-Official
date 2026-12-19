@@ -976,27 +976,48 @@ h('span','md-tile-ic',null,svg(t.icon)),h('span','md-tile-t',{text:t.name}),h('s
 return section('SHORT GAMES',[grid],'md-sec--home');
 }
 function tournHubSection(){
+var activeTab='all';
+var tabBar=h('div','md-tourn-tabs',{role:'tablist','aria-label':'Tournament categories'});
 var grid=h('div','md-tourn-grid');
 var cards=[
-{k:'WORLD CUP · ODI',t:'ODI WC 2027',s:'SA · ZIM · NAM · Oct–Nov 2027',tag:'14 TEAMS · SCHEDULE',cls:'md-tourn-card--wc',st:{edition:'odiwc2027',league:null,format:'ODI',shape:'full',overs:10,women:false,nation:'RSA'}},
-{k:'WORLD CUP · T20',t:'T20 WC 2028',s:'Australia & New Zealand',tag:'20 TEAMS · SUPER 10',cls:'md-tourn-card--wc',st:{edition:'t20wc2028',league:null,format:'T20',shape:'full',overs:5,women:false,nation:'AUS'}},
-{k:'INDIA · 2026',t:'IPL 2026',s:'10 Franchises · Current Squads',tag:'PLAY LEAGUE',cls:'md-tourn-card--ipl',st:{edition:null,league:'IPL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-IPL-CSK'}},
-{k:'PAKISTAN · S11',t:'PSL 2026',s:'8 Teams · HK & Rawalpindiz',tag:'PLAY LEAGUE',cls:'md-tourn-card--psl',st:{edition:null,league:'PSL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-PSL-PZ'}},
-{k:'ENG & WALES · 2026',t:'THE HUNDRED',s:'8 City Sides · Men\'s & Women\'s',tag:'100-BALL CUP',cls:'md-tourn-card--hundred',st:{edition:null,league:'HUNDRED',format:'HUNDRED',shape:'league',overs:10,women:false,nation:'H100-BP'}},
-{k:'AUSTRALIA · BBL|15',t:'BBL 2025–26',s:'8 Franchises · Full Squads',tag:'PLAY LEAGUE',cls:'md-tourn-card--bbl',st:{edition:null,league:'BBL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-BBL-SCO'}},
-{k:'SOUTH AFRICA · S4',t:'SA20 2026',s:'6 Franchises · Current Squads',tag:'PLAY LEAGUE',cls:'md-tourn-card--sa20',st:{edition:null,league:'SA20',format:'T20',shape:'league',overs:5,women:false,nation:'LG-SA20-SEC'}},
-{k:'CARIBBEAN · 2026',t:'CPL 2026',s:'7 Teams · Kingsmen & Tridents',tag:'PLAY LEAGUE',cls:'md-tourn-card--cpl',st:{edition:null,league:'CPL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-CPL-ABF'}},
-{k:'UAE · 2026',t:'ILT20 2026',s:'6 Franchises · Current Squads',tag:'PLAY LEAGUE',cls:'md-tourn-card--ilt20',st:{edition:null,league:'ILT20',format:'T20',shape:'league',overs:5,women:false,nation:'LG-ILT20-ADKR'}}
+{cat:'wc',k:'WORLD CUP · ODI',t:'ODI WC 2027',s:'SA · ZIM · NAM · Oct–Nov 2027',fmt:'14 TEAMS · 2 GROUPS → SUPER 6 → SEMIS',tag:'SCHEDULE INCLUDED',cls:'md-tourn-card--wc',st:{edition:'odiwc2027',league:null,format:'ODI',shape:'full',overs:10,women:false,nation:'RSA'}},
+{cat:'wc',k:'WORLD CUP · T20',t:'T20 WC 2028',s:'Australia & New Zealand',fmt:'20 TEAMS · 5 GROUPS → SUPER 10 → SEMIS',tag:'GLOBAL TOURNAMENT',cls:'md-tourn-card--wc',st:{edition:'t20wc2028',league:null,format:'T20',shape:'full',overs:5,women:false,nation:'AUS'}},
+{cat:'league',k:'INDIA · 2026',t:'IPL 2026',s:'10 Franchises · Current Squads',fmt:'ROUND ROBIN · Q1 / ELIM / Q2 / FINAL',tag:'ENTER LEAGUE',cls:'md-tourn-card--ipl',st:{edition:null,league:'IPL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-IPL-CSK'}},
+{cat:'league',k:'PAKISTAN · S11',t:'PSL 2026',s:'8 Franchises · HK & Rawalpindiz',fmt:'ROUND ROBIN · QUAL / E1 / E2 / FINAL',tag:'ENTER LEAGUE',cls:'md-tourn-card--psl',st:{edition:null,league:'PSL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-PSL-PZ'}},
+{cat:'league',k:'ENG & WALES · 2026',t:'THE HUNDRED',s:'8 City Sides · Men\'s & Women\'s',fmt:'ROUND ROBIN · TOP 3 (ELIM + FINAL)',tag:'100-BALL CUP',cls:'md-tourn-card--hundred',st:{edition:null,league:'HUNDRED',format:'HUNDRED',shape:'league',overs:10,women:false,nation:'H100-BP'}},
+{cat:'league',k:'AUSTRALIA · BBL|15',t:'BBL 2025–26',s:'8 Franchises · Full Squads',fmt:'ROUND ROBIN · Q / KO / CHALL / FINAL',tag:'ENTER LEAGUE',cls:'md-tourn-card--bbl',st:{edition:null,league:'BBL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-BBL-SCO'}},
+{cat:'league',k:'SOUTH AFRICA · S4',t:'SA20 2026',s:'6 Franchises · Current Squads',fmt:'DOUBLE RR · Q1 / ELIM / Q2 / FINAL',tag:'ENTER LEAGUE',cls:'md-tourn-card--sa20',st:{edition:null,league:'SA20',format:'T20',shape:'league',overs:5,women:false,nation:'LG-SA20-SEC'}},
+{cat:'league',k:'CARIBBEAN · 2026',t:'CPL 2026',s:'7 Franchises · Kingsmen & Tridents',fmt:'ROUND ROBIN · Q1 / ELIM / Q2 / FINAL',tag:'ENTER LEAGUE',cls:'md-tourn-card--cpl',st:{edition:null,league:'CPL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-CPL-ABF'}},
+{cat:'league',k:'UAE · 2026',t:'ILT20 2026',s:'6 Franchises · Current Squads',fmt:'DOUBLE RR · Q1 / ELIM / Q2 / FINAL',tag:'ENTER LEAGUE',cls:'md-tourn-card--ilt20',st:{edition:null,league:'ILT20',format:'T20',shape:'league',overs:5,women:false,nation:'LG-ILT20-ADKR'}}
 ];
-cards.forEach(function(c){
-grid.appendChild(tap(h('button','md-tourn-card '+c.cls,{type:'button','aria-label':c.t+'. '+c.s},[
+var tabs=[
+{id:'all',label:'ALL (9)'},
+{id:'league',label:'FRANCHISE LEAGUES (7)'},
+{id:'wc',label:'WORLD CUPS (2)'}
+];
+function paintGrid(){
+grid.innerHTML='';
+cards.filter(function(c){return activeTab==='all'||c.cat===activeTab;}).forEach(function(c){
+grid.appendChild(tap(h('button','md-tourn-card '+c.cls,{type:'button','aria-label':c.t+'. '+c.s+'. '+c.fmt},[
 h('span','md-tourn-k',{text:c.k}),
 h('span','md-tourn-t',{text:c.t}),
 h('span','md-tourn-sub',{text:c.s}),
-h('span','md-tourn-tag',{text:c.tag})
+h('span','md-tourn-fmt',{text:c.fmt}),
+h('span','md-tourn-tag',{text:c.tag+' →'})
 ]),function(){show('setup',{id:'worldcup',st:Object.assign({},M().setup('worldcup'),c.st)});}));
 });
-return section('TOURNAMENTS & 2026 LEAGUES',[grid],'md-sec--tourn','Play official 2026 franchise leagues with updated squads, ODI WC 2027 (with full venue schedule), or T20 WC 2028.');
+}
+function paintTabs(){
+tabBar.innerHTML='';
+tabs.forEach(function(tb){
+var on=tb.id===activeTab;
+tabBar.appendChild(tap(h('button','md-tourn-tab'+(on?' is-on':''),{type:'button',role:'tab','aria-selected':on?'true':'false'},[h('span',null,{text:tb.label})]),function(){
+activeTab=tb.id;paintTabs();paintGrid();
+}));
+});
+}
+paintTabs();paintGrid();
+return section('CHAMPIONSHIPS & 2026 LEAGUES',[tabBar,grid],'md-sec--tourn','Each league uses its authentic real-world format and playoff bracket.');
 }
 BUILDERS.hub=function(){
 var m=M(),body=[],Cm=TC.Calm;
@@ -1761,9 +1782,11 @@ var summary=h('p','panel-summary num');
 var oversWrap=h('div');
 var PS=TC.PlaySides;
 var WC_T=TC.Party&&TC.Party.worldCup&&TC.Party.worldCup.TUNING;
+var LF_MAP=TC.Party&&TC.Party.worldCup&&TC.Party.worldCup.LEAGUE_FORMATS;
 var ed=st.edition&&WC_T&&WC_T.editions&&WC_T.editions[st.edition]?WC_T.editions[st.edition]:null;
 var lgId=st.league?String(st.league).toUpperCase():null;
 var lgMeta=lgId&&PS&&typeof PS.leagueMeta==='function'?PS.leagueMeta(lgId):null;
+var lgFmt=lgMeta&&LF_MAP?LF_MAP[lgMeta.id]:null;
 var isLg= !!lgMeta;
 
 if(isLg){st.edition=null;st.format=lgMeta.format==='HUNDRED'?'HUNDRED':'T20';st.shape='league';}
@@ -1772,9 +1795,28 @@ else{st.women= !!st.women&&hasWomen();}
 
 function fmtKey(){return isLg&&lgMeta.format==='HUNDRED'?'HUNDRED':(st.format==='ODI'?'ODI':'T20');}
 function shapeText(){
-if(isLg)return lgMeta.teams+' TEAMS · ROUND ROBIN · TOP 4 SEMIS · FINAL';
+if(isLg)return lgMeta.teams+' TEAMS · '+(lgFmt?lgFmt.formatDesc:'ROUND ROBIN · PLAYOFFS');
 if(ed)return ed.teams+' TEAMS · '+ed.groups+' GROUPS · '+(ed.then==='super6'?'SUPER 6':ed.then==='super10'?'SUPER 10':'SEMIS')+' · FINAL';
 return st.format==='ODI'?(st.shape==='full'?'10 TEAMS · ONE TABLE · SEMIS':'8 TEAMS · 2 GROUPS · SEMIS'):(st.shape==='full'?(st.women?'10 TEAMS · 2 GROUPS · SEMIS':'16 TEAMS · 4 GROUPS · SUPER 8 · SEMIS'):'8 TEAMS · 2 GROUPS · SEMIS');
+}
+function flowNodes(){
+if(isLg&&lgFmt&&Array.isArray(lgFmt.flow))return lgFmt.flow;
+if(ed){
+if(ed.then==='super6')return[ed.groups+' GROUPS (14 TEAMS)','SUPER 6','SEMI-FINALS','FINAL'];
+if(ed.then==='super10')return[ed.groups+' GROUPS (20 TEAMS)','SUPER 10','SEMI-FINALS','FINAL'];
+return[ed.groups+' GROUPS','SEMI-FINALS','FINAL'];
+}
+if(st.format==='ODI')return st.shape==='full'?['10-TEAM TABLE','SEMI-FINALS','FINAL']:['2 GROUPS','SEMI-FINALS','FINAL'];
+return st.shape==='full'?(st.women?['2 GROUPS','SEMI-FINALS','FINAL']:['4 GROUPS','SUPER 8','SEMI-FINALS','FINAL']):['2 GROUPS','SEMI-FINALS','FINAL'];
+}
+var flowEl=h('div','md-fmt-flow',{role:'region','aria-label':'Tournament format flow'});
+function paintFlow(){
+flowEl.innerHTML='';
+var nodes=flowNodes();
+nodes.forEach(function(txt,idx){
+if(idx>0)flowEl.appendChild(h('span','md-fmt-flow-arr',{text:'→'}));
+flowEl.appendChild(h('span','md-fmt-flow-node'+(idx===nodes.length-1?' is-final':''),{text:txt}));
+});
 }
 function ovLabel(o){
 if(fmtKey()==='HUNDRED')return o===17?[h('b','num',{text:'100'}),' BALLS']:[h('b','num',{text:String(o)}),' OV'];
@@ -1797,6 +1839,7 @@ function sync2(){
 var lenTxt=fmtKey()==='HUNDRED'&&st.overs===17?'100 BALLS':st.overs+' OVERS';
 summary.textContent=glued(label()+' · '+upper(pickedName())+' · '+lenTxt+' · '+shapeText());
 shapeNote.textContent=shapeText();
+paintFlow();
 }
 var shapeNote=h('p','sec-note');
 var nations=h('div','md-nations',{role:'radiogroup','aria-label':isLg?'Team':'Nation'});
@@ -1889,20 +1932,32 @@ h('span',null,{text:lgMeta.blurb})
 var hist=m.store().cup.history;
 var histEl=hist.length?section('ROLL OF HONOUR',[rollEl(hist.slice(0,12),m)],null,hist.some(function(x){return x.e;})?'Tap a cup for its tables.':null):null;
 sync();
+var xiBtn=tap(h('button','btn btn-ghost rcxi-launch',{type:'button'},[svg('sliders'),h('span',null,{text:'PLAYING XI & SQUAD POOL'})]),function(){
+if(TC.SquadXI&&typeof TC.SquadXI.openEditor==='function'){
+var tid=st.women&&!isLg?st.nation+'-W':st.nation;
+TC.SquadXI.openEditor({teamId:tid,label:isLg?lgMeta.short:(ed?ed.short:'TOURNAMENT'),onSave:function(){sync2();}});
+}
+});
+var leftCol=h('div','md-cup-col',null,[
+section(isLg?'SELECT YOUR FRANCHISE':'SELECT YOUR NATION',[nations,xiBtn]),
+modeSwitch
+].filter(Boolean));
+var rightCol=h('div','md-cup-col',null,[
+section('MATCH LENGTH',[oversWrap],null,fmtKey()==='HUNDRED'?'Play short sprints or the full 100-ball thriller. All simulated games scale to the same length.':'All simulated fixtures scale to the same innings length for fair NRR.'),
+diffSection(st,sync2),
+schedSec,
+venueSec
+].filter(Boolean));
 var body=[
 cup?h('div','md-warn',null,[h('b',null,{text:'A TOURNAMENT IS ON: '}),upper(cup.name)+' · '+upper(cup.nationName)+', '+cup.stageLabel+'. Starting a new one ends it.',
 tap(h('button','md-link',{type:'button'},'CONTINUE IT INSTEAD'),function(){m.cupResume();})]):null,
 infoBanner,
-modeSwitch,
-section('MATCH LENGTH',[oversWrap],null,fmtKey()==='HUNDRED'?'Play short sprints or the full 100-ball thriller. All simulated games scale to the same length.':'Choose a quick blitz or full-length innings. All other teams play to the same scale for fair NRR.'),
-section(isLg?'YOUR FRANCHISE':'YOUR NATION',[nations]),
-schedSec,
-venueSec,
-diffSection(st,sync2),
+flowEl,
+h('div','md-cup-setup-grid',null,[leftCol,rightCol]),
 histEl
 ];
 var headTitle=isLg?upper(lgMeta.short):ed?upper(ed.short):'WORLD CUP';
-return panel(headTitle,goHub,body,[summary,startBtn(cup?'START NEW TOURNAMENT':'START TOURNAMENT',function(){m.cupNew(st);})],{eyebrow:'TOURNAMENTS & LEAGUES'});
+return panel(headTitle,goHub,body,[summary,startBtn(cup?'START NEW TOURNAMENT':'START TOURNAMENT',function(){m.cupNew(st);})],{eyebrow:'CHAMPIONSHIP ENTRY',cls:'md-panel--cup-setup'});
 };
 
 function shotBookLink(){
@@ -2274,15 +2329,9 @@ try{Q.refresh();}catch(eR){}
 var n0=Q.norm(st);
 for(var k0 in n0)if(Object.prototype.hasOwnProperty.call(n0,k0))st[k0]=n0[k0];
 if(!st.venue||st.vAuto){st.venue=Q.homeVenue(st.team,st.format);st.vAuto=1;}
-var step=1,maxStep=1;
 var summary=h('p','panel-summary num');
 var fmtLine=h('p','sec-note md-qm-fline');
-var reviewBox=h('div','md-qm-review');
-var stepBar=h('div','md-qm-steps',{role:'tablist','aria-label':'Quick match setup steps'});
-var stepDefs=[{n:1,label:'1. TEAMS & FORMAT'},{n:2,label:'2. STADIUM'},{n:3,label:'3. OPTIONS'}];
-var pane1=h('div','md-qm-pane'),pane2=h('div','md-qm-pane'),pane3=h('div','md-qm-pane');
-var backB=btn('btn-secondary md-qm-back',[h('span',null,{text:'\u2190 BACK'})],function(){if(step>1)setStep(step-1);},{label:'Back'});
-var nextB=btn('btn-primary md-qm-next',[h('span',null,{text:'NEXT: STADIUM \u2192'})],function(){if(step<3)setStep(step+1);},{primary:true,label:'Next step'});
+var reviewBox=h('div','md-qm-revbar');
 var go=function(){m.start('qmatch',st);};
 var startB=startBtn('PLAY MATCH',function(){
 var sv=null;
@@ -2294,39 +2343,17 @@ go();
 function sync(){
 var a=Q.side(st.team),b=Q.side(st.opponent),f=Q.format(st.format);
 fmtLine.textContent=f.line;
-summary.textContent=glued(f.label+' \u00b7 '+upper(a?a.short:'')+' V '+upper(b?b.short:'')+(st.g==='f'?' \u00b7 WOMEN\'S':''));
-if(reviewBox){
+summary.textContent=glued(f.label+' · '+upper(a?a.short:'')+' V '+upper(b?b.short:'')+(st.g==='f'?' · WOMEN\'S':''));
 reviewBox.innerHTML='';
 var v=TC.Stadium&&TC.Stadium.VENUES?TC.Stadium.VENUES.filter(function(x){return x.id===st.venue;})[0]:null;
 var vName=v?v.name:(st.venue||'HOME GROUND');
 var diffLabel=(TC.Config&&TC.Config.DIFFICULTY&&TC.Config.DIFFICULTY[st.difficultyId]&&TC.Config.DIFFICULTY[st.difficultyId].label)||upper(st.difficultyId||'CLUB');
 append(reviewBox,[
 h('div','md-qm-rev-t',{text:upper(a?a.name:'')+'  VS  '+upper(b?b.name:'')}),
-h('div','md-qm-rev-s',{text:f.label+' \u00b7 '+upper(vName)+' \u00b7 '+upper(st.time||'DAY')+' \u00b7 '+upper(st.pitch||'VENUE')+' \u00b7 '+upper(diffLabel)})
+h('div','md-qm-rev-s',{text:f.label+' · '+upper(vName)+' · '+upper(st.time||'DAY')+' · '+upper(st.pitch||'VENUE')+' · '+upper(diffLabel)})
 ]);
 }
-}
 
-function setStep(n){
-step=n;if(n>maxStep)maxStep=n;
-pane1.hidden=(n!==1);pane2.hidden=(n!==2);pane3.hidden=(n!==3);
-backB.hidden=(n===1);
-nextB.hidden=(n===3);
-startB.hidden=(n!==3);
-if(n===1)nextB.firstChild.textContent='NEXT: STADIUM \u2192';
-else if(n===2)nextB.firstChild.textContent='NEXT: OPTIONS \u2192';
-stepBar.innerHTML='';
-stepDefs.forEach(function(sd){
-var isCur=sd.n===step,isDone=sd.n<step||sd.n<=maxStep;
-var sb=tap(h('button','md-qm-step'+(isCur?' is-on':'')+(sd.n<step?' is-done':''),{
-type:'button',role:'tab','aria-selected':isCur?'true':'false',disabled:!isDone&&!isCur
-},[h('span',null,{text:sd.label})]),function(){if(sd.n<=maxStep)setStep(sd.n);});
-stepBar.appendChild(sb);
-});
-sync();
-}
-
-/* STEP 1: FORMAT & TEAMS */
 var fGrid=h('div','md-qm-fmts',{role:'radiogroup','aria-label':'Format'});
 Q.FORMATS.forEach(function(f){
 var sub=f.id==='TEST'?'UP TO 5 DAYS':f.id==='ODI'?'50 OVERS':f.id==='T20'?'20 OVERS':f.id==='HUNDRED'?'100 BALLS':'10 OVERS';
@@ -2337,26 +2364,51 @@ if(st.format===f.id)return;
 st.format=f.id;
 Array.prototype.forEach.call(fGrid.children,function(x){var on=x.getAttribute('data-id')===f.id;x.classList.toggle('is-on',on);x.setAttribute('aria-checked',on?'true':'false');});
 if(st.vAuto){st.venue=Q.homeVenue(st.team,st.format);groundAgain();}
+tSync();
 sync();
 });
 fGrid.appendChild(b);
 });
 
-var rows=h('div','md-qm-sides');
-function sideBtn(key,label){
+var homeCard=h('div','md-qm-team-card');
+var awayCard=h('div','md-qm-team-card');
+function openTeamXI(key){
+if(!TC.SquadXI||typeof TC.SquadXI.openEditor!=='function')return;
+var a=Q.side(st.team),b=Q.side(st.opponent);
+var tabs=[
+{id:(a&&a.id)||st.team,label:a?upper(a.short||a.name):'HOME'},
+{id:(b&&b.id)||st.opponent,label:b?upper(b.short||b.name):'AWAY'}
+];
+if(key==='opponent')tabs.reverse();
+TC.SquadXI.openEditor({teams:tabs,onSave:function(){paintSides();sync();}});
+}
+function fillTeamCard(card,key,label){
+card.innerHTML='';
 var s=Q.side(st[key]);
-return tap(h('button','md-qm-side',{type:'button','data-fid':'qm-side-'+key,'aria-label':label+': '+(s?s.name:'')+'. Tap to change.'},[
+var pickBtn=tap(h('button','md-qm-side',{type:'button','data-fid':'qm-side-'+key,'aria-label':label+': '+(s?s.name:'')+'. Tap to change.'},[
 h('span','md-qm-side-k',{text:label}),
-h('span','md-qm-side-row',null,[sideBadge(s,26),h('span','md-qm-side-txt',null,[fitName('md-qm-side-n',s?upper(s.name):''),
+h('span','md-qm-side-row',null,[sideBadge(s,40),h('span','md-qm-side-txt',null,[fitName('md-qm-side-n',s?upper(s.name):''),
 h('span','md-qm-side-s',{text:s?sideSub(s):''})]),svg('next','md-qm-side-chev')])
 ]),function(){qmPicker(st,key,function(){paintSides();if(key==='team'&&st.vAuto){st.venue=Q.homeVenue(st.team,st.format);groundAgain();}sync();});});
+var xiMini=tap(h('button','md-qm-xi-mini',{type:'button'},[h('span',null,{text:'PLAYING XI & POOL'})]),function(){openTeamXI(key);});
+card.appendChild(pickBtn);
+card.appendChild(xiMini);
 }
-var swapB=tap(h('button','btn btn-ghost md-qm-swap',{type:'button','aria-label':'Swap sides'},[h('span',null,{text:'\u21c4 SWAP SIDES'})]),function(){
+function paintSides(){
+fillTeamCard(homeCard,'team',qmSideK(st,'team'));
+fillTeamCard(awayCard,'opponent',qmSideK(st,'opponent'));
+}
+paintSides();
+var swapB=tap(h('button','btn btn-ghost md-qm-swap',{type:'button','aria-label':'Swap sides'},[h('span',null,{text:'⇄ SWAP'})]),function(){
 var tmp=st.team;st.team=st.opponent;st.opponent=tmp;
 paintSides();if(st.vAuto){st.venue=Q.homeVenue(st.team,st.format);groundAgain();}sync();
 });
-function paintSides(){rows.innerHTML='';rows.appendChild(sideBtn('team',qmSideK(st,'team')));rows.appendChild(sideBtn('opponent',qmSideK(st,'opponent')));}
-paintSides();
+var vsBoard=h('div','md-qm-vs-board',null,[
+homeCard,
+h('div','md-qm-vs-mid',null,[h('span','md-qm-vs-txt',{text:'VS'}),swapB]),
+awayCard
+]);
+
 var gSeg=seg([{id:'m',label:'MEN\'S'},{id:'f',label:'WOMEN\'S'}],st.g,function(g){
 st.g=g;
 st.team=qmFlip(Q,st.team,g,null);
@@ -2365,13 +2417,7 @@ paintSides();
 if(st.vAuto){st.venue=Q.homeVenue(st.team,st.format);groundAgain();}
 sync();
 },'Men\'s or women\'s cricket','md-seg--sm');
-var sidesNote=h('p','sec-note');
-append(pane1,[
-section('FORMAT',[fGrid,fmtLine]),
-section('THE SIDES',[gSeg,rows,swapB,sidesNote],'md-sec--qm-sides')
-]);
 
-/* STEP 2: STADIUM & ENVIRONMENT */
 var gSlot=h('div','md-qm-ground');
 function groundAgain(){
 gSlot.innerHTML='';
@@ -2379,38 +2425,41 @@ gSlot.appendChild(venueSection(st,function(){st.vAuto=0;sync();}));
 }
 groundAgain();
 var timeNote=h('p','sec-note');
-function tSync(){timeNote.textContent=st.time==='night'?(st.format==='TEST'?'A day/night Test: the pink ball under the lights.':'Under lights the dew comes later on and the spinners lose their grip.'):'A day game.';sync();}
+function tSync(){timeNote.textContent=st.time==='night'?(st.format==='TEST'?'Day/night Test with pink ball under lights.':'Evening dew can make spinners work harder.'):'Day match.';sync();}
 tSync();
-append(pane2,[
-gSlot,
-section('PITCH',[seg(m.custom.PITCHES,st.pitch,function(v){st.pitch=v;sync();},'Pitch','md-seg--sm md-seg--wrap')],null,PITCH_NOTE),
-section('TIME OF DAY',[seg(m.custom.TIMES,st.time,function(v){st.time=v;tSync();},'Day or day/night'),timeNote])
-]);
 
-/* STEP 3: MATCH OPTIONS & LINEUPS */
 var whoNote=h('p','sec-note',{text:'You bat every ball for both teams. The computer bowls and fields.'}),tossSlot=h('div','md-qm-toss');
 var tossSeg=seg([{id:'bat',label:'BAT FIRST'},{id:'bowl',label:'BOWL FIRST'}],st.toss,function(v){st.toss=v;sync();},'The toss');
 function whoSync(){
 var all=st.who==='both';
 paintSides();
 whoNote.hidden= !all;
-sidesNote.textContent='Pick Nations, The Hundred franchises, Women\'s or All-Time Greats.'+(all?'':' You play every ball for your side.');
 tossSlot.innerHTML='';
 tossSlot.appendChild(section(all?'THE TOSS':'IF YOU WIN THE TOSS',[tossSeg],null,all?'Whoever wins the toss does this.':'Lose the toss and they choose.'));
 sync();
 }
 whoSync();
 var whoSeg=seg([{id:'one',label:'YOUR SIDE'},{id:'both',label:'BOTH TEAMS'}],st.who==='both'?'both':'one',function(v){st.who=v;whoSync();},'Who you play','md-qm-who');
-append(pane3,[
+
+var leftOpts=h('div','md-qm-card',null,[
+gSlot,
+section('PITCH',[seg(m.custom.PITCHES,st.pitch,function(v){st.pitch=v;sync();},'Pitch','md-seg--sm md-seg--wrap')],null,PITCH_NOTE),
+section('TIME OF DAY',[seg(m.custom.TIMES,st.time,function(v){st.time=v;tSync();},'Day or day/night'),timeNote])
+]);
+var rightOpts=h('div','md-qm-card',null,[
 diffSection(st,function(){sync();}),
 tossSlot,
 section('WHO YOU PLAY',[whoSeg,whoNote]),
-reviewBox
+section('CATEGORY',[gSeg])
 ]);
 
-setStep(1);
-var footRow=h('div','md-qm-foot',null,[backB,nextB,startB]);
-return panel(inf.name,goHub,[stepBar,pane1,pane2,pane3],[summary,footRow],{eyebrow:'PLAY NOW',cls:'md-panel--qm'});
+var lobby=h('div','md-qm-lobby',null,[
+vsBoard,
+section('MATCH FORMAT',[fGrid,fmtLine]),
+h('div','md-qm-opts-grid',null,[leftOpts,rightOpts]),
+reviewBox
+]);
+return panel(inf.name,goHub,[lobby],[summary,startB],{eyebrow:'MATCHDAY VS LOBBY',cls:'md-panel--qm'});
 };
 
 function qmSideK(st,key){var a=key==='team';return st.who==='both'?(a?'TEAM 1':'TEAM 2'):a?'YOUR SIDE':'THEIR SIDE';}
@@ -3232,9 +3281,12 @@ return{rank:i+1,code:c,p:w+l+t,w:w,l:l,t:t,pts:2*w+t,nrr:(full?r[4]:r[2])/100,yo
 });
 return tableEl({label:g[0]||'THE TABLE',stage:'group',adv:g[1],rows:rows,mine:rows.some(function(r){return r.you;})},x.nation);
 });
-var ko=(e.k||[]).length?section('KNOCKOUTS',[h('div','md-ko',null,e.k.map(function(k){
+function koStageTitle(st){
+return({q1:'QUALIFIER 1',elim:'ELIMINATOR',elim1:'ELIMINATOR 1',elim2:'ELIMINATOR 2',q2:'QUALIFIER 2',ko:'KNOCKOUT',challenger:'CHALLENGER',semi:'SEMI-FINAL',final:'FINAL'})[st]||upper(st||'PLAYOFF');
+}
+var ko=(e.k||[]).length?section('PLAYOFFS & KNOCKOUTS',[h('div','md-ko',null,e.k.map(function(k){
 var a=code(k[1]),b=code(k[2]),w=code(k[3]);
-return h('div','md-ko-r'+(a===x.nation||b===x.nation?' is-mine':''),null,[h('span','md-ko-k',{text:k[0]==='final'?'FINAL':'SEMI-FINAL'}),
+return h('div','md-ko-r'+(a===x.nation||b===x.nation?' is-mine':''),null,[h('span','md-ko-k',{text:koStageTitle(k[0])}),
 h('span','md-ko-m',null,[cupBadge(a,18),' '+(cupAbbr(a)||'?')+' v '+(cupAbbr(b)||'?')+' ',cupBadge(b,18)]),h('span','md-ko-t',{text:w?upper(m.nationName(w)||w)+' WON':''})]);
 }))]):null;
 var body=[h('div','md-champ-other',null,[h('span','md-eyebrow',{text:'CHAMPIONS'}),cupBadge(x.champion,36),h('b',null,{text:upper(m.nationName(x.champion)||x.champion||'')})]),
@@ -3280,10 +3332,22 @@ h('span','md-next-side',null,[cupBadge(nx.opp.code,44),h('b',null,{text:oppAbbr}
 h('p','md-next-l',{text:nx.soDue?soDueLine(nx):nx.aiInnings?upper(nx.opp.name)+' batted first: '+nx.aiInnings.runs+'/'+nx.aiInnings.wickets+'. You need '+(nx.aiInnings.runs+1)+'.':
 'You bat first. Set a total '+upper(nx.opp.name)+' cannot get.'}),
 h('p','md-next-g',{text:upper(nx.venueName||(M().custom.venue(nx.venue)||{}).name||'')}),
+tap(h('button','btn btn-ghost rcxi-launch rcxi-launch--cup',{type:'button'},[svg('sliders'),h('span',null,{text:'PLAYING XI & SQUAD POOL'})]),function(){
+if(TC.SquadXI&&typeof TC.SquadXI.openEditor==='function'){
+var myId=v.women&&TC.Data&&TC.Data.womenId&&TC.Data.womenId(v.nation)?TC.Data.womenId(v.nation):v.nation;
+var opId=v.women&&TC.Data&&TC.Data.womenId&&TC.Data.womenId(nx.opp.code)?TC.Data.womenId(nx.opp.code):nx.opp.code;
+TC.SquadXI.openEditor({
+teams:[
+{id:myId,label:upper(myAbbr)},
+{id:opId,label:upper(oppAbbr)}
+]
+});
+}
+}),
 raceEl(v.race)
 ]):v.race?raceEl(v.race):null;
 var tables=v.groups.filter(function(g){return g.rows.length;}).sort(function(a,b){return(b.mine?1:0)-(a.mine?1:0)||(a.stage==='super8'||a.stage==='super10'||a.stage==='super6'? -1:0);}).map(function(g){return tableEl(g,v.nation);});
-var ko=v.knockouts.length?section('KNOCKOUTS',[h('div','md-ko',null,v.knockouts.map(function(k){
+var ko=v.knockouts.length?section(v.isLeague?'PLAYOFFS':'KNOCKOUTS',[h('div','md-ko',null,v.knockouts.map(function(k){
 return h('div','md-ko-r'+(k.mine?' is-mine':''),null,[h('span','md-ko-k',{text:k.label}),h('span','md-ko-m',null,[cupBadge(k.a,18),' '+(k.aAbbr||cupAbbr(k.a)||'?')+' v '+(k.bAbbr||cupAbbr(k.b)||'?')+' ',cupBadge(k.b,18)]),
 h('span','md-ko-t',{text:k.played?k.text:'TO PLAY'})]);
 }))]):null;
@@ -3294,7 +3358,8 @@ return h('div','md-sched-r'+(isKo?' is-ko':''),null,[h('span','md-sched-d',{text
 var res=section('LATEST',[h('div','md-results',null,v.results.slice(0,6).map(function(r){
 return h('div','md-result'+(r.mine?' is-mine':''),null,[h('span','md-result-m',null,[cupBadge(r.a,16),' '+(r.aAbbr||cupAbbr(r.a))+' '+r.sa+' v '+(r.bAbbr||cupAbbr(r.b))+' '+r.sb+' ',cupBadge(r.b,16)]),h('span','md-result-t',{text:r.text})]);
 }))]);
-var body=[nm,section(v.stageLabel,tables),ko,sched,leadersEl(v),v.results.length?res:null];
+var fmtBanner=v.formatDesc?h('div','md-tourn-banner',null,[h('b',null,{text:v.formatDesc}),h('span',null,{text:'Top '+(v.adv||4)+' advance to the playoffs.'})]):null;
+var body=[nm,fmtBanner,section(v.stageLabel,tables),ko,sched,leadersEl(v),v.results.length?res:null];
 return panel(upper(v.name),function(){m.menu();},body,[h('p','panel-summary num',{text:glued(upper(v.nationName)+' · WON '+v.summary.won+' · LOST '+v.summary.lost+' · '+v.played+' OF '+v.total+' MATCHES PLAYED')}),
 startBtn(nx&&nx.stage==='final'?'THE FINAL':'PLAY',function(){if(typeof d.play==='function')d.play();})],{eyebrow:v.hosts?upper(v.hosts)+(v.dates?' · '+upper(v.dates):''):cupEyebrow(v),cls:'md-panel--cup'});
 };
@@ -3316,7 +3381,7 @@ return panel(upper(v.name),function(){go();},body,[startBtn(v.done||(r.won&&d.ma
 BUILDERS.cup_end=function(d){
 var s=d.summary,m=M(),v=d.view;
 var path=h('div','md-path',null,(s.path||[]).map(function(p){
-var stLbl=p.stage==='group'?(v.isLeague?'LEAGUE':'GROUP'):p.stage==='super10'?'SUPER 10':p.stage==='super8'?'SUPER 8':p.stage==='super6'?'SUPER 6':p.stage==='semi'?'SEMI':'FINAL';
+var stLbl=p.stage==='group'?(v.isLeague?'LEAGUE':'GROUP'):p.stage==='super10'?'SUPER 10':p.stage==='super8'?'SUPER 8':p.stage==='super6'?'SUPER 6':({q1:'QUAL 1',elim:'ELIM',elim1:'ELIM 1',elim2:'ELIM 2',q2:'QUAL 2',ko:'KNOCKOUT',challenger:'CHALL',semi:'SEMI',final:'FINAL'})[p.stage]||upper(p.stage);
 return h('div','md-path-r'+(p.won?' is-won':' is-lost'),null,[h('span','md-path-k',{text:stLbl}),
 h('span','md-path-o',null,[cupBadge(p.opp,18),' '+cupAbbr(p.opp)]),h('span','md-path-t',{text:p.text})]);
 }));

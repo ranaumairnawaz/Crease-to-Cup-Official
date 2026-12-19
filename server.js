@@ -42,7 +42,9 @@ app.use(
       }
       if (
         filePath.endsWith('sw.js') ||
-        filePath.endsWith('index.html')
+        filePath.endsWith('index.html') ||
+        filePath.endsWith('.js') ||
+        filePath.endsWith('.css')
       ) {
         res.setHeader('Cache-Control', 'no-cache');
       }
