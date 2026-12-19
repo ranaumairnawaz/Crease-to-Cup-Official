@@ -1147,11 +1147,18 @@ applyTeam:applyTeam,
 isCustom:isCustom,
 resetTeam:resetTeam,
 getSaved:getSaved,
+defaultState:defaultState,
+saveSelection:saveSelection,
+autoBestXI:autoBestXI,
+rawTeam:rawTeam,
+normName:normName,
+normKey:normKey,
 openEditor:openEditor,
 openHub:openHub,
 close:closeOverlay,
 batScore:batScore,
 bowlScore:bowlScore,
-roleCode:roleCode
+roleCode:roleCode,
+roleLabel:roleLabel
 };
 })(typeof window!=='undefined'?window:globalThis);

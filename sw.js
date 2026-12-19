@@ -1,4 +1,4 @@
-const CACHE_NAME = 'crease-to-cap-v3';
+const CACHE_NAME = 'crease-to-cap-v4';
 const CORE_ASSETS = [
   './',
   './assets/audio/crowd/bed-club.m4a',
@@ -50,6 +50,10 @@ const CORE_ASSETS = [
   './src/assets/images/bento_manager_trophy_1797631226450.jpg',
   './src/assets/images/bento_womens_cricket_1797631227549.jpg',
   './src/assets/images/bento_daily_challenge_1797631226707.jpg',
+  './src/assets/images/rc_loading_splash_1797706930027.jpg',
+  './src/assets/images/rc_stadium_backdrop_1797706930744.jpg',
+  './src/assets/images/rc_hero_batter_1797706932312.jpg',
+  './src/assets/images/rc_trophy_hero_1797706932179.jpg',
   './index.html',
   './manifest.webmanifest',
   './src/a11y.js',
