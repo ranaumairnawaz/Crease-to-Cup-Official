@@ -2461,6 +2461,10 @@ var f=nextFixture(wc);
 if(!f|| !f.pre||(f.a!==wc.nation&&f.b!==wc.nation))return null;
 var so=o&&o.so,oppCode=f.a===wc.nation?f.b:f.a,opp=teamOf(wc,oppCode),me=teamOf(wc,wc.nation),mine,ai,first;
 if(f.soDue&&so){mine=f.soDue.mine;ai=f.soDue.ai;first=f.soDue.first;}
+else if(o&&o.ai){
+mine=lineOf(x);ai=lineOf(o.ai);
+first=o.first==='ai'?'ai':'player';
+}
 else{
 mine=lineOf(x);ai=f.pre.ai;
 if(!ai)ai=quickInnings(seededRng(wc.seed,500+wc.fixtures.indexOf(f)),wc,opp,me,mine.runs+1);

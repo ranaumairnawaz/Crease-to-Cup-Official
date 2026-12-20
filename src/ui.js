@@ -6589,7 +6589,8 @@ daily:'/src/assets/images/bento_daily_challenge_1797631226707.jpg',
 loading:'/src/assets/images/rc_loading_splash_1797706930027.jpg',
 stadium:'/src/assets/images/rc_stadium_backdrop_1797706930744.jpg',
 heroBatter:'/src/assets/images/rc_hero_batter_1797706932312.jpg',
-trophy:'/src/assets/images/rc_trophy_hero_1797706932179.jpg'
+trophy:'/src/assets/images/rc_trophy_hero_1797706932179.jpg',
+pnp:'/src/assets/images/bento_pass_and_play_1797711668592.jpg'
 };
 function bentoBalance(){
 try{if(TC.Coins&&typeof TC.Coins.balance==='function')return Math.max(0,TC.Coins.balance()|0);}catch(e){}
@@ -6652,9 +6653,24 @@ return img;
 function bentoOpenTournaments(){
 try{
 if(TC.ModesUI&&typeof TC.ModesUI.openTournaments==='function'){TC.ModesUI.openTournaments('title');return;}
-if(TC.ModesUI&&typeof TC.ModesUI.openHub==='function'){TC.ModesUI.openHub('title');return;}
+if(TC.ModesUI&&typeof TC.ModesUI.openHub==='function'){MU_openHub();return;}
 }catch(e){}
 bentoOpenQM();
+}
+function MU_openHub(){
+if(TC.ModesUI&&typeof TC.ModesUI.openHub==='function')TC.ModesUI.openHub('title');
+}
+function bentoOpenPnP(){
+try{
+var MD=TC.Modes,MU=TC.ModesUI;
+if(MD&&typeof MD.pnpSaved==='function'&&MD.pnpSaved()){MD.pnpResume();return;}
+if(MD&&MD.pnpTour&&typeof MD.pnpTour.current==='function'&&MD.pnpTour.current()){MD.pnpTourShow();return;}
+if(MU&&typeof MU.openSetup==='function'&&MD&&typeof MD.setup==='function'){
+MU.openSetup('pnp',MD.setup('pnp'));
+return;
+}
+}catch(e){if(window.console)console.error('[TC.UI] bentoOpenPnP',e);}
+bentoOpenMode('pnp');
 }
 function bentoMain(){
 var pt=proTeaser(),mt=null,cup=null;
@@ -6722,7 +6738,24 @@ bentoOpenQM();
 });
 },{label:'Manager Career: '+mgrSub,fid:'bento-mgr'});
 
-var cardsRow=h('div','rc-cards-row rc-cards-row--4',null,[qpCard,tournCard,carCard,mgrCard]);
+var pnpSv=null,pnpTr=null;
+try{pnpSv=TC.Modes&&typeof TC.Modes.pnpSaved==='function'?TC.Modes.pnpSaved():null;}catch(e){pnpSv=null;}
+try{pnpTr=!pnpSv&&TC.Modes&&TC.Modes.pnpTour&&typeof TC.Modes.pnpTour.current==='function'?TC.Modes.pnpTour.current():null;}catch(e){pnpTr=null;}
+var pnpKicker=pnpSv?'IN PROGRESS':pnpTr?'TOURNAMENT':'LOCAL 2\u20138P';
+var pnpSub=pnpSv?'RESUME MATCH':pnpTr?'RESUME BRACKET':'HEAD-TO-HEAD \u00b7 ONE DEVICE';
+var pnpCard=btn('rc-card rc-card--poster rc-card--pnp',[
+bentoCardImg(BENTO_IMG.pnp,'Pass and Play two rival cricket captains','rc-poster-bg rc-poster-bg--pnp'),
+h('span','rc-poster-scrim',{'aria-hidden':'true'}),
+h('span','rc-poster-top',null,[h('span','rc-poster-k',{text:pnpKicker})]),
+h('span','rc-poster-bot',null,[
+h('span','rc-poster-t',{text:'PASS & PLAY'}),
+h('span','rc-poster-sub',{text:pnpSub})
+])
+],function(ev){
+afterPaint(ev,'pnp',function(){bentoOpenPnP();});
+},{label:'Pass and Play: '+pnpSub,fid:'bento-pnp'});
+
+var cardsRow=h('div','rc-cards-row rc-cards-row--5',null,[qpCard,tournCard,carCard,mgrCard,pnpCard]);
 
 // Right dynamic hero batter showcase blended over stadium backdrop
 var heroStage=h('div','rc-home-hero',{'aria-hidden':'true'},[
@@ -6740,36 +6773,7 @@ if(d.records)S.records=d.records;
 mergeSettings(d.settings);
 if(d.career!==undefined)S.career=d.career;
 
-var pt=proTeaser(),ct=careerTeaser(),bal=bentoBalance(),streak=bentoDailyStreak();
-var profName=bentoProfileName(pt,ct);
-var pts=pt.points||0;
-var lv=pt.has?(pt.level||1):1;
-
-// Top Bar: italic stacked brand left, skewed dark status bar right
-var topBar=h('header','rc-top',null,[
-h('div','rc-brand',null,[
-h('span','rc-brand-a',{text:'CREASE '}),
-h('span','rc-brand-b',{text:'TO CAP'})
-]),
-h('div','rc-top-right',null,[
-h('div','rc-status-bar',null,[
-btn('rc-stat',[h('span','rc-stat-ic rc-stat-ic--coin',{'aria-hidden':'true'},'C'),h('span','rc-stat-v num',{text:bal.toLocaleString?bal.toLocaleString():String(bal)})],function(){bentoOpenCoinShop();},{label:'Coins: '+bal+'. Open shop'}),
-h('span','rc-stat-sep',{'aria-hidden':'true'},'/'),
-btn('rc-stat',[h('span','rc-stat-tag',{text:'STRK'}),h('span','rc-stat-v num',{text:String(streak)})],function(){bentoOpenMode('scenario');},{label:'Daily streak: '+streak}),
-h('span','rc-stat-sep',{'aria-hidden':'true'},'/'),
-btn('rc-stat',[h('span','rc-stat-tag',{text:'PTS'}),h('span','rc-stat-v num',{text:String(pts)})],function(){call('onPro');},{label:'Career points: '+pts}),
-h('span','rc-stat-sep',{'aria-hidden':'true'},'/'),
-btn('rc-stat rc-stat--prof',[
-h('span','rc-stat-tag rc-stat-tag--xp',{text:'LV'}),
-h('span','rc-stat-v num',{text:String(lv)}),
-h('span','rc-avatar',{'aria-hidden':'true'},icon('star'))
-],function(){if(pt.has)call('onPro');else bentoOpenLocker();},{label:'Profile: '+profName})
-]),
-h('div','rc-prof-line',{text:'LEVEL: '+lv+'  '+upper(profName)})
-])
-]);
-
-// Slim frosted sub-nav strip (only real existing destinations)
+// Slim frosted shortcut strip (only real existing destinations)
 var utilNav=h('nav','rc-util-nav',{'aria-label':'Menu shortcuts'},[
 btn('rc-util-link','SQUADS',function(){if(TC.SquadXI&&TC.SquadXI.openHub)TC.SquadXI.openHub({cat:'intl'});},{label:'Team Squads and Playing XI'}),
 btn('rc-util-link','NETS',function(){bentoOpenMode('nets');},{label:'Practice Nets'}),
@@ -6777,6 +6781,15 @@ btn('rc-util-link','LOCKER',function(){bentoOpenLocker();},{label:'Locker and Ki
 btn('rc-util-link','TIPS',function(){learnCard();},{label:'How to play tips'}),
 btn('rc-util-link','RECORDS',function(){if(TC.RecordBookUI&&TC.RecordBookUI.open)TC.RecordBookUI.open('title');},{label:'Record Book'}),
 btn('rc-util-link','SETTINGS',function(ev){afterPaint(ev,'settings',function(){if(S.screen==='title')openScreen('settings',null,'title');});},{label:'Settings'})
+]);
+
+// Single clean header bar: brand mark left, compact shortcuts right (no user header)
+var topBar=h('header','rc-top rc-top--clean',null,[
+h('div','rc-brand',null,[
+h('span','rc-brand-a',{text:'CREASE '}),
+h('span','rc-brand-b',{text:'TO CAP'})
+]),
+utilNav
 ]);
 
 // Bottom 5-tile bevel nav dock (only real working routes)
@@ -6801,7 +6814,6 @@ afterPaint(ev,'settings',function(){if(S.screen==='title')openScreen('settings',
 var el=h('div','bento-shell rc-shell rc-home-shell',{role:'dialog','aria-label':'Crease to Cap'},[
 h('div','rc-bg',{'aria-hidden':'true'}),
 topBar,
-utilNav,
 h('main','rc-stage',null,[bentoMain()]),
 dock
 ]);
