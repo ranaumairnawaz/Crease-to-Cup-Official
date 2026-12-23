@@ -658,6 +658,7 @@ var roleFilter='ALL';
 var searchQ='';
 var draftOpen=false;
 var draftQ='';
+var mobPane='squad'; // 'squad' | 'xi' (used on narrow/portrait screens)
 
 function commit(){
 st.dirty=true;
@@ -718,7 +719,6 @@ h('span','rc-sq-sep',{'aria-hidden':'true'},'|'),
 h('span','rc-sq-active-name',{text:selP?upper(selP.name):''})
 ]),
 h('div','rc-sq-actions',null,[
-makeBadgeFor(st.id,28),
 capBtn,
 wkBtn,
 draftBtn
@@ -934,6 +934,7 @@ row.addEventListener('click',function(){
 if(swapIdx===null){
 swapIdx=idx;
 focusNm=nm;
+mobPane='squad';
 sfx('ui_tap');
 renderBoard();
 }else if(swapIdx===idx){
@@ -956,10 +957,15 @@ f11List.appendChild(row);
 });
 
 var rightPanel=h('aside','rc-f11-panel',null,[f11Head,f11List]);
-var grid=h('div','rc-sq-grid',null,[leftPanel,rightPanel]);
+var mTabs=h('div','rc-sqb-mtabs',null,[
+(function(){var b=h('button','rc-sqb-mtab'+(mobPane==='squad'?' is-on':''),{type:'button'},'SQUAD ('+ord.all.length+')');b.addEventListener('click',function(){mobPane='squad';sfx('ui_tap');renderBoard();});return b;})(),
+(function(){var b=h('button','rc-sqb-mtab'+(mobPane==='xi'?' is-on':''),{type:'button'},'FINAL 11 ('+st.xi.length+')');b.addEventListener('click',function(){mobPane='xi';sfx('ui_tap');renderBoard();});return b;})()
+]);
+var grid=h('div','rc-sq-grid',{'data-mpane':mobPane},[leftPanel,rightPanel]);
 
 wrap.appendChild(topStrip);
 if(hintBar)wrap.appendChild(hintBar);
+wrap.appendChild(mTabs);
 wrap.appendChild(grid);
 }
 renderBoard();
@@ -979,18 +985,22 @@ var selCountries=[];
 var roleFilt='ALL';
 var searchQ='';
 var armedOutId=null;
+var mobPane='squad'; /* 'pool' | 'squad' (narrow/portrait screens) */
 
 function paint(){
 wrap.innerHTML='';
 var squadIds=RT.getSquadIds(def.id);
-var squadSet={};
-squadIds.forEach(function(id){squadSet[id]=true;});
 var team=RT.buildTeam(def.id);
 var squadPlayers=team&&Array.isArray(team.players)?team.players:[];
 var isCust=RT.isCustomSquad(def.id);
+var armedName='';
+if(armedOutId){
+var found=squadPlayers.filter(function(p){return p.id===armedOutId;})[0];
+armedName=found?upper(found.name):'PLAYER';
+}
 
-/* Top filter & reset bar */
-var searchIn=h('input','rc-repsq-search',{type:'search',value:searchQ,placeholder:'Search eligible '+def.region.toLowerCase()+' players\u2026',autocomplete:'off'});
+/* Single compact toolbar: Search + Role chips + Reset */
+var searchIn=h('input','rc-repsq-search',{type:'search',value:searchQ,placeholder:'Search '+def.region.toLowerCase()+' pool\u2026',autocomplete:'off'});
 searchIn.addEventListener('input',function(){searchQ=searchIn.value;paintLeftList();});
 
 var roleBar=h('div','rc-repsq-roles');
@@ -1000,7 +1010,10 @@ rb.addEventListener('click',function(){roleFilt=rl;sfx('ui_tap');paint();});
 roleBar.appendChild(rb);
 });
 
-var resetB=h('button','rc-repsq-reset',{type:'button',disabled:!isCust},'RESET TO DEFAULT SQUAD');
+var resetB=h('button','rc-repsq-reset',{type:'button',disabled:!isCust,title:'Reset to default 20-player squad'},[
+h('span',null,{text:'RESET'}),
+h('span','rc-repsq-reset-lg',{text:' DEFAULT'})
+]);
 resetB.addEventListener('click',function(){
 RT.resetSquad(def.id);
 armedOutId=null;
@@ -1010,8 +1023,24 @@ if(typeof onChange==='function')onChange();
 paint();
 });
 
+var topTools=h('div','rc-repsq-top',null,[
+h('div','rc-repsq-row',null,[searchIn,roleBar,resetB])
+]);
+
+/* Only show swap banner while actively swapping so player lists get max height */
+var swapBar=null;
+if(armedOutId){
+var cancelSwap=h('button','rc-repsq-cancel',{type:'button'},'CANCEL');
+cancelSwap.addEventListener('click',function(){armedOutId=null;sfx('ui_back');paint();});
+swapBar=h('div','rc-repsq-hint is-armed',null,[
+h('span',null,{text:'SWAPPING '+armedName+' \u2014 TAP AN ELIGIBLE PLAYER TO SWAP IN'}),
+cancelSwap
+]);
+}
+
+/* Country multi-filter strip lives inside the left pool card (horizontal scroll, zero wasted height on right) */
 var natBar=h('div','rc-repsq-nats');
-var allNatBtn=h('button','rc-repsq-chip'+(selCountries.length===0?' is-on':''),{type:'button'},'ALL COUNTRIES');
+var allNatBtn=h('button','rc-repsq-chip'+(selCountries.length===0?' is-on':''),{type:'button'},'ALL');
 allNatBtn.addEventListener('click',function(){selCountries=[];sfx('ui_tap');paint();});
 natBar.appendChild(allNatBtn);
 nations.forEach(function(code){
@@ -1024,18 +1053,6 @@ sfx('ui_tap');paint();
 });
 natBar.appendChild(nb);
 });
-
-var hint=h('div','rc-repsq-hint'+(armedOutId?' is-armed':''),{
-text:armedOutId
-?'SELECT ANY ELIGIBLE PLAYER ON THE LEFT TO SWAP INTO THE 20-PLAYER SQUAD'
-:'Tap any player in the 20-player squad on the right, then tap an eligible regional player on the left to swap.'
-});
-
-var topTools=h('div','rc-repsq-top',null,[
-h('div','rc-repsq-row',null,[searchIn,roleBar,resetB]),
-natBar,
-hint
-]);
 
 /* Split columns: Left = Eligible Regional Pool, Right = Current 20-Player Squad */
 var leftBody=h('div','rc-repsq-scroll');
@@ -1056,19 +1073,20 @@ h('b',null,{text:upper(ep.name)}),
 h('small',null,{text:ep.nation+' \u00b7 '+ep.role+(ep.bowlStyle?' \u00b7 '+upper(ep.bowlStyle):'')})
 ]),
 h('span','rc-repsq-nums num',null,[
-h('em',null,{text:'BAT '+ep.bat}),
-h('em',null,{text:'BWL '+(ep.bowl>32?ep.bowl:0)})
+h('em',null,{text:'B '+ep.bat}),
+h('em',null,{text:'W '+(ep.bowl>32?ep.bowl:0)})
 ]),
-h('span','rc-repsq-act',{text:ep.inSquad?'IN SQUAD':(armedOutId?'SWAP IN':'SELECT')})
+h('span','rc-repsq-act',{text:ep.inSquad?'IN':(armedOutId?'SWAP IN':'ADD')})
 ]);
 row.addEventListener('click',function(){
 if(ep.inSquad)return;
-if(!armedOutId){toast('First tap a player on the right to replace');return;}
+if(!armedOutId){toast('First tap a squad player to replace');mobPane='squad';paint();return;}
 var ok=RT.swapSquadPlayer(def.id,armedOutId,ep.id);
 if(ok){
 sfx('ui_tap');
 toast(ep.name+' added to '+def.name);
 armedOutId=null;
+mobPane='squad';
 if(typeof onChange==='function')onChange();
 paint();
 }
@@ -1089,31 +1107,40 @@ h('b',null,{text:upper(pl.name)}),
 h('small',null,{text:(pl.nation||pl._nation||'')+' \u00b7 '+rc})
 ]),
 h('span','rc-repsq-nums num',null,[
-h('em',null,{text:'BAT '+batScore(pl)}),
-h('em',null,{text:'BWL '+(bowlScore(pl)>32?bowlScore(pl):0)})
+h('em',null,{text:'B '+batScore(pl)}),
+h('em',null,{text:'W '+(bowlScore(pl)>32?bowlScore(pl):0)})
 ]),
-h('span','rc-repsq-act',{text:isArmed?'SWAPPING':'SWAP'})
+h('span','rc-repsq-act',{text:isArmed?'OUT':'SWAP'})
 ]);
 row.addEventListener('click',function(){
-armedOutId=isArmed?null:pl.id;
+if(isArmed){armedOutId=null;}
+else{armedOutId=pl.id;mobPane='pool';}
 sfx('ui_tap');
 paint();
 });
 rightBody.appendChild(row);
 });
 
-var cols=h('div','rc-repsq-grid',null,[
-h('div','rc-repsq-col',null,[
+var mTabs=h('div','rc-repsq-mtabs',null,[
+(function(){var b=h('button','rc-sqb-mtab'+(mobPane==='pool'?' is-on':''),{type:'button'},def.region+' POOL');b.addEventListener('click',function(){mobPane='pool';sfx('ui_tap');paint();});return b;})(),
+(function(){var b=h('button','rc-sqb-mtab'+(mobPane==='squad'?' is-on':''),{type:'button'},'SQUAD ('+squadPlayers.length+'/'+RT.MAX_SQUAD+')');b.addEventListener('click',function(){mobPane='squad';sfx('ui_tap');paint();});return b;})()
+]);
+
+var cols=h('div','rc-repsq-grid',{'data-mpane':mobPane},[
+h('div','rc-repsq-col rc-repsq-col--pool',null,[
 h('div','rc-repsq-chead',null,[h('span',null,{text:def.region+' PLAYER POOL'}),leftCount]),
+natBar,
 leftBody
 ]),
-h('div','rc-repsq-col',null,[
+h('div','rc-repsq-col rc-repsq-col--squad',null,[
 h('div','rc-repsq-chead',null,[h('span',null,{text:upper(def.name)+' \u00b7 '+squadPlayers.length+'/'+RT.MAX_SQUAD}),h('span','rc-repsq-cnt',{text:isCust?'CUSTOM':'DEFAULT'})]),
 rightBody
 ])
 ]);
 
 wrap.appendChild(topTools);
+if(swapBar)wrap.appendChild(swapBar);
+wrap.appendChild(mTabs);
 wrap.appendChild(cols);
 }
 paint();
@@ -1149,14 +1176,14 @@ return b;
 
 var repTabs=isRepSide?h('div','rcxi-reptabs',null,[
 (function(){var b=h('button','rcxi-stab'+(repMode==='xi'?' is-on':''),{type:'button'},'FINAL XI (11)');b.addEventListener('click',function(){repMode='xi';sfx('ui_tap');renderModal();});return b;})(),
-(function(){var b=h('button','rcxi-stab'+(repMode==='squad20'?' is-on':''),{type:'button'},'MANAGE 20-PLAYER SQUAD');b.addEventListener('click',function(){repMode='squad20';sfx('ui_tap');renderModal();});return b;})()
+(function(){var b=h('button','rcxi-stab'+(repMode==='squad20'?' is-on':''),{type:'button'},'20-MAN SQUAD');b.addEventListener('click',function(){repMode='squad20';sfx('ui_tap');renderModal();});return b;})()
 ]):null;
 
 var head=h('div','rcxi-head',null,[
 h('div','rcxi-head-l',null,[
-st?makeBadgeFor(st.id,32):null,
+st?makeBadgeFor(st.id,28):null,
 h('div','rcxi-head-txt',null,[
-h('h2','rcxi-title',{text:(repMode==='squad20'?'MANAGE 20-PLAYER SQUAD \u00b7 ':'SQUAD SELECTION \u00b7 ')+upper(st?st.name:(s.label||s.id))})
+h('h2','rcxi-title',{text:(repMode==='squad20'?'SQUAD MAKER \u00b7 ':'FINAL XI \u00b7 ')+upper(st?st.name:(s.label||s.id))})
 ])
 ]),
 sideTabs||repTabs,

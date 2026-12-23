@@ -10164,3 +10164,601 @@
     max-height: 240px;
   }
 }
+
+/* =====================================================================
+ * V21: FULL-SCREEN, ULTRA-RESPONSIVE SQUAD MAKER & PLAYING XI OVERHAUL
+ *      Eliminates wasted chrome, fixes notch/top-gap clipping, and
+ *      maximizes visible player rows on mobile landscape & portrait.
+ * ===================================================================== */
+
+/* 1. True edge-to-edge full-screen modal with proper safe-area clearance */
+.rcxi-wrap {
+  padding: 0 !important;
+  background: #0d151c !important;
+}
+.rcxi-modal,
+.rcxi-modal--v13 {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+.rcxi-head {
+  flex: 0 0 auto !important;
+  min-height: 44px;
+  padding:
+    max(6px, var(--sat, 0px), env(safe-area-inset-top, 0px))
+    max(12px, var(--sar, 0px), env(safe-area-inset-right, 0px))
+    6px
+    max(12px, var(--sal, 0px), env(safe-area-inset-left, 0px)) !important;
+  gap: 10px !important;
+}
+.rcxi-head-l {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 8px !important;
+}
+.rcxi-title {
+  font-size: clamp(16px, 2vw, 23px) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  line-height: 1.05 !important;
+}
+.rcxi-reptabs {
+  flex: 0 0 auto;
+  gap: 4px !important;
+  padding: 3px !important;
+  background: rgba(5, 11, 18, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 5px !important;
+}
+.rcxi-reptabs .rcxi-stab {
+  padding: 5px 11px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.06em !important;
+  border-radius: 4px !important;
+}
+.rcxi-x {
+  width: 32px !important;
+  height: 32px !important;
+  flex: 0 0 32px !important;
+  font-size: 15px !important;
+}
+.rcxi-modal--v13 .rcxi-v13-body {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  padding:
+    6px
+    max(10px, var(--sar, 0px), env(safe-area-inset-right, 0px))
+    6px
+    max(10px, var(--sal, 0px), env(safe-area-inset-left, 0px)) !important;
+  overflow: hidden !important;
+}
+.rcxi-foot {
+  flex: 0 0 auto !important;
+  padding:
+    6px
+    max(12px, var(--sar, 0px), env(safe-area-inset-right, 0px))
+    max(6px, var(--sab, 0px), env(safe-area-inset-bottom, 0px))
+    max(12px, var(--sal, 0px), env(safe-area-inset-left, 0px)) !important;
+  gap: 8px !important;
+}
+.rcxi-fcta {
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  min-height: 32px !important;
+}
+
+/* 2. Mobile portrait pane switcher tabs (shared by Final XI & 20-Man Squad) */
+.rc-sqb-mtabs,
+.rc-repsq-mtabs {
+  display: none;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.rc-sqb-mtab {
+  appearance: none;
+  height: 34px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 24, 34, 0.85);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-disp, 'Barlow Condensed', system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.rc-sqb-mtab.is-on {
+  background: rgba(44, 224, 212, 0.18);
+  border-color: #2ce0d4;
+  color: #2ce0d4;
+}
+
+/* 3. Refined FINAL XI board spacing */
+.rc-sqb {
+  padding: 0 !important;
+  gap: 6px !important;
+}
+.rc-sqb .rc-sq-strip {
+  min-height: 38px !important;
+  padding: 5px 10px !important;
+  gap: 8px !important;
+}
+.rc-sqb .rc-sq-grid {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.92fr) !important;
+  gap: 8px !important;
+}
+.rc-sqb .rc-sq-table,
+.rc-sqb .rc-f11-panel {
+  min-height: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.rc-sqb .rc-sq-tbody,
+.rc-sqb .rc-f11-list {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+.rc-sq-lhead {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 8px !important;
+  flex-wrap: nowrap !important;
+}
+.rc-sq-filters {
+  display: inline-flex;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+.rc-sq-search {
+  flex: 1 1 100px !important;
+  min-width: 72px !important;
+  max-width: 220px;
+  height: 26px !important;
+  padding: 0 8px !important;
+  font-size: 11.5px !important;
+}
+.rc-sq-swaphint {
+  flex: 0 0 auto;
+  padding: 4px 10px !important;
+}
+
+/* 4. Redesigned compact 20-MAN SQUAD Maker (.rc-repsq) */
+.rc-repsq {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  gap: 6px !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+.rc-repsq-top {
+  flex: 0 0 auto !important;
+  gap: 0 !important;
+}
+.rc-repsq-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  padding: 4px 8px;
+  background: rgba(8, 17, 29, 0.88);
+  border: 1px solid rgba(44, 224, 212, 0.25);
+  border-radius: 6px;
+}
+.rc-repsq-search {
+  flex: 1 1 160px !important;
+  min-width: 110px !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+}
+.rc-repsq-roles {
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap !important;
+  gap: 3px !important;
+}
+.rc-repsq-chip {
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  min-height: 26px !important;
+  line-height: 1 !important;
+}
+.rc-repsq-reset {
+  flex: 0 0 auto !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  font-size: 11px !important;
+}
+.rc-repsq-hint {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  border-radius: 5px !important;
+}
+.rc-repsq-cancel {
+  appearance: none;
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-family: var(--font-disp, 'Barlow Condensed', system-ui, sans-serif);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.rc-repsq-grid {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+}
+.rc-repsq-col {
+  min-height: 0 !important;
+  height: 100% !important;
+}
+.rc-repsq-chead {
+  flex: 0 0 auto !important;
+  padding: 6px 10px !important;
+  font-size: 12.5px !important;
+  line-height: 1.1 !important;
+}
+.rc-repsq-nats {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  max-height: none !important;
+  gap: 4px !important;
+  padding: 5px 8px !important;
+  background: rgba(9, 20, 32, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rc-repsq-nats::-webkit-scrollbar { display: none; }
+.rc-repsq-scroll {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 5px 6px !important;
+  gap: 4px !important;
+  -webkit-overflow-scrolling: touch;
+}
+.rc-repsq-item {
+  padding: 5px 8px !important;
+  gap: 8px !important;
+  min-height: 36px !important;
+  border-radius: 4px !important;
+}
+.rc-repsq-item--sq {
+  grid-template-columns: 20px minmax(0, 1fr) auto auto !important;
+}
+.rc-repsq-main {
+  gap: 1px !important;
+}
+.rc-repsq-main b {
+  font-size: 12.5px !important;
+  line-height: 1.15 !important;
+}
+.rc-repsq-main small {
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+}
+.rc-repsq-nums {
+  gap: 6px !important;
+  font-size: 11px !important;
+}
+.rc-repsq-nums em {
+  font-style: normal;
+}
+.rc-repsq-act {
+  font-size: 10px !important;
+  padding: 3px 7px !important;
+  min-width: 42px;
+  text-align: center;
+}
+
+/* 5. Medium widths / small laptops / landscape phones: hide STYLE col for clean names */
+@media (max-width: 960px) {
+  .rc-sqb .rc-sq-thead,
+  .rc-sqb .rc-sq-tr {
+    grid-template-columns: minmax(0, 1fr) 36px 36px 42px !important;
+  }
+  .rc-sqb .rc-sq-thead > span:nth-child(5),
+  .rc-sqb .rc-sq-c-style {
+    display: none !important;
+  }
+  .rc-sq-lhead-t {
+    font-size: 11.5px !important;
+    white-space: nowrap;
+  }
+  .rc-repsq-reset-lg {
+    display: none;
+  }
+}
+
+/* 6. Compact Landscape Phones (e.g. 915x412, 844x390, 740x360) — MAXIMIZE PLAYER ROWS! */
+@media (max-height: 520px) and (min-width: 601px) {
+  .rcxi-head {
+    min-height: 36px !important;
+    padding-top: max(4px, var(--sat, 0px), env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 4px !important;
+  }
+  .rcxi-title {
+    font-size: 16px !important;
+  }
+  .rcxi-reptabs .rcxi-stab {
+    padding: 4px 9px !important;
+    font-size: 11px !important;
+  }
+  .rcxi-x {
+    width: 28px !important;
+    height: 28px !important;
+    flex: 0 0 28px !important;
+  }
+  .rcxi-modal--v13 .rcxi-v13-body {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .rcxi-foot {
+    padding-top: 4px !important;
+    padding-bottom: max(4px, var(--sab, 0px), env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .rcxi-foot-note {
+    display: none !important;
+  }
+  .rcxi-foot-btns {
+    margin-left: auto;
+  }
+  .rcxi-fcta {
+    min-height: 28px !important;
+    padding: 4px 12px !important;
+    font-size: 12px !important;
+  }
+
+  /* Final XI compact landscape rows (7-9 visible at once) */
+  .rc-sqb {
+    gap: 4px !important;
+  }
+  .rc-sqb .rc-sq-strip {
+    min-height: 30px !important;
+    padding: 3px 8px !important;
+    gap: 6px !important;
+  }
+  .rc-sqb .rc-sq-capbtn,
+  .rc-sqb .rc-sq-wkbtn,
+  .rc-sqb .rc-sq-poolbtn {
+    min-height: 24px !important;
+    padding: 3px 8px !important;
+    font-size: 10.5px !important;
+  }
+  .rc-sqb .rc-sq-grid {
+    grid-template-columns: minmax(0, 1.28fr) minmax(215px, 0.92fr) !important;
+    gap: 6px !important;
+  }
+  .rc-sq-lhead {
+    padding: 3px 6px !important;
+  }
+  .rc-sq-search {
+    height: 22px !important;
+    font-size: 10.5px !important;
+  }
+  .rc-sq-fbtn {
+    min-height: 20px !important;
+    padding: 1px 5px !important;
+    font-size: 9.5px !important;
+  }
+  .rc-sqb .rc-sq-thead {
+    min-height: 22px !important;
+    padding: 2px 8px !important;
+    font-size: 9.5px !important;
+  }
+  .rc-sqb .rc-sq-tr {
+    min-height: 27px !important;
+    padding: 3px 8px !important;
+  }
+  .rc-sqb .rc-sq-pname {
+    font-size: 12px !important;
+  }
+  .rc-sqb .rc-f11-head {
+    min-height: 26px !important;
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+  }
+  .rc-sqb .rc-f11-util {
+    min-height: 20px !important;
+    padding: 1px 6px !important;
+    font-size: 9.5px !important;
+  }
+  .rc-sqb .rc-f11-row {
+    min-height: 26px !important;
+    padding: 3px 8px !important;
+  }
+  .rc-sqb .rc-f11-name {
+    font-size: 11.5px !important;
+  }
+
+  /* 20-Man Squad compact landscape rows (6-8 visible in BOTH columns!) */
+  .rc-repsq {
+    gap: 4px !important;
+  }
+  .rc-repsq-row {
+    padding: 3px 6px !important;
+    gap: 5px !important;
+  }
+  .rc-repsq-search {
+    height: 26px !important;
+    font-size: 11.5px !important;
+  }
+  .rc-repsq-chip {
+    min-height: 22px !important;
+    padding: 3px 7px !important;
+    font-size: 10px !important;
+  }
+  .rc-repsq-reset {
+    height: 24px !important;
+    padding: 0 8px !important;
+    font-size: 10px !important;
+  }
+  .rc-repsq-chead {
+    padding: 4px 8px !important;
+    font-size: 11.5px !important;
+  }
+  .rc-repsq-nats {
+    padding: 4px 6px !important;
+    gap: 3px !important;
+  }
+  .rc-repsq-scroll {
+    padding: 4px 5px !important;
+    gap: 3px !important;
+  }
+  .rc-repsq-item {
+    min-height: 31px !important;
+    padding: 3px 7px !important;
+    gap: 6px !important;
+  }
+  .rc-repsq-main b {
+    font-size: 11.5px !important;
+  }
+  .rc-repsq-main small {
+    font-size: 9.5px !important;
+  }
+  .rc-repsq-nums {
+    font-size: 10.5px !important;
+  }
+  .rc-repsq-act {
+    font-size: 9.5px !important;
+    padding: 2px 6px !important;
+    min-width: 36px;
+  }
+}
+
+/* 7. Narrow / Portrait Mobile (<= 720px): single clean pane switcher + roomy thumb rows */
+@media (max-width: 720px) {
+  .rcxi-head {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .rcxi-reptabs {
+    width: 100%;
+    order: 3;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+  .rcxi-reptabs .rcxi-stab {
+    text-align: center;
+    padding: 6px 8px !important;
+    font-size: 11.5px !important;
+  }
+  .rcxi-foot-note {
+    display: none !important;
+  }
+  .rcxi-foot-btns {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 8px !important;
+  }
+
+  /* Show 2-tab switcher on portrait */
+  .rc-sqb-mtabs,
+  .rc-repsq-mtabs {
+    display: grid !important;
+  }
+
+  /* Single full-height pane for Final XI */
+  .rc-sqb .rc-sq-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: hidden !important;
+  }
+  .rc-sqb .rc-sq-grid[data-mpane="squad"] > .rc-f11-panel {
+    display: none !important;
+  }
+  .rc-sqb .rc-sq-grid[data-mpane="xi"] > .rc-sq-table {
+    display: none !important;
+  }
+  .rc-sq-lhead {
+    flex-wrap: wrap !important;
+  }
+  .rc-sq-search {
+    max-width: none !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+  .rc-sqb .rc-sq-strip {
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+  }
+  .rc-sqb .rc-sq-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .rc-sqb .rc-sq-capbtn,
+  .rc-sqb .rc-sq-wkbtn,
+  .rc-sqb .rc-sq-poolbtn {
+    text-align: center;
+    padding: 5px 6px !important;
+    font-size: 10.5px !important;
+  }
+
+  /* Single full-height pane for 20-Man Squad */
+  .rc-repsq-row {
+    flex-wrap: wrap !important;
+  }
+  .rc-repsq-search {
+    flex: 1 1 calc(100% - 78px) !important;
+  }
+  .rc-repsq-roles {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .rc-repsq-roles::-webkit-scrollbar { display: none; }
+  .rc-repsq-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .rc-repsq-grid[data-mpane="pool"] > .rc-repsq-col--squad {
+    display: none !important;
+  }
+  .rc-repsq-grid[data-mpane="squad"] > .rc-repsq-col--pool {
+    display: none !important;
+  }
+  .rc-repsq-item {
+    min-height: 44px !important;
+    padding: 6px 10px !important;
+  }
+  .rc-repsq-nums {
+    display: flex !important;
+  }
+}
