@@ -384,7 +384,7 @@ pixelRatio=GOV.ladder[0];
 renderer.setPixelRatio(pixelRatio);
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.0;
+renderer.toneMappingExposure=1.07;
 try{gradeInstall();}catch(eG){GRADE.on=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;}
 renderer.shadowMap.enabled= !!quality.shadows&& !(DEVICE.profile&&DEVICE.profile.shadows===false);
 

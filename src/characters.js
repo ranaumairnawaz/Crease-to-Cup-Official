@@ -2732,7 +2732,9 @@ return sl===kit.shirt&&hem===kit.accent?kit:{shirt:sl,accent:hem};
 
 function legStripe(kit){
 if(kit.outfit)return kit.outfit.stripe||null;
-var d=kitDesign(kit),c=d==='classic'?kitTrim(kit):d==='yoke'||d==='chevron'||d==='sides'?kit.accent:null;
+var d=kitDesign(kit);
+if(d==='whites')return null;
+var c=d==='classic'?kitTrim(kit):kit.accent;
 if(c&& !kitFar(c,kit.trousers))c=kitFar(kitTrim(kit),kit.trousers)?kitTrim(kit):null;
 return c;
 }
@@ -2929,19 +2931,19 @@ var b=new Builder(),w=bd.w,be=bd.belly,ump=role==='umpire';
 var shirt=kit.shirt,yoke=(ump||vest||design==='sides')?kit.shirt:kit.accent;
 var tz=function(y){return lerp(0.95,0.62,U.smoothstep(-0.1,0.07,y));};
 var panels=(!ump||us==='shirt')&& !vest;
-var body=[[0.162*w*be,-0.182],[0.157*w*be,-0.16],[0.15*w*be,-0.1],[0.143*w*be,-0.05],[0.15*w*be,0.06],[0.163*w,0.17],[0.17*w,0.24]];
+var body=[[0.160*w*be,-0.182],[0.153*w*be,-0.156],[0.144*w*be,-0.098],[0.139*w*be,-0.042],[0.151*w*be,0.064],[0.171*w,0.176],[0.180*w,0.244]];
 var pat=design!=='panels'&&design!=='sides'?kitPattern(design,kit,far):null,split=res0!==RES.tiny;
 if(design==='panels'||design==='sides'){
 b.add(latheZ(body,seg,tz),
 panels?function(x,y,z){
 var zz=z/tz(y),s=Math.abs(x)/(Math.sqrt(x*x+zz*zz)||1);
 
-return design==='sides'?(s>0.86&&y> -0.175&&y<0.205?kit.accent:shirt):s>0.97&&y> -0.135&&y<0.13?kit.accent:shirt;
+return design==='sides'?(s>0.84&&y> -0.178&&y<0.212?kit.accent:shirt):s>0.94&&y> -0.145&&y<0.155?kit.accent:shirt;
 }:shirt,{weld:true,faceColor:panels});
 b.add(lathe(yokeProfile(w),seg,YOKE_Z),yoke,{weld:true});
 }else if(design==='fade'){
 
-b.add(latheZ(body,seg,tz),function(x,y){return mix(shirt,kit.accent,U.smoothstep(0.12,-0.17,y));},{weld:true});
+b.add(latheZ(body,seg,tz),function(x,y){return mix(shirt,kit.accent,U.smoothstep(0.14,-0.17,y));},{weld:true});
 b.add(lathe(yokeProfile(w),seg,YOKE_Z),shirt,{weld:true});
 }else{
 addPainted(b,latheZ(body,seg,tz),pat,split);
@@ -2950,11 +2952,31 @@ if(design==='classic')b.add(lathe(yokeProfile(w),seg,YOKE_Z),shirt,{weld:true});
 else addPainted(b,lathe(yokeProfile(w),seg,YOKE_Z),pat,split);
 }
 addShirtLining(b,body,w,seg,tz,design==='fade'?kit.accent:shirt);
-var collar=new THREE.TorusGeometry(0.066*Math.sqrt(w),0.013,5,12);
+var trCol=kitTrim(kit);
+var collar=new THREE.TorusGeometry(0.066*Math.sqrt(w),0.0145,5,12);
 collar.rotateX(Math.PI/2);
-var collarCol=ump?(us==='shirt'?kit.accent:us==='sweater'?kit.lapel||'#EEF0F2':'#E4E0D4'):design==='hoop'||design==='yoke'||design==='classic'||design==='halves'||design==='fade'?kitTrim(kit):
+var collarCol=ump?(us==='shirt'?kit.accent:us==='sweater'?kit.lapel||'#EEF0F2':'#E4E0D4'):design==='hoop'||design==='yoke'||design==='classic'||design==='halves'||design==='fade'?trCol:
 design==='chevron'||design==='stripes'||design==='whites'||design==='sides'?kit.accent:shade(shirt,0.8);
-b.add(collar,collarCol,{p:[0,0.35,0.004],s:[1,1,0.9]});
+b.add(collar,collarCol,{p:[0,0.35,0.004],s:[1,1,0.92]});
+if(!ump&& !vest&& !far){
+// Athletic collar piping + chest placket + embroidered crest + back shoulder yoke bar
+var chestZ=profileR(body,0.23)*tz(0.23)+0.006;
+var crestZ=profileR(body,0.195)*tz(0.195)+0.0065;
+b.add(box(0.022,0.105,0.007),collarCol,{p:[0,0.292,chestZ*0.97],r:[-10,0,0]});
+b.add(box(0.009,0.088,0.008),shade(shirt,0.72),{p:[0,0.29,chestZ*0.97+0.002],r:[-10,0,0]});
+[0.31,0.275].forEach(function(by){b.add(sphere(0.0048,5,4),trCol,{p:[0,by,chestZ*0.97+0.006]});});
+// Left-chest embroidered team crest shield
+b.add(box(0.036,0.042,0.0055),trCol,{p:[0.072*w,0.205,crestZ*0.93],r:[-8,18,0]});
+b.add(box(0.024,0.028,0.0065),kit.accent,{p:[0.072*w,0.205,crestZ*0.93+0.0018],r:[-8,18,0]});
+// Front waist hem trim accent
+var hemR=0.160*w*be*1.006;
+b.add(lathe([[hemR,-0.181],[hemR,-0.169]],Math.max(10,seg-2),tz(-0.175)),collarCol,{weld:true});
+// Back upper-shoulder yoke bar + crisp athlete badge panel
+var backZ= -(profileR(body,0.22)*tz(0.22)+0.006);
+b.add(box(0.165*w,0.015,0.005),trCol,{p:[0,0.258,backZ*0.94],r:[8,0,0]});
+b.add(box(0.072*w,0.082,0.0045),trCol,{p:[0,0.162,backZ*0.985],r:[4,0,0]});
+b.add(box(0.056*w,0.066,0.0055),shade(shirt,0.82),{p:[0,0.162,backZ*0.985-0.0015],r:[4,0,0]});
+}
 if(ump&&us==='shirt'){
 [0.27,0.22].forEach(function(y){b.add(sphere(0.007,6,4),shade(kit.shirt,0.7),{p:[0,y,0.106*w]});});
 }else if(ump){
@@ -2981,18 +3003,19 @@ return b.build();
 
 
 function upperArmGeo(bd,kit,skin,longSleeve,q){
-var res=resFor(q),key='uarm|'+bd.limb+'|'+kit.shirt+'|'+kit.accent+'|'+skin+'|'+(longSleeve==='none'?'n': !!longSleeve)+'|'+res.limb;
+var res=resFor(q),tr=kitTrim(kit),key='uarm|'+bd.limb+'|'+kit.shirt+'|'+kit.accent+'|'+tr+'|'+skin+'|'+(longSleeve==='none'?'n': !!longSleeve)+'|'+res.limb;
 return cachedGeo(key,function(){
 var b=new Builder(),l=bd.limb,L=RIG.upperArm,sh=kit.shirt,ac=kit.accent,prof;
 if(longSleeve==='none'){
-prof=capsuleProfile(0.034*l,-L,skin,0.0555*l,0,skin,[[0.0395*l,-L+0.04,skin],[0.05*l,-0.13,skin]],3,1);
+prof=capsuleProfile(0.034*l,-L,skin,0.0565*l,0,skin,[[0.04*l,-L+0.04,skin],[0.052*l,-0.125,skin]],3,1);
 }else if(longSleeve){
-prof=capsuleProfile(0.036*l,-L,sh,0.0565*l,0,sh,[[0.0425*l,-L+0.04,sh],[0.051*l,-0.12,sh]],3,1);
+prof=capsuleProfile(0.036*l,-L,sh,0.058*l,0,sh,[[0.043*l,-L+0.04,sh],[0.053*l,-0.12,sh]],3,1);
 }else{
-prof=capsuleProfile(0.034*l,-L,skin,0.0565*l,0,sh,[
-[0.0395*l,-L+0.04,skin],[0.045*l,-0.162,skin],
-[0.045*l,-0.162,ac],[0.0548*l,-0.1625,ac],[0.0548*l,-0.14,ac],
-[0.0548*l,-0.14,sh],[0.0562*l,-0.11,sh]
+prof=capsuleProfile(0.034*l,-L,skin,0.0585*l,0,sh,[
+[0.04*l,-L+0.04,skin],[0.0455*l,-0.163,skin],
+[0.0455*l,-0.163,tr],[0.0556*l,-0.1635,tr],[0.0556*l,-0.157,tr],
+[0.0556*l,-0.157,ac],[0.056*l,-0.136,ac],
+[0.056*l,-0.136,sh],[0.0582*l,-0.105,sh]
 ],3,1);
 }
 b.add(latheC(prof,res.limb),null);
@@ -3575,7 +3598,7 @@ return m;
 }
 function bodyMaterial(){
 var L=litCache();
-if(!L.mat)L.mat=litMaterial({vertexColors:true,roughness:0.85,metalness:0},'body');
+if(!L.mat)L.mat=litMaterial({vertexColors:true,roughness:0.68,metalness:0.04},'body');
 return L.mat;
 }
 function canvasEl(w,h){

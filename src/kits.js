@@ -296,28 +296,28 @@ return sides.map(function(s){return s.kit;});
 
 
 var NATION_STYLE={
-NAM:{design:'fade',trim:'#D62828',alt:['#7FB6EE','#1B2F6E','fade','#D62828']},
-RSA:{design:'sides',trim:'#16181D',alt:['#F2C230','#0B6B3A','sides']},
-ENG:{design:'yoke',trim:'#D7263D',alt:['#D7263D','#1D2F6E','yoke','#F7F5EF']},
-IND:{design:'sides',trim:'#F7F5EF',alt:['#F28C28','#123E94','yoke']},
-AUS:{design:'sides',trim:'#1F5F3A',alt:['#1F5F3A','#F7CE1E','sides']},
-NZL:{design:'panels',trim:'#8C939C',alt:['#8C939C','#141414','panels']},
-PAK:{design:'fade',trim:'#F4ECD8',alt:['#CDEBC9','#0F7B3E','fade']},
-SRI:{design:'hoop',trim:'#F6C21A',alt:['#F6C21A','#123B8C','yoke']},
-WIN:{design:'classic',trim:'#F2B705',alt:['#F2B705','#7A1C2E','yoke']},
-BAN:{design:'chevron',trim:'#E8B83A',alt:['#D7263D','#0E6B47','chevron','#E8B83A']},
-AFG:{design:'panels',trim:'#2E8B3E',alt:['#C8102E','#1E5AA8','panels']},
-IRE:{design:'classic',trim:'#1B2A55',alt:['#1B2A55','#169B62','classic','#169B62']},
-ZIM:{design:'yoke',trim:'#1E8C3A',alt:['#FCD116','#D22630','yoke','#1E8C3A']},
-NED:{design:'hoop',trim:'#1B2A55',alt:['#1B2A55','#F36C21','hoop']},
-SCO:{design:'panels',trim:'#1B2A55',alt:['#E8559A','#1B2A55','panels']},
-USA:{design:'yoke',trim:'#F7F5EF',alt:['#F2F2EE','#C8102E','yoke','#1B2F5E']},
-NEP:{design:'chevron',trim:'#F7F5EF',alt:['#D7263D','#1E4FA0','chevron']},
-CAN:{design:'classic',trim:'#F7F5EF',alt:['#1A1A1A','#D52B1E','classic']},
-UAE:{design:'panels',trim:'#1E7A3C',alt:['#C8102E','#5A6470','panels']},
-OMA:{design:'chevron',trim:'#F7F5EF',alt:['#F2F2EE','#B0182A','chevron','#1E7A3C']},
-ITA:{design:'classic',trim:'#0E8A45',alt:['#F4F4F4','#1F5FBF','sides','#0E8A45']},
-PNG:{design:'panels',trim:'#F2C230',alt:['#1A1A1A','#C8102E','panels','#F2C230']}
+NAM:{design:'sash',trim:'#F5F5F2',alt:['#E02836','#162E70','chevron','#F5F5F2']},
+RSA:{design:'chevron',trim:'#16181D',alt:['#F5C11E','#0A6A3A','sides','#16181D']},
+ENG:{design:'yoke',trim:'#7CC4FA',alt:['#DA2432','#112C68','yoke','#F7F5EF']},
+IND:{design:'yoke',trim:'#F7F5EF',alt:['#FF7A18','#0B2259','sides','#F7F5EF']},
+AUS:{design:'sides',trim:'#0C5E35',alt:['#0C5E35','#F8C91C','yoke','#F7F5EF']},
+NZL:{design:'sash',trim:'#B8C1CC',alt:['#38414E','#12151A','chevron','#F5F5F2']},
+PAK:{design:'fade',trim:'#F3D36B',alt:['#C7F0CF','#0D6E35','fade','#F3D36B']},
+SRI:{design:'hoop',trim:'#F8C118',alt:['#F8C118','#0F317D','yoke','#F7F5EF']},
+WIN:{design:'chevron',trim:'#F4BC12',alt:['#F4BC12','#7A152B','yoke','#F7F5EF']},
+BAN:{design:'chevron',trim:'#F2C230',alt:['#DC2035','#0B5D38','chevron','#F2C230']},
+AFG:{design:'sash',trim:'#2BA84A',alt:['#D41D2F','#1456BA','yoke','#F7F5EF']},
+IRE:{design:'sides',trim:'#F7F5EF',alt:['#162958','#12945B','classic','#F7F5EF']},
+ZIM:{design:'yoke',trim:'#FCD116',alt:['#FCD116','#CC1E2C','yoke','#16181D']},
+NED:{design:'hoop',trim:'#F7F5EF',alt:['#16254D','#F26316','hoop','#F7F5EF']},
+SCO:{design:'chevron',trim:'#F7F5EF',alt:['#E04A92','#332070','panels','#F7F5EF']},
+USA:{design:'yoke',trim:'#F7F5EF',alt:['#F2F2EE','#D41D2F','yoke','#142B5E']},
+NEP:{design:'chevron',trim:'#F7F5EF',alt:['#DC2035','#1848A6','chevron','#F7F5EF']},
+CAN:{design:'classic',trim:'#F5F5F2',alt:['#14161A','#D62328','classic','#F5F5F2']},
+UAE:{design:'panels',trim:'#1E9A4A',alt:['#D41D2F','#2F3742','sides','#F7F5EF']},
+OMA:{design:'chevron',trim:'#F7F5EF',alt:['#F2F2EE','#B8162A','chevron','#178040']},
+ITA:{design:'classic',trim:'#12945B',alt:['#F5F5F2','#1758C2','sides','#12945B']},
+PNG:{design:'sash',trim:'#F5C11E',alt:['#14161A','#CC1424','panels','#F5C11E']}
 };
 
 var CLUB_DESIGN={wcc:'classic',dock:'hoop',cons:'panels',uptn:'classic'};
@@ -389,6 +389,10 @@ if(!validDesign(o.design)||o.design==='whites'){o.design='panels';for(var i=0;i<
 if(!isHex(o.trim))o.trim=trimFor(o,h);
 if(!validDesign(o.altDesign)||o.altDesign===o.design)o.altDesign=altDesignFor(o,h);
 }
+}
+if(TC.QPStudio&&typeof TC.QPStudio.override==='function'){
+var ov=TC.QPStudio.override(key,o);
+if(ov)return ov;
 }
 return o;
 }

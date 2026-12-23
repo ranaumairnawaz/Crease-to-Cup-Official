@@ -84,7 +84,7 @@ var HUNDRED_TEAMS=[
 {
 code:'BP',id:'bpb',name:'Birmingham Phoenix',short:'Phoenix',city:'Birmingham',
 ground:'Edgbaston',stadium:'docks',strength:0.78,wStrength:0.79,
-kit:{shirt:'#3E4C59',trousers:'#1B2229',accent:'#FF6B00',helmet:'#1B2229',cap:'#3E4C59'},
+kit:{shirt:'#364452',trousers:'#192027',accent:'#FF6B00',trim:'#F5F5F2',design:'chevron',helmet:'#192027',cap:'#364452'},
 blurb:'Explosive batting and smart spin at Edgbaston.',
 men:[
 {n:'Jacob Bethell',r:'allrounder',b:'L',a:'L',bw:'offspin',bt:'SLA',bat:78,bowl:64},
@@ -122,7 +122,7 @@ women:[
 {
 code:'LS',id:'lgh',name:'London Spirit',short:'Spirit',city:'London',
 ground:'Lord\'s',stadium:'oldslope',strength:0.79,wStrength:0.77,
-kit:{shirt:'#062C8F',trousers:'#0A0A14',accent:'#C8102E',helmet:'#0A0A14',cap:'#062C8F'},
+kit:{shirt:'#0A2D8C',trousers:'#0B1020',accent:'#D41B35',trim:'#F5F5F2',design:'yoke',helmet:'#0B1020',cap:'#0A2D8C'},
 blurb:'Traditional home at Lord\'s with an aggressive white-ball edge.',
 men:[
 {n:'Jonny Bairstow',r:'keeper',b:'R',a:'R',bw:null,bt:null,bat:82,bowl:30,k:1},
@@ -160,7 +160,7 @@ women:[
 {
 code:'MSG',id:'mdp',name:'Manchester Super Giants',short:'Super Giants',city:'Manchester',
 ground:'Old Trafford',stadium:'millground',strength:0.81,wStrength:0.82,
-kit:{shirt:'#0052A5',trousers:'#08172E',accent:'#E8B83A',helmet:'#08172E',cap:'#0052A5'},
+kit:{shirt:'#0052A8',trousers:'#08172E',accent:'#F2C230',trim:'#F5F5F2',design:'sides',helmet:'#08172E',cap:'#0052A8'},
 blurb:'Express pace and heavyweight batting under the Old Trafford lights.',
 men:[
 {n:'Jos Buttler',r:'keeper',b:'R',a:'R',bw:null,bt:null,bat:88,bowl:30,k:1,c:1},
@@ -198,7 +198,7 @@ women:[
 {
 code:'MIL',id:'oin',name:'MI London',short:'MI London',city:'London',
 ground:'The Oval',stadium:'gasholder',strength:0.83,wStrength:0.81,
-kit:{shirt:'#004BA0',trousers:'#071A38',accent:'#D1AB3E',helmet:'#071A38',cap:'#004BA0'},
+kit:{shirt:'#004BA0',trousers:'#071A38',accent:'#E8B83A',trim:'#00AEEF',design:'sash',helmet:'#071A38',cap:'#004BA0'},
 blurb:'Star-studded trophy hunters dominating Kennington Oval.',
 men:[
 {n:'Will Jacks',r:'allrounder',b:'R',a:'R',bw:'offspin',bt:'OB',bat:82,bowl:66},
@@ -236,7 +236,7 @@ women:[
 {
 code:'SB',id:'sse',name:'Southern Brave',short:'Brave',city:'Southampton',
 ground:'Rose Bowl',stadium:'pierground',strength:0.8,wStrength:0.8,
-kit:{shirt:'#00A859',trousers:'#0E241C',accent:'#14264A',helmet:'#0E241C',cap:'#00A859'},
+kit:{shirt:'#00A859',trousers:'#0D221B',accent:'#14264A',trim:'#F7F5EF',design:'hoop',helmet:'#0D221B',cap:'#00A859'},
 blurb:'Clinical bowling attack and fearless power on the south coast.',
 men:[
 {n:'James Vince',r:'batter',b:'R',a:'R',bw:null,bt:null,bat:79,bowl:30,c:1},
@@ -274,7 +274,7 @@ women:[
 {
 code:'SRL',id:'npc',name:'SunRisers Leeds',short:'SunRisers',city:'Leeds',
 ground:'Headingley',stadium:'viaductground',strength:0.8,wStrength:0.81,
-kit:{shirt:'#F26522',trousers:'#1A120B',accent:'#22262B',helmet:'#1A120B',cap:'#F26522'},
+kit:{shirt:'#F26522',trousers:'#19130E',accent:'#1E242B',trim:'#F7B538',design:'fade',helmet:'#19130E',cap:'#F26522'},
 blurb:'High-octane scoring and fierce pace at Headingley.',
 men:[
 {n:'Zak Crawley',r:'batter',b:'R',a:'R',bw:null,bt:null,bat:78,bowl:30},
@@ -312,7 +312,7 @@ women:[
 {
 code:'TR',id:'nar',name:'Trent Rockets',short:'Rockets',city:'Nottingham',
 ground:'Trent Bridge',stadium:'forestground',strength:0.8,wStrength:0.82,
-kit:{shirt:'#FEE600',trousers:'#141414',accent:'#C8102E',helmet:'#141414',cap:'#FEE600'},
+kit:{shirt:'#FCD800',trousers:'#141414',accent:'#C8102E',trim:'#141414',design:'chevron',helmet:'#141414',cap:'#FCD800'},
 blurb:'Boundary-packed innings and relentless scoring at Trent Bridge.',
 men:[
 {n:'Ben Duckett',r:'batter',b:'L',a:'R',bw:null,bt:null,bat:82,bowl:30},
@@ -350,7 +350,7 @@ women:[
 {
 code:'WF',id:'wfl',name:'Welsh Fire',short:'Fire',city:'Cardiff',
 ground:'Sophia Gardens',stadium:'grand',strength:0.79,wStrength:0.78,
-kit:{shirt:'#D7141A',trousers:'#2A0A0F',accent:'#2E7D32',helmet:'#2A0A0F',cap:'#D7141A'},
+kit:{shirt:'#D7141A',trousers:'#23090E',accent:'#1F8A4C',trim:'#F5F5F2',design:'sash',helmet:'#23090E',cap:'#D7141A'},
 blurb:'Proud, fiery powerplay attack lighting up Cardiff.',
 men:[
 {n:'Phil Salt',r:'keeper',b:'R',a:'R',bw:null,bt:null,bat:84,bowl:30,k:1},
@@ -530,7 +530,7 @@ id:'IPL',pdId:'tpl',name:'Indian Premier League',short:'IPL 2026',season:'2026',
 blurb:'Ten franchises, India\'s biggest T20 stage. 2026 squads.',
 teams:[
 {code:'CSK',name:'Chennai Super Kings',short:'CSK',city:'Chennai',ground:'M. A. Chidambaram Stadium',stadium:'marina',strength:0.84,
-kit:{shirt:'#F9CD05',trousers:'#1B2A55',accent:'#1B3E8A',helmet:'#1B2A55',cap:'#F9CD05'},
+kit:{shirt:'#F9CD05',trousers:'#1B2A55',accent:'#1B3E8A',trim:'#0F5257',design:'sides',helmet:'#1B2A55',cap:'#F9CD05'},
 blurb:'Five-time champions built around composure and spin at Chepauk.',
 squad:[
 pl('Ruturaj Gaikwad','batter','R','R',null,null,84,30,0,1),
@@ -549,7 +549,7 @@ pl('Matt Henry','bowler','R','R','fast','RFM',44,82),
 pl('Akeal Hosein','bowler','L','L','offspin','SLA',52,79)
 ]},
 {code:'MI',name:'Mumbai Indians',short:'Mumbai',city:'Mumbai',ground:'Wankhede Stadium',stadium:'seawall',strength:0.86,
-kit:{shirt:'#0B4F8A',trousers:'#06223D',accent:'#F7D21E',helmet:'#06223D',cap:'#0B4F8A'},
+kit:{shirt:'#0B4F8A',trousers:'#06223D',accent:'#F7D21E',trim:'#2CE0D4',design:'chevron',helmet:'#06223D',cap:'#0B4F8A'},
 blurb:'Heavyweight trophy hunters thriving under the Wankhede lights.',
 squad:[
 pl('Rohit Sharma','batter','R','R',null,null,85,30),
@@ -568,7 +568,7 @@ pl('Deepak Chahar','bowler','R','R','seam','RFM',52,78),
 pl('Allah Ghazanfar','bowler','R','R','offspin','OB',34,78)
 ]},
 {code:'RCB',name:'Royal Challengers Bengaluru',short:'RCB',city:'Bengaluru',ground:'M. Chinnaswamy Stadium',stadium:'gardencity',strength:0.84,
-kit:{shirt:'#C8102E',trousers:'#141414',accent:'#D1AB3E',helmet:'#141414',cap:'#C8102E'},
+kit:{shirt:'#C8102E',trousers:'#121418',accent:'#152238',trim:'#E2B84A',design:'halves',helmet:'#121418',cap:'#C8102E'},
 blurb:'Superstar strokeplay chasing big totals at the Chinnaswamy.',
 squad:[
 pl('Virat Kohli','batter','R','R',null,null,91,30),
@@ -587,7 +587,7 @@ pl('Yash Dayal','bowler','R','L','fast','LF',34,78),
 pl('Suyash Sharma','bowler','R','R','legspin','LB',32,76)
 ]},
 {code:'KKR',name:'Kolkata Knight Riders',short:'KKR',city:'Kolkata',ground:'Eden Gardens',stadium:'riverside',strength:0.83,
-kit:{shirt:'#3A225D',trousers:'#1B102E',accent:'#E8B83A',helmet:'#1B102E',cap:'#3A225D'},
+kit:{shirt:'#3B2063',trousers:'#1A0E2E',accent:'#F2C230',trim:'#F5F5F2',design:'sash',helmet:'#1A0E2E',cap:'#3B2063'},
 blurb:'Mystery spin and fearless power hitting at Eden Gardens.',
 squad:[
 pl('Finn Allen','batter','R','R',null,null,81,30),
@@ -606,7 +606,7 @@ pl('Vaibhav Arora','bowler','R','R','seam','RFM',38,77),
 pl('Akash Deep','bowler','R','R','fast','RF',42,79)
 ]},
 {code:'SRH',name:'Sunrisers Hyderabad',short:'SRH',city:'Hyderabad',ground:'Rajiv Gandhi Stadium',stadium:'lakeside',strength:0.83,
-kit:{shirt:'#F26522',trousers:'#141414',accent:'#141414',helmet:'#141414',cap:'#F26522'},
+kit:{shirt:'#F26522',trousers:'#14161A',accent:'#16181D',trim:'#F7B538',design:'chevron',helmet:'#14161A',cap:'#F26522'},
 blurb:'Explosive openers and lethal seamers led by Pat Cummins.',
 squad:[
 pl('Travis Head','batter','L','R','offspin','OB',88,48),
@@ -624,7 +624,7 @@ pl('Eshan Malinga','bowler','L','R','fast','RF',32,76),
 pl('Shivam Mavi','bowler','R','R','fast','RF',44,75)
 ]},
 {code:'RR',name:'Rajasthan Royals',short:'RR',city:'Jaipur',ground:'Sawai Mansingh Stadium',stadium:'grand',strength:0.81,
-kit:{shirt:'#EA1A85',trousers:'#1B2A55',accent:'#254AA5',helmet:'#1B2A55',cap:'#EA1A85'},
+kit:{shirt:'#EA1A85',trousers:'#182B5A',accent:'#1B47A8',trim:'#F7F5EF',design:'yoke',helmet:'#182B5A',cap:'#EA1A85'},
 blurb:'Bold young batting blended with championship experience.',
 squad:[
 pl('Yashasvi Jaiswal','batter','L','R',null,null,86,30),
@@ -642,7 +642,7 @@ pl('Tushar Deshpande','bowler','L','R','fast','RFM',34,76),
 pl('Fazalhaq Farooqi','bowler','R','L','fast','LF',32,80)
 ]},
 {code:'DC',name:'Delhi Capitals',short:'DC',city:'Delhi',ground:'Arun Jaitley Stadium',stadium:'openbook',strength:0.81,
-kit:{shirt:'#17479E',trousers:'#0A1E44',accent:'#EF1B23',helmet:'#0A1E44',cap:'#17479E'},
+kit:{shirt:'#17479E',trousers:'#0A1E44',accent:'#EF1B23',trim:'#F7F5EF',design:'stripes',helmet:'#0A1E44',cap:'#17479E'},
 blurb:'Sharp spin control and fearless top-order intent in Delhi.',
 squad:[
 pl('KL Rahul','keeper','R','R',null,null,85,30,1,0),
@@ -660,7 +660,7 @@ pl('Mohit Sharma','bowler','R','R','seam','RFM',36,76),
 pl('Sameer Rizvi','batter','R','R',null,null,72,30)
 ]},
 {code:'LSG',name:'Lucknow Super Giants',short:'LSG',city:'Lucknow',ground:'BRSABV Ekana Stadium',stadium:'gardencity',strength:0.82,
-kit:{shirt:'#00AEEF',trousers:'#1C2C5B',accent:'#F26B1D',helmet:'#1C2C5B',cap:'#00AEEF'},
+kit:{shirt:'#00AEEF',trousers:'#1B2D60',accent:'#F26B1D',trim:'#F7F5EF',design:'sides',helmet:'#1B2D60',cap:'#00AEEF'},
 blurb:'Dynamic leadership with explosive middle-order finishing.',
 squad:[
 pl('Mitchell Marsh','allrounder','R','R','seam','RFM',82,70),
@@ -678,7 +678,7 @@ pl('Avesh Khan','bowler','R','R','fast','RF',38,79),
 pl('Mohsin Khan','bowler','L','L','fast','LF',36,78)
 ]},
 {code:'GT',name:'Gujarat Titans',short:'GT',city:'Ahmedabad',ground:'Narendra Modi Stadium',stadium:'crater',strength:0.83,
-kit:{shirt:'#0B1020',trousers:'#1B2133',accent:'#DBA514',helmet:'#0B1020',cap:'#1B2133'},
+kit:{shirt:'#0C1528',trousers:'#141C30',accent:'#E2B23A',trim:'#4CC9F0',design:'chevron',helmet:'#0C1528',cap:'#141C30'},
 blurb:'Classical top order paired with world-class spin and seam.',
 squad:[
 pl('Shubman Gill','batter','R','R',null,null,87,30,0,1),
@@ -696,7 +696,7 @@ pl('R Sai Kishore','bowler','L','L','offspin','SLA',40,78),
 pl('Gerald Coetzee','bowler','R','R','fast','RF',48,80)
 ]},
 {code:'PBKS',name:'Punjab Kings',short:'PBKS',city:'Mohali',ground:'Maharaja Yadavindra Stadium',stadium:'mustard',strength:0.82,
-kit:{shirt:'#A6192E',trousers:'#2A0A10',accent:'#C8C9CC',helmet:'#2A0A10',cap:'#A6192E'},
+kit:{shirt:'#B5192E',trousers:'#280B10',accent:'#E2B23A',trim:'#F5F5F2',design:'fade',helmet:'#280B10',cap:'#B5192E'},
 blurb:'High-tempo batting order led by Shreyas Iyer and Stoinis.',
 squad:[
 pl('Prabhsimran Singh','keeper','R','R',null,null,79,30,1,0),
@@ -720,7 +720,7 @@ id:'PSL',pdId:'sup',name:'Pakistan Super League',short:'PSL 2026',season:'2026',
 blurb:'Season 11 with 8 franchises including Hyderabad Kingsmen & Rawalpindiz. Round Robin + PSL Playoffs.',
 teams:[
 {code:'PZ',name:'Peshawar Zalmi',short:'Zalmi',city:'Peshawar',ground:'Arbab Niaz Stadium',stadium:'oldbazaar',strength:0.82,
-kit:{shirt:'#F7D21E',trousers:'#141414',accent:'#141414',helmet:'#141414',cap:'#F7D21E'},
+kit:{shirt:'#F7D21E',trousers:'#141414',accent:'#141414',trim:'#F26522',design:'chevron',helmet:'#141414',cap:'#F7D21E'},
 blurb:'Reigning PSL champions powered by Babar Azam and electric energy.',
 squad:[
 pl('Babar Azam','batter','R','R',null,null,87,30,0,1),
@@ -739,7 +739,7 @@ pl('Ali Raza','bowler','R','R','fast','RF',34,74),
 pl('Luke Wood','bowler','L','L','fast','LF',40,77)
 ]},
 {code:'HK',name:'Hyderabad Kingsmen',short:'Kingsmen',city:'Hyderabad',ground:'Niaz Stadium',stadium:'westville',strength:0.79,
-kit:{shirt:'#1A1A1A',trousers:'#800010',accent:'#C9A227',helmet:'#1A1A1A',cap:'#800010'},
+kit:{shirt:'#18181C',trousers:'#7A0A18',accent:'#D4A82A',trim:'#F5F5F2',design:'sash',helmet:'#18181C',cap:'#7A0A18'},
 blurb:'Bold new PSL finalists built on fearless young firepower.',
 squad:[
 pl('Saim Ayub','allrounder','L','R','offspin','OB',82,64),
@@ -758,7 +758,7 @@ pl('Dawid Malan','batter','L','R',null,null,79,30),
 pl('Riley Meredith','bowler','R','R','fast','RF',32,78)
 ]},
 {code:'IU',name:'Islamabad United',short:'United',city:'Islamabad',ground:'Rawalpindi Cricket Stadium',stadium:'starring',strength:0.81,
-kit:{shirt:'#002051',trousers:'#0A1020',accent:'#F21F23',helmet:'#0A1020',cap:'#F21F23'},
+kit:{shirt:'#D91E26',trousers:'#0B1633',accent:'#F2A900',trim:'#F5F5F2',design:'yoke',helmet:'#0B1633',cap:'#D91E26'},
 blurb:'Three-time winners packed with all-round tactical depth.',
 squad:[
 pl('Devon Conway','batter','L','R',null,null,83,30),
@@ -777,7 +777,7 @@ pl('Matthew Short','allrounder','R','R','offspin','OB',79,64),
 pl('Ben Dwarshuis','allrounder','L','L','fast','LF',54,78)
 ]},
 {code:'KK',name:'Karachi Kings',short:'Kings',city:'Karachi',ground:'National Bank Stadium',stadium:'seaview',strength:0.8,
-kit:{shirt:'#1530C8',trousers:'#0A1428',accent:'#C8102E',helmet:'#0A1428',cap:'#1530C8'},
+kit:{shirt:'#1434C4',trousers:'#0A1428',accent:'#D41B2C',trim:'#F5F5F2',design:'hoop',helmet:'#0A1428',cap:'#1434C4'},
 blurb:'David Warner leads a star-studded Karachi outfit under lights.',
 squad:[
 pl('David Warner','batter','L','R',null,null,83,30,0,1),
@@ -796,7 +796,7 @@ pl('Irfan Khan Niazi','batter','R','R',null,null,74,30),
 pl('Arafat Minhas','allrounder','L','L','offspin','SLA',64,72)
 ]},
 {code:'LQ',name:'Lahore Qalandars',short:'Qalandars',city:'Lahore',ground:'Gaddafi Stadium',stadium:'riverside',strength:0.82,
-kit:{shirt:'#0E7C3A',trousers:'#082B16',accent:'#C8102E',helmet:'#082B16',cap:'#0E7C3A'},
+kit:{shirt:'#0E7C3A',trousers:'#082B16',accent:'#D41B2C',trim:'#F5F5F2',design:'fade',helmet:'#082B16',cap:'#0E7C3A'},
 blurb:'Relentless express pace from Shaheen Afridi and Haris Rauf.',
 squad:[
 pl('Fakhar Zaman','batter','L','L',null,null,83,30),
@@ -815,7 +815,7 @@ pl('Mohammad Naeem','batter','R','R',null,null,73,30),
 pl('Asif Afridi','bowler','L','L','offspin','SLA',42,74)
 ]},
 {code:'MS',name:'Multan Sultans',short:'Sultans',city:'Multan',ground:'Multan Cricket Stadium',stadium:'orchard',strength:0.79,
-kit:{shirt:'#0E6B4B',trousers:'#08261B',accent:'#E8B83A',helmet:'#08261B',cap:'#0E6B4B'},
+kit:{shirt:'#0D6B4A',trousers:'#08261B',accent:'#4EE0B4',trim:'#E8B83A',design:'chevron',helmet:'#08261B',cap:'#0D6B4A'},
 blurb:'Clinical all-rounders thriving in front of roaring Multan crowds.',
 squad:[
 pl('Ashton Turner','batter','R','R','offspin','OB',78,52,0,1),
@@ -834,7 +834,7 @@ pl('Tayyab Abbas','bowler','R','R','seam','RFM',32,72),
 pl('Shahid Aziz','allrounder','R','R','seam','RM',64,71)
 ]},
 {code:'QG',name:'Quetta Gladiators',short:'Gladiators',city:'Quetta',ground:'Bugti Stadium',stadium:'valleyround',strength:0.79,
-kit:{shirt:'#5B21B6',trousers:'#230A44',accent:'#E8B83A',helmet:'#230A44',cap:'#5B21B6'},
+kit:{shirt:'#5B21B6',trousers:'#230A44',accent:'#F2C230',trim:'#F5F5F2',design:'sash',helmet:'#230A44',cap:'#5B21B6'},
 blurb:'Saud Shakeel captains a vibrant spin-and-power Quetta unit.',
 squad:[
 pl('Saud Shakeel','batter','L','L',null,null,80,30,0,1),
@@ -853,7 +853,7 @@ pl('Finn Allen','batter','R','R',null,null,80,30),
 pl('Kyle Jamieson','bowler','R','R','fast','RF',48,79)
 ]},
 {code:'RDZ',name:'Rawalpindiz',short:'Pindiz',city:'Rawalpindi',ground:'Rawalpindi Cricket Stadium',stadium:'starring',strength:0.8,
-kit:{shirt:'#1E3A8A',trousers:'#0A1428',accent:'#E8B83A',helmet:'#0A1428',cap:'#1E3A8A'},
+kit:{shirt:'#1D3B8B',trousers:'#0A1428',accent:'#F2C230',trim:'#F5F5F2',design:'sides',helmet:'#0A1428',cap:'#1D3B8B'},
 blurb:'New PSL powerhouse led by Mohammad Rizwan and Naseem Shah.',
 squad:[
 pl('Mohammad Rizwan','keeper','R','R',null,null,86,30,1,1),
@@ -878,7 +878,7 @@ id:'BBL',pdId:'bbf',name:'Big Bash League',short:'BBL 2025-26',season:'2025-26',
 blurb:'Australia\'s summer T20 spectacle. All 8 BBL|15 franchises.',
 teams:[
 {code:'SCO',name:'Perth Scorchers',short:'Scorchers',city:'Perth',ground:'Optus Stadium',stadium:'swanbank',strength:0.82,
-kit:{shirt:'#FF8000',trousers:'#1A1A1A',accent:'#1A1A1A',helmet:'#1A1A1A',cap:'#FF8000'},
+kit:{shirt:'#FF7A00',trousers:'#14161A',accent:'#16181D',trim:'#F5F5F2',design:'yoke',helmet:'#14161A',cap:'#FF7A00'},
 blurb:'BBL|15 champions with relentless pace at Optus Stadium.',
 squad:[
 pl('Cameron Bancroft','batter','R','R',null,null,76,30),
@@ -895,7 +895,7 @@ pl('Lance Morris','bowler','R','R','fast','RF',32,79),
 pl('Andrew Tye','bowler','R','R','seam','RFM',44,77)
 ]},
 {code:'SIX',name:'Sydney Sixers',short:'Sixers',city:'Sydney',ground:'SCG',stadium:'grand',strength:0.81,
-kit:{shirt:'#EC008C',trousers:'#1A1A1A',accent:'#1A1A1A',helmet:'#1A1A1A',cap:'#EC008C'},
+kit:{shirt:'#EC008C',trousers:'#14161A',accent:'#1A1A1A',trim:'#F5F5F2',design:'chevron',helmet:'#14161A',cap:'#EC008C'},
 blurb:'BBL|15 finalists built on smart batting and disciplined bowling.',
 squad:[
 pl('Josh Philippe','keeper','R','R',null,null,79,30,1,0),
@@ -912,7 +912,7 @@ pl('Todd Murphy','bowler','L','R','offspin','OB',36,75),
 pl('Joel Davies','allrounder','L','L','offspin','SLA',66,68)
 ]},
 {code:'STR',name:'Adelaide Strikers',short:'Strikers',city:'Adelaide',ground:'Adelaide Oval',stadium:'gardenoval',strength:0.79,
-kit:{shirt:'#009FDF',trousers:'#0A2A3A',accent:'#E8DCC0',helmet:'#0A2A3A',cap:'#009FDF'},
+kit:{shirt:'#009FDF',trousers:'#0A2A3A',accent:'#143C6E',trim:'#F5F5F2',design:'hoop',helmet:'#0A2A3A',cap:'#009FDF'},
 blurb:'Sharp powerplay hitting under the Adelaide Oval lights.',
 squad:[
 pl('Matthew Short','allrounder','R','R','offspin','OB',81,66,0,1),
@@ -929,7 +929,7 @@ pl('Brendan Doggett','bowler','R','R','fast','RF',34,76),
 pl('Lloyd Pope','bowler','R','R','legspin','LB',32,75)
 ]},
 {code:'HEA',name:'Brisbane Heat',short:'Heat',city:'Brisbane',ground:'The Gabba',stadium:'docks',strength:0.8,
-kit:{shirt:'#00B3C4',trousers:'#0A2A31',accent:'#E3672A',helmet:'#0A2A31',cap:'#00B3C4'},
+kit:{shirt:'#00B3C4',trousers:'#0A2A31',accent:'#E3672A',trim:'#F5F5F2',design:'sides',helmet:'#0A2A31',cap:'#00B3C4'},
 blurb:'Extra bounce at the Gabba and fearless top-order power.',
 squad:[
 pl('Usman Khawaja','batter','L','R',null,null,82,30,0,1),
@@ -946,7 +946,7 @@ pl('Spencer Johnson','bowler','L','L','fast','LF',34,81),
 pl('Matthew Kuhnemann','bowler','L','L','offspin','SLA',36,76)
 ]},
 {code:'HUR',name:'Hobart Hurricanes',short:'Hurricanes',city:'Hobart',ground:'Blundstone Arena',stadium:'westville',strength:0.8,
-kit:{shirt:'#69359C',trousers:'#2C1A4A',accent:'#A9D6F5',helmet:'#2C1A4A',cap:'#69359C'},
+kit:{shirt:'#69359C',trousers:'#261442',accent:'#9AD6F5',trim:'#F5F5F2',design:'fade',helmet:'#261442',cap:'#69359C'},
 blurb:'Tim David and Nathan Ellis lead Hobart\'s explosive charge.',
 squad:[
 pl('Matthew Wade','keeper','L','R',null,null,78,30,1,1),
@@ -963,7 +963,7 @@ pl('Chris Jordan','bowler','R','R','fast','RF',56,78),
 pl('Billy Stanlake','bowler','L','R','fast','RF',30,75)
 ]},
 {code:'REN',name:'Melbourne Renegades',short:'Renegades',city:'Melbourne',ground:'Marvel Stadium',stadium:'grand',strength:0.78,
-kit:{shirt:'#B81E2A',trousers:'#141414',accent:'#1A1A1A',helmet:'#141414',cap:'#B81E2A'},
+kit:{shirt:'#C41E2C',trousers:'#141414',accent:'#1A1A1A',trim:'#F5F5F2',design:'sash',helmet:'#141414',cap:'#C41E2C'},
 blurb:'Dynamic youngsters hungry for late-chase drama at Docklands.',
 squad:[
 pl('Jake Fraser-McGurk','batter','R','R',null,null,80,30),
@@ -980,7 +980,7 @@ pl('Fergus O\'Neill','bowler','R','R','seam','RFM',40,74),
 pl('Gurinder Sandhu','bowler','L','R','seam','RFM',42,74)
 ]},
 {code:'STA',name:'Melbourne Stars',short:'Stars',city:'Melbourne',ground:'MCG',stadium:'grand',strength:0.8,
-kit:{shirt:'#00B13F',trousers:'#0A2A14',accent:'#98FF98',helmet:'#0A2A14',cap:'#00B13F'},
+kit:{shirt:'#00B13F',trousers:'#0A2A14',accent:'#124E28',trim:'#A8FF9E',design:'yoke',helmet:'#0A2A14',cap:'#00B13F'},
 blurb:'Maxwell and Stoinis bring blockbuster power to the MCG.',
 squad:[
 pl('Joe Clarke','keeper','R','R',null,null,77,30,1,0),
@@ -997,7 +997,7 @@ pl('Liam Hatcher','bowler','R','R','fast','RF',34,74),
 pl('Peter Siddle','bowler','R','R','seam','RFM',38,75)
 ]},
 {code:'THU',name:'Sydney Thunder',short:'Thunder',city:'Sydney',ground:'ENGIE Stadium',stadium:'docks',strength:0.8,
-kit:{shirt:'#97D700',trousers:'#141414',accent:'#141414',helmet:'#141414',cap:'#97D700'},
+kit:{shirt:'#97D700',trousers:'#141414',accent:'#141414',trim:'#F5F5F2',design:'classic',helmet:'#141414',cap:'#97D700'},
 blurb:'Electric pace and Warner-led aggression in Western Sydney.',
 squad:[
 pl('David Warner','batter','L','R',null,null,84,30,0,1),
@@ -1020,7 +1020,7 @@ id:'SA20',pdId:'sat',name:'SA20',short:'SA20 2026',season:'2026',nation:'RSA',fo
 blurb:'South Africa\'s electric T20 spectacle. Season 4 squads.',
 teams:[
 {code:'SEC',name:'Sunrisers Eastern Cape',short:'Sunrisers EC',city:'Gqeberha',ground:'St George\'s Park',stadium:'docks',strength:0.83,
-kit:{shirt:'#FF6600',trousers:'#141414',accent:'#141414',helmet:'#141414',cap:'#FF6600'},
+kit:{shirt:'#FF6200',trousers:'#14161A',accent:'#14161A',trim:'#FCD116',design:'fade',helmet:'#14161A',cap:'#FF6200'},
 blurb:'SA20 Season 4 champions powered by Stubbs, de Kock and Jansen.',
 squad:[
 pl('Quinton de Kock','keeper','L','L',null,null,84,30,1,0),
@@ -1037,7 +1037,7 @@ pl('Lutho Sipamla','bowler','R','R','fast','RF',32,76),
 pl('Allah Ghazanfar','bowler','R','R','offspin','OB',34,78)
 ]},
 {code:'PC',name:'Pretoria Capitals',short:'Capitals',city:'Pretoria',ground:'SuperSport Park',stadium:'unionlawns',strength:0.82,
-kit:{shirt:'#2E1A6B',trousers:'#160D38',accent:'#00B3C4',helmet:'#160D38',cap:'#2E1A6B'},
+kit:{shirt:'#2A1A6E',trousers:'#140C38',accent:'#00C2D1',trim:'#F7F5EF',design:'yoke',helmet:'#140C38',cap:'#2A1A6E'},
 blurb:'Season 4 runners-up brimming with match-winners at Centurion.',
 squad:[
 pl('Phil Salt','keeper','R','R',null,null,84,30,1,0),
@@ -1054,7 +1054,7 @@ pl('Will Smeed','batter','R','R',null,null,75,30),
 pl('Jordan Cox','batter','R','R',null,null,76,30)
 ]},
 {code:'DSG',name:'Durban\'s Super Giants',short:'Super Giants',city:'Durban',ground:'Kingsmead',stadium:'docks',strength:0.82,
-kit:{shirt:'#00A3E0',trousers:'#14264A',accent:'#D7263D',helmet:'#14264A',cap:'#00A3E0'},
+kit:{shirt:'#00A8E8',trousers:'#102246',accent:'#E0243C',trim:'#F7F5EF',design:'sides',helmet:'#102246',cap:'#00A8E8'},
 blurb:'Markram, Buttler and Klaasen anchor an explosive Durban lineup.',
 squad:[
 pl('Jos Buttler','keeper','R','R',null,null,87,30,1,0),
@@ -1071,7 +1071,7 @@ pl('Kwena Maphaka','bowler','L','L','fast','LF',34,76),
 pl('Simon Harmer','bowler','R','R','offspin','OB',52,78)
 ]},
 {code:'MICT',name:'MI Cape Town',short:'MI Cape Town',city:'Cape Town',ground:'Newlands',stadium:'mountainview',strength:0.82,
-kit:{shirt:'#0044AA',trousers:'#0A1428',accent:'#D1AB3E',helmet:'#0A1428',cap:'#0044AA'},
+kit:{shirt:'#004AB5',trousers:'#0A1630',accent:'#E0B838',trim:'#F7F5EF',design:'sash',helmet:'#0A1630',cap:'#004AB5'},
 blurb:'Rashid Khan leads a superstar attack beneath Table Mountain.',
 squad:[
 pl('Ryan Rickelton','keeper','L','L',null,null,82,30,1,0),
@@ -1088,7 +1088,7 @@ pl('Rassie van der Dussen','batter','R','R',null,null,80,30),
 pl('Delano Potgieter','allrounder','L','R','seam','RM',68,70)
 ]},
 {code:'PR',name:'Paarl Royals',short:'Royals',city:'Paarl',ground:'Boland Park',stadium:'westville',strength:0.8,
-kit:{shirt:'#EA0774',trousers:'#1B2A55',accent:'#254AA5',helmet:'#1B2A55',cap:'#EA0774'},
+kit:{shirt:'#EC0A7C',trousers:'#182A5C',accent:'#2450B2',trim:'#F7F5EF',design:'fade',helmet:'#182A5C',cap:'#EC0A7C'},
 blurb:'Spin craft and Miller finishing at fortress Boland Park.',
 squad:[
 pl('Lhuan-dre Pretorius','batter','L','L',null,null,77,30),
@@ -1105,7 +1105,7 @@ pl('Dayyaan Galiem','allrounder','R','R','seam','RFM',58,73),
 pl('Andile Phehlukwayo','allrounder','L','R','seam','RFM',64,74)
 ]},
 {code:'JSK',name:'Joburg Super Kings',short:'Super Kings',city:'Johannesburg',ground:'Wanderers Stadium',stadium:'koppie',strength:0.81,
-kit:{shirt:'#F9CD05',trousers:'#1B2A55',accent:'#1B3E8A',helmet:'#1B2A55',cap:'#F9CD05'},
+kit:{shirt:'#FFD100',trousers:'#162856',accent:'#18429C',trim:'#F7F5EF',design:'chevron',helmet:'#162856',cap:'#FFD100'},
 blurb:'Faf du Plessis marshals yellow shirts at the Bullring.',
 squad:[
 pl('Faf du Plessis','batter','R','R',null,null,83,30,0,1),
@@ -1128,7 +1128,7 @@ id:'CPL',pdId:'crn',name:'Caribbean Premier League',short:'CPL 2026',season:'202
 blurb:'Seven Caribbean franchises including Jamaica Kingsmen & Barbados Tridents. Zero overlap 2026 squads.',
 teams:[
 {code:'ABF',name:'Antigua & Barbuda Falcons',short:'Falcons',city:'St John\'s',ground:'Sir Vivian Richards Stadium',stadium:'docks',strength:0.8,
-kit:{shirt:'#FCD116',trousers:'#141414',accent:'#CE1126',helmet:'#141414',cap:'#FCD116'},
+kit:{shirt:'#FCD116',trousers:'#14161A',accent:'#D6182C',trim:'#14161A',design:'chevron',helmet:'#14161A',cap:'#FCD116'},
 blurb:'Defending CPL champions blending island power and spin.',
 squad:[
 pl('Evin Lewis','batter','L','R',null,null,80,30),
@@ -1145,7 +1145,7 @@ pl('Kelvin Pitman','bowler','R','R','fast','RF',32,71),
 pl('Kofi James','allrounder','R','R','offspin','OB',68,66)
 ]},
 {code:'JK',name:'Jamaica Kingsmen',short:'Kingsmen',city:'Kingston',ground:'Sabina Park',stadium:'bluemountain',strength:0.79,
-kit:{shirt:'#141414',trousers:'#0A0A0A',accent:'#F4C430',helmet:'#0A0A0A',cap:'#F4C430'},
+kit:{shirt:'#16181D',trousers:'#0C0E12',accent:'#F4C430',trim:'#F7F5EF',design:'sash',helmet:'#0C0E12',cap:'#F4C430'},
 blurb:'Jamaica\'s dynamic 2026 entrants led by Brandon King at Sabina Park.',
 squad:[
 pl('Brandon King','batter','R','R',null,null,80,30,0,1),
@@ -1162,7 +1162,7 @@ pl('Michael Bracewell','allrounder','L','R','offspin','OB',76,74),
 pl('Imran Khan','bowler','R','R','legspin','LB',40,74)
 ]},
 {code:'TKR',name:'Trinbago Knight Riders',short:'Knight Riders',city:'Port of Spain',ground:'Queen\'s Park Oval',stadium:'grand',strength:0.82,
-kit:{shirt:'#C8102E',trousers:'#141414',accent:'#D1AB3E',helmet:'#141414',cap:'#C8102E'},
+kit:{shirt:'#CE112E',trousers:'#14161A',accent:'#E2B83C',trim:'#14161A',design:'yoke',helmet:'#14161A',cap:'#CE112E'},
 blurb:'Pooran, Narine, Russell and Pollard keep the standard sky high.',
 squad:[
 pl('Alex Hales','batter','R','R',null,null,80,30),
@@ -1179,7 +1179,7 @@ pl('Waqar Salamkheil','bowler','R','L','legspin','LAC',32,75),
 pl('Terrance Hinds','allrounder','R','R','seam','RM',62,71)
 ]},
 {code:'GAW',name:'Guyana Amazon Warriors',short:'Warriors',city:'Georgetown',ground:'Providence Stadium',stadium:'grand',strength:0.81,
-kit:{shirt:'#007A33',trousers:'#141414',accent:'#FFC20E',helmet:'#141414',cap:'#007A33'},
+kit:{shirt:'#008438',trousers:'#14161A',accent:'#FFC60F',trim:'#F7F5EF',design:'sides',helmet:'#14161A',cap:'#008438'},
 blurb:'Relentless spin control marshalled by Imran Tahir.',
 squad:[
 pl('Shai Hope','keeper','R','R',null,null,82,30,1,0),
@@ -1196,7 +1196,7 @@ pl('Keemo Paul','allrounder','R','R','seam','RFM',64,74),
 pl('Junior Sinclair','allrounder','R','R','offspin','OB',64,70)
 ]},
 {code:'SLK',name:'Saint Lucia Kings',short:'Kings',city:'Gros Islet',ground:'Daren Sammy Stadium',stadium:'westville',strength:0.79,
-kit:{shirt:'#66CCFF',trousers:'#141414',accent:'#FCD116',helmet:'#141414',cap:'#66CCFF'},
+kit:{shirt:'#58C4FF',trousers:'#122038',accent:'#FCD116',trim:'#122038',design:'fade',helmet:'#122038',cap:'#58C4FF'},
 blurb:'Cool-headed cricket led by Roston Chase in Gros Islet.',
 squad:[
 pl('Johnson Charles','keeper','R','R',null,null,78,30,1,0),
@@ -1213,7 +1213,7 @@ pl('Khary Pierre','bowler','L','L','offspin','SLA',40,74),
 pl('Aaron Jones','batter','R','R',null,null,73,30)
 ]},
 {code:'BT',name:'Barbados Tridents',short:'Tridents',city:'Bridgetown',ground:'Kensington Oval',stadium:'bayground',strength:0.8,
-kit:{shirt:'#1E5AA8',trousers:'#0E1F3A',accent:'#F7D21E',helmet:'#0E1F3A',cap:'#1E5AA8'},
+kit:{shirt:'#1A5DB8',trousers:'#0E2140',accent:'#F8D420',trim:'#F7F5EF',design:'hoop',helmet:'#0E2140',cap:'#1A5DB8'},
 blurb:'Iconic blue and gold restored at Kensington Oval with de Kock.',
 squad:[
 pl('Quinton de Kock','keeper','L','L',null,null,84,30,1,1),
@@ -1230,7 +1230,7 @@ pl('Ramon Simmonds','bowler','L','L','fast','LF',32,73),
 pl('Nyeem Young','allrounder','R','R','seam','RFM',64,71)
 ]},
 {code:'SNP',name:'St Kitts & Nevis Patriots',short:'Patriots',city:'Basseterre',ground:'Warner Park',stadium:'sugartrain',strength:0.78,
-kit:{shirt:'#C8102E',trousers:'#141414',accent:'#14264A',helmet:'#141414',cap:'#C8102E'},
+kit:{shirt:'#D41432',trousers:'#121C36',accent:'#142E60',trim:'#F7F5EF',design:'panels',helmet:'#121C36',cap:'#D41432'},
 blurb:'Short boundaries and huge sixes at Warner Park.',
 squad:[
 pl('Joshua Da Silva','keeper','R','R',null,null,73,30),
@@ -1253,7 +1253,7 @@ id:'ILT20',pdId:'acl',name:'International League T20',short:'ILT20 2026',season:
 blurb:'UAE\'s powerhouse winter league with 6 star-filled franchises.',
 teams:[
 {code:'ADKR',name:'Abu Dhabi Knight Riders',short:'ADKR',city:'Abu Dhabi',ground:'Sheikh Zayed Stadium',stadium:'westville',strength:0.8,
-kit:{shirt:'#3A225D',trousers:'#141414',accent:'#E8B83A',helmet:'#141414',cap:'#3A225D'},
+kit:{shirt:'#3B1E66',trousers:'#141418',accent:'#F0BE38',trim:'#F7F5EF',design:'yoke',helmet:'#141418',cap:'#3B1E66'},
 blurb:'Caribbean flair meets spin mastery under Abu Dhabi lights.',
 squad:[
 pl('Finn Allen','batter','R','R',null,null,81,30),
@@ -1270,7 +1270,7 @@ pl('Usman Tariq','bowler','R','R','offspin','OB',34,75),
 pl('David Willey','allrounder','L','L','seam','LF',64,77)
 ]},
 {code:'DV',name:'Desert Vipers',short:'Vipers',city:'Dubai',ground:'Dubai International Stadium',stadium:'westville',strength:0.81,
-kit:{shirt:'#2E8B57',trousers:'#0E2A1A',accent:'#E8DCC0',helmet:'#0E2A1A',cap:'#2E8B57'},
+kit:{shirt:'#E0243C',trousers:'#16181D',accent:'#16181D',trim:'#F7F5EF',design:'chevron',helmet:'#16181D',cap:'#E0243C'},
 blurb:'Babar, Fakhar, Shadab and Naseem drive Dubai\'s clinical outfit.',
 squad:[
 pl('Fakhar Zaman','batter','L','L',null,null,82,30),
@@ -1287,7 +1287,7 @@ pl('David Payne','bowler','R','L','seam','LF',40,76),
 pl('Lockie Ferguson','bowler','R','R','fast','RF',36,83)
 ]},
 {code:'DC',name:'Dubai Capitals',short:'Capitals',city:'Dubai',ground:'Dubai International Stadium',stadium:'skylinebowl',strength:0.81,
-kit:{shirt:'#1530C8',trousers:'#0A1428',accent:'#D1AB3E',helmet:'#0A1428',cap:'#1530C8'},
+kit:{shirt:'#1234CC',trousers:'#0A1630',accent:'#E2B83C',trim:'#F7F5EF',design:'sides',helmet:'#0A1630',cap:'#1234CC'},
 blurb:'Explosive finishing with Powell, Stoinis and Noor Ahmad.',
 squad:[
 pl('Faf du Plessis','batter','R','R',null,null,82,30),
@@ -1304,7 +1304,7 @@ pl('Luke Wood','bowler','L','L','fast','LF',42,77),
 pl('Sikandar Raza','allrounder','R','R','offspin','OB',79,76)
 ]},
 {code:'GG',name:'Gulf Giants',short:'Giants',city:'Dubai',ground:'Dubai International Stadium',stadium:'docks',strength:0.81,
-kit:{shirt:'#F26522',trousers:'#2A1A10',accent:'#E8B83A',helmet:'#2A1A10',cap:'#F26522'},
+kit:{shirt:'#F5641E',trousers:'#1E1816',accent:'#F2C038',trim:'#16181D',design:'fade',helmet:'#1E1816',cap:'#F5641E'},
 blurb:'Klaasen, Miller and Gurbaz power the Giants\' relentless chase.',
 squad:[
 pl('Rahmanullah Gurbaz','keeper','R','R',null,null,81,30),
@@ -1321,7 +1321,7 @@ pl('Blessing Muzarabani','bowler','R','R','fast','RF',34,80),
 pl('Chris Jordan','bowler','R','R','fast','RF',56,78)
 ]},
 {code:'MIE',name:'MI Emirates',short:'MI Emirates',city:'Abu Dhabi',ground:'Sheikh Zayed Stadium',stadium:'corniche',strength:0.84,
-kit:{shirt:'#0044AA',trousers:'#0A1428',accent:'#D1AB3E',helmet:'#0A1428',cap:'#0044AA'},
+kit:{shirt:'#004AB5',trousers:'#0A1630',accent:'#E2B83C',trim:'#F7F5EF',design:'hoop',helmet:'#0A1630',cap:'#004AB5'},
 blurb:'Pollard, Pooran, Rashid and Boult chase silver in Abu Dhabi.',
 squad:[
 pl('Muhammad Waseem','batter','R','R',null,null,79,30),
@@ -1338,7 +1338,7 @@ pl('Allah Ghazanfar','bowler','R','R','offspin','OB',34,78),
 pl('Dwayne Bravo','allrounder','R','R','seam','RFM',62,76)
 ]},
 {code:'SW',name:'Sharjah Warriorz',short:'Warriorz',city:'Sharjah',ground:'Sharjah Cricket Stadium',stadium:'grand',strength:0.79,
-kit:{shirt:'#F7D21E',trousers:'#14264A',accent:'#14264A',helmet:'#14264A',cap:'#F7D21E'},
+kit:{shirt:'#FAD41E',trousers:'#12264E',accent:'#12264E',trim:'#F7F5EF',design:'sash',helmet:'#12264E',cap:'#FAD41E'},
 blurb:'Fearless boundary hitters lighting up Sharjah\'s short ropes.',
 squad:[
 pl('Johnson Charles','keeper','R','R',null,null,78,30,1,0),

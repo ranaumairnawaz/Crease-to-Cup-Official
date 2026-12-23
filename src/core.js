@@ -272,8 +272,8 @@ nets:{label:'Nets',overs:Infinity,wickets:Infinity}
 
 
 QUALITY:{
-low:{pixelRatioMax:1.5,pixelRatioMin:1.0,shadows:false,shadowMapSize:512,crowdDensity:0.3,antialias:true,fxScale:0.5,fps:30},
-high:{pixelRatioMax:2.0,pixelRatioMin:1.25,shadows:true,shadowMapSize:1024,crowdDensity:1.0,antialias:true,fxScale:1,fps:60}
+low:{pixelRatioMax:1.35,pixelRatioMin:1.0,shadows:false,shadowMapSize:512,crowdDensity:0.35,antialias:true,fxScale:0.55,fps:30},
+high:{pixelRatioMax:2.0,pixelRatioMin:1.25,shadows:true,shadowMapSize:2048,crowdDensity:1.0,antialias:true,fxScale:1,fps:60}
 },
 
 

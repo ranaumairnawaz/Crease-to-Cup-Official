@@ -1067,8 +1067,8 @@ var base=[
 {id:'sa20',k:'SOUTH AFRICA · 6 TEAMS',t:'SA20 2026',fmt:'DOUBLE RR · PLAYOFFS',abbr:'SA20',col:'#047857',live:hasLg('SA20'),st:{edition:null,league:'SA20',format:'T20',shape:'league',overs:5,women:false,nation:'LG-SA20-SEC'}},
 {id:'cpl',k:'CARIBBEAN · 7 TEAMS',t:'CPL 2026',fmt:'ROUND ROBIN · PLAYOFFS',abbr:'CPL',col:'#b45309',live:hasLg('CPL'),st:{edition:null,league:'CPL',format:'T20',shape:'league',overs:5,women:false,nation:'LG-CPL-ABF'}},
 {id:'ilt20',k:'UAE · 6 TEAMS',t:'ILT20 2026',fmt:'DOUBLE RR · PLAYOFFS',abbr:'ILT20',col:'#991b1b',live:hasLg('ILT20'),st:{edition:null,league:'ILT20',format:'T20',shape:'league',overs:5,women:false,nation:'LG-ILT20-ADKR'}},
-{id:'champions',k:'ODI · 8 TEAMS',t:'CHAMPIONS CUP',fmt:'TOP 8 ELITE KNOCKOUT',abbr:'CC',col:'#374151',live:false,st:null},
-{id:'triseries',k:'ODI · 3 TEAMS',t:'TRI-SERIES',fmt:'3-NATION ROUND ROBIN',abbr:'TRI',col:'#374151',live:false,st:null}
+{id:'champions',k:'ODI · 8 TEAMS',t:'CHAMPIONS CUP',fmt:'2 GROUPS → SEMIS → FINAL',abbr:'CC',col:'#0e4d64',live:hasEd('champions'),st:{edition:'champions',league:null,format:'ODI',shape:'full',overs:10,women:false,nation:'IND'}},
+{id:'triseries',k:'ODI · 3 TEAMS',t:'TRI-SERIES',fmt:'DOUBLE RR → TOP 2 FINAL',abbr:'TRI',col:'#b45309',live:hasEd('triseries'),st:{edition:'triseries',league:null,format:'ODI',shape:'full',overs:10,women:false,nation:'AUS'}}
 ];
 return base;
 }
@@ -1132,13 +1132,58 @@ h('span','rc-tourn-hero-t',{text:'PLAY FOR THE CUP'})
 ])
 ])
 ]);
+var ctBar=null;
+var ctListEl=null;
+if(TC.CustomTourUI&&typeof TC.CustomTourUI.openCreator==='function'&&TC.CustomTour){
+  var createBtn=tap(h('button','rc-ct-create',{type:'button'},[
+    h('span','rc-ct-plus',{text:'+'}),
+    h('span','rc-ct-ctxt',null,[
+      h('b',null,{text:'CREATE CUSTOM TOURNAMENT'}),
+      h('small',null,{text:'Mix Nations, All-Stars & Franchises · 4–16 Teams · Custom Overs'})
+    ])
+  ]),function(){
+    TC.CustomTourUI.openCreator({onBack:function(){show('tournaments',{});}});
+  });
+  ctBar=h('div','rc-ct-top',null,[createBtn]);
+  var saved=TC.CustomTour.list();
+  if(saved.length){
+    ctListEl=h('div','rc-ct-saved',null,[
+      h('span','rc-ct-shdr',{text:'MY CUSTOM TOURNAMENTS'}),
+      h('div','rc-ct-list',null,saved.map(function(ct){
+        var pr=TC.CustomTour.progressOf(ct);
+        var ov=TC.CustomTour.oversOf(ct);
+        var metaText=(ct.format==='CUSTOM'?ov+' OV':ct.format)+' · '+pr.done+'/'+pr.total+(ct.status==='complete'&&ct.champion?' · CHAMPION: '+upper(TC.CustomTour.teamMeta(ct.champion).short):'');
+        var item=h('div','rc-ct-item'+(ct.status==='complete'?' is-done':''));
+        var openB=tap(h('button','rc-ct-open',{type:'button'},[
+          h('b',null,{text:upper(ct.name)}),
+          h('small',null,{text:metaText}),
+          h('span','rc-ct-go',{text:ct.status==='complete'?'VIEW':'RESUME'})
+        ]),function(){
+          TC.CustomTourUI.openHub(ct.id,{onBack:function(){show('tournaments',{});}});
+        });
+        var armed=false;
+        var delB=h('button','rc-ct-del',{type:'button','aria-label':'Delete '+ct.name},'\u2715');
+        delB.addEventListener('click',function(ev){
+          ev.stopPropagation();
+          if(!armed){armed=true;delB.textContent='DEL?';delB.classList.add('is-arm');return;}
+          TC.CustomTour.remove(ct.id);
+          sfx('ui_back');
+          show('tournaments',{});
+        });
+        item.appendChild(openB);
+        item.appendChild(delB);
+        return item;
+      }))
+    ]);
+  }
+}
 var main=h('div','rc-tourn-stage',null,[
-h('div','rc-tourn-left',null,[track]),
+h('div','rc-tourn-left',null,[ctBar,ctListEl,track]),
 trophyPanel
 ]);
 var foot=h('footer','rc-step-foot',null,[
 tap(h('button','rc-nav-arrow rc-nav-arrow--back',{type:'button','aria-label':'Back'},[h('span',null,{text:'\u00ab'})]),function(){MU.back();},'ui_back'),
-h('div','rc-tourn-hint',{text:'SELECT ANY ACTIVE TOURNAMENT TO ENTER'}),
+h('div','rc-tourn-hint',{text:'SELECT ANY TOURNAMENT OR CREATE YOUR OWN'}),
 h('span','rc-nav-spacer',{'aria-hidden':'true'})
 ]);
 return h('div','rc-full-screen rc-tourn-screen',{role:'dialog','aria-label':'Tournaments'},[
@@ -2982,8 +3027,8 @@ var key=sqPhase===0?'team':'opponent';
 var phaseTitle=sqPhase===0?'SQUAD SELECTION \u00b7 YOUR TEAM':'SQUAD SELECTION \u00b7 OPPONENT';
 if(!draftXI[key])draftXI[key]=loadDraftFor(key);
 var d=draftXI[key];
-if(!d){
-// Graceful fallback if team pool unavailable
+var XI=TC.SquadXI;
+if(!d||!XI||typeof XI.buildBoard!=='function'){
 append(content,[
 headerBar(phaseTitle,null),
 h('div','rc-sq-empty',{text:'Default squad ready for this side.'}),
@@ -2993,97 +3038,6 @@ if(sqPhase===0){sqPhase=1;activeIdx=0;render();}else launchMatch();
 ]);
 return;
 }
-var XI=TC.SquadXI;
-if(activeIdx>=d.xi.length||activeIdx<0)activeIdx=0;
-var xiPlayers=d.xi.map(function(nm){return d.map[nm];}).filter(Boolean);
-var selP=xiPlayers[activeIdx]||xiPlayers[0];
-var selNm=selP?XI.normName(selP.name):'';
-var selBat=selP?XI.batScore(selP):50;
-var selBowl=selP?XI.bowlScore(selP):30;
-var selOvr=Math.round((selBat+selBowl*0.55)/1.55);
-var selStyle=qmBatStyle(selP);
-
-var topStrip=h('div','rc-sq-strip',null,[
-h('div','rc-sq-stats',null,[
-h('span','rc-sq-style',{text:selStyle}),
-h('span','rc-sq-sep',{'aria-hidden':'true'},'|'),
-h('span','rc-sq-stat num',null,[h('small',null,{text:'BAT'}),h('b',null,{text:selBat+'%'})]),
-h('span','rc-sq-sep',{'aria-hidden':'true'},'|'),
-h('span','rc-sq-stat num',null,[h('small',null,{text:'BWL'}),h('b',null,{text:selBowl+'%'})]),
-h('span','rc-sq-sep',{'aria-hidden':'true'},'|'),
-h('span','rc-sq-stat num',null,[h('small',null,{text:'OVR'}),h('b',null,{text:selOvr+'%'})]),
-h('span','rc-sq-sep',{'aria-hidden':'true'},'|'),
-h('span','rc-sq-active-name',{text:selP?upper(selP.name):''})
-]),
-h('div','rc-sq-actions',null,[
-qmTeamBadgeSm(d.side,30),
-tap(h('button','rc-sq-capbtn'+(selNm===d.captain?' is-on':''),{type:'button'},[
-h('span',null,{text:selNm===d.captain?'CAPTAIN':'APPOINT CAPTAIN'})
-]),function(){
-if(!selNm)return;
-d.captain=selNm;
-persistDraft(key);
-render();
-}),
-tap(h('button','rc-sq-poolbtn',{type:'button'},[h('span',null,{text:'SWAP / POOL'})]),function(){
-if(!XI||typeof XI.openEditor!=='function')return;
-persistDraft(key);
-XI.openEditor({teamId:d.tid,label:d.side?upper(d.side.short||d.side.name):'',onSave:function(){
-draftXI[key]=loadDraftFor(key);
-render();
-}});
-})
-])
-]);
-
-var tblHead=h('div','rc-sq-thead',null,[
-h('span',null,{text:'NAME'}),
-h('span',null,{text:'BAT'}),
-h('span',null,{text:'BWL'}),
-h('span',null,{text:'ROLE'}),
-h('span',null,{text:'STYLE'})
-]);
-var tblBody=h('div','rc-sq-tbody');
-xiPlayers.forEach(function(p,idx){
-var nm=XI.normName(p.name);
-var isCap=nm===d.captain,isWk=nm===d.keeper;
-var rc=XI.roleCode(p,isWk);
-var bs=XI.batScore(p),bl=XI.bowlScore(p);
-var on=idx===activeIdx;
-var row=tap(h('button','rc-sq-tr'+(on?' is-on':''),{type:'button'},[
-h('span','rc-sq-c-name',null,[
-qmRoleSvg(rc),
-h('span','rc-sq-pname',{text:upper(p.name)})
-]),
-h('span','rc-sq-c-num num',{text:String(bs)}),
-h('span','rc-sq-c-num num',{text:bl>32?String(bl):'0'}),
-h('span','rc-sq-c-role',{text:rc}),
-h('span','rc-sq-c-style',{text:qmStyleText(p)})
-]),function(){
-activeIdx=idx;
-render();
-});
-tblBody.appendChild(row);
-});
-
-var f11List=h('div','rc-f11-list');
-xiPlayers.forEach(function(p,idx){
-var nm=XI.normName(p.name);
-var isCap=nm===d.captain,isWk=nm===d.keeper;
-var rc=XI.roleCode(p,isWk);
-var on=idx===activeIdx;
-var row=tap(h('button','rc-f11-row'+(on?' is-on':''),{type:'button'},[
-qmRoleSvg(rc),
-h('span','rc-f11-name',{text:upper(p.name)}),
-isCap?h('span','rc-f11-badge rc-f11-badge--c',{text:'C'}):null,
-isWk?h('span','rc-f11-badge rc-f11-badge--wk',{text:'WK'}):null
-]),function(){
-activeIdx=idx;
-render();
-});
-f11List.appendChild(row);
-});
-
 var phaseBadge=h('div','rc-hdr-seg',null,[
 tap(h('button','rc-hseg-b'+(sqPhase===0?' is-on':''),{type:'button'},[h('span',null,{text:'MY TEAM'})]),function(){
 if(sqPhase===0)return;persistDraft(key);sqPhase=0;activeIdx=0;render();
@@ -3092,17 +3046,24 @@ tap(h('button','rc-hseg-b'+(sqPhase===1?' is-on':''),{type:'button'},[h('span',n
 if(sqPhase===1)return;persistDraft(key);sqPhase=1;activeIdx=0;render();
 })
 ]);
-
+var board=XI.buildBoard({
+teamId:d.tid,
+label:d.side?upper(d.side.short||d.side.name):'',
+autoSave:true,
+onChange:function(newSt){
+if(!newSt)return;
+d.xi=newSt.xi.slice();
+d.captain=newSt.captain;
+d.keeper=newSt.keeper;
+d.drafted=newSt.drafted?newSt.drafted.slice():[];
+d.pool=newSt.pool;
+d.map={};
+newSt.pool.forEach(function(p){d.map[XI.normName(p.name)]=p;});
+}
+});
 append(content,[
 headerBar(phaseTitle,phaseBadge),
-topStrip,
-h('div','rc-sq-grid',null,[
-h('div','rc-sq-table',null,[tblHead,tblBody]),
-h('aside','rc-f11-panel',null,[
-h('div','rc-f11-head',{text:'FINAL 11'}),
-f11List
-])
-]),
+board,
 stepFooter(function(){
 persistDraft(key);
 if(sqPhase===1){sqPhase=0;activeIdx=0;render();}
@@ -3206,14 +3167,25 @@ var card=tap(h('button','rs-more md-qm-card',{type:'button','data-fid':'qm-card'
 h('span','rs-more-txt',null,[h('span','rs-more-t',{text:'FULL SCORECARD'}),h('small','rs-more-sub',{text:'EVERY INNINGS · PARTNERSHIPS · RUN RATES'})]),svg('next','rs-more-chev')
 ]),function(){d.card();});
 var lives=h('p','sec-note md-qm-lives',{text:d.lives>0?'STAY IN: '+d.lives+(d.lives===1?' LIFE':' LIVES')+' LEFT THIS MATCH.':'NO LIVES LEFT THIS MATCH.'});
-var body=[h('p','md-qm-head',null,[h('b',null,{text:d.team+' V '+d.opp}),d.venue?h('span',null,{text:d.venue}):null]),rowsEl,stEl,
-section('SKIP AHEAD',sims.concat(dec?[dec]:[]),'md-sec--qm-sims','The engine plays both sides until then. In the middle, the pause button brings you back here.'),
-card,lives];
+var body=[
+h('div','rc-qm-grid',null,[
+h('div','rc-qm-col rc-qm-col--score',null,[
+h('div','md-qm-head rc-qm-head',null,[h('b',null,{text:d.team+' V '+d.opp}),d.venue?h('span',null,{text:d.venue}):null]),
+rowsEl,
+stEl
+]),
+h('div','rc-qm-col rc-qm-col--act',null,[
+section('SKIP AHEAD',sims.concat(dec?[dec]:[]),'md-sec--qm-sims rc-qm-sims','The engine plays both sides until then. In the middle, the pause button brings you back here.'),
+card,
+lives
+])
+])
+];
 var play=btn('btn-primary md-again-b md-qm-play',[svg('play'),h('span',null,{text:st.bat?'PLAY ON · BAT':'PLAY ON · BOWL'})],function(){if(!busy)d.play();},{primary:true,label:'Play on in the middle'});
 play.setAttribute('data-fid','qm-play');
 if(busy){play.disabled=true;play.classList.add('is-disabled');}
-var foot=[btn('btn-ghost md-menu',[svg('home'),h('span',null,{text:'SAVE AND LEAVE'})],function(){if(!busy)d.leave();},{label:'Save the match and leave'}),play];
-return panel('MATCH CENTRE',function(){if(!busy)d.leave();},body,foot,{eyebrow:'PLAY A MATCH · '+d.fmt,footRow:true,cls:'md-panel--qm-centre'});
+var foot=[btn('btn-ghost md-menu rc-qm-leave',[svg('home'),h('span',null,{text:'SAVE & EXIT'})],function(){if(!busy)d.leave();},{label:'Save the match and leave'}),play];
+return panel('MATCH CENTRE',function(){if(!busy)d.leave();},body,foot,{eyebrow:'QUICK MATCH · '+d.fmt,footRow:true,cls:'md-panel--qm-centre rc-qm-panel'});
 };
 
 MU.qmProgress=function(inns,st){
@@ -3227,29 +3199,62 @@ if(c.st&&st){c.st.innerHTML='';if(st.day)c.st.appendChild(h('b',null,{text:st.da
 
 BUILDERS.qm_break=function(d){
 var st=d.state||{};
-var body=[qmRows(d.innings),h('div','md-res-banner md-qm-next',null,[h('b',null,{text:st.head||''}),h('span',null,{text:(st.day?st.day+' · ':'')+(st.line||'')})])];
-var foot=[btn('btn-secondary md-qm-mc',[h('span',null,{text:'MATCH CENTRE'})],function(){if(typeof d.centre==='function')d.centre();},{label:'Match centre'}),
+var body=[
+h('div','rc-qmb-grid',null,[
+h('div','rc-qmb-col rc-qmb-col--score',null,[
+h('span','rc-sec-k',{text:'FIRST INNINGS SUMMARY'}),
+qmRows(d.innings)
+]),
+h('div','md-res-banner md-qm-next rc-qmb-target',null,[
+h('span','rc-res-eyebrow',{text:st.day?String(st.day).toUpperCase():(st.bat?'TIME TO CHASE':'DEFEND THE TOTAL')}),
+h('b',null,{text:st.head||'NEXT INNINGS'}),
+h('span',null,{text:st.line||''})
+])
+])
+];
+var foot=[btn('btn-secondary md-qm-mc rc-qmb-mc',[h('span',null,{text:'MATCH CENTRE'})],function(){if(typeof d.centre==='function')d.centre();},{label:'Match centre'}),
 btn('btn-primary md-again-b',[svg('play'),h('span',null,{text:st.bat?'START BATTING':'START BOWLING'})],function(){if(typeof d.go==='function')d.go();},{primary:true})];
-return panel('INNINGS BREAK',null,body,foot,{eyebrow:'PLAY A MATCH · '+(d.fmt||''),footRow:true,cls:'md-panel--result md-panel--qm-break'});
+return panel('INNINGS BREAK',null,body,foot,{eyebrow:'QUICK MATCH · '+(d.fmt||''),footRow:true,cls:'md-panel--result md-panel--qm-break rc-qmb-panel'});
 };
 
 
 BUILDERS.qm_result=function(d){
 var k=d.won||d.winner?'won':d.lost?'lost':'tie',go=function(fn){return function(){if(typeof fn==='function')fn();};};
-var body=[h('div','md-res-banner md-res-banner--'+k,null,[h('b',null,{text:d.winner?d.winner+' WIN':d.won?'YOU WIN':d.lost?'THEY WIN':d.drawn?'DRAWN':'TIED'}),h('span',null,{text:d.head&&d.head!=='DRAWN'&&d.head!=='TIED'?d.head:d.text})]),
-qpCoinsEl(d.coins),d.mission?h('p','md-mission',{role:'status'},[h('span',null,{text:d.mission})]):null,
+var potmCard=d.potm?h('div','rc-motm-card',null,[
+h('div','rc-motm-badge',{'aria-hidden':'true'},svg('trophy')),
+h('div','rc-motm-info',null,[
+h('span','rc-motm-k',{text:'PLAYER OF THE MATCH'}),
+h('b','rc-motm-name',{text:upper(d.potm.name||'')}),
+d.potm.line?h('span','rc-motm-line num',{text:d.potm.line}):null
+])
+]):null;
+var body=[
+h('div','md-res-banner rc-res-hero md-res-banner--'+k,null,[
+h('span','rc-res-eyebrow',{text:d.fmt?upper(d.fmt)+' · FINAL':'MATCH RESULT'}),
+h('b',null,{text:d.winner?upper(d.winner)+' WIN':d.won?'YOU WIN':d.lost?'THEY WIN':d.drawn?'DRAWN':'TIED'}),
+h('span',null,{text:d.head&&d.head!=='DRAWN'&&d.head!=='TIED'?d.head:d.text})
+]),
+h('div','rc-qmr-grid',null,[
+h('div','rc-qmr-col rc-qmr-col--score',null,[
+h('span','rc-sec-k',{text:'SCORES'}),
 qmRows(d.innings),
-d.soText?h('p','md-tip',{text:d.soText+'.'}):null,
-d.potm?h('p','md-tip md-qm-potm',null,[h('b',null,{text:'PLAYER OF THE MATCH: '+d.potm.name}),d.potm.line?h('span',null,{text:' '+d.potm.line}):null]):null,
-d.lives>0?h('p','sec-note',{text:'Stayed in '+(d.lives===1?'once':d.lives+' times')+' with a life. The full card says where.'}):null,
-tap(h('button','rs-more md-qm-card',{type:'button','data-fid':'qm-card'},[
+d.soText?h('p','md-tip rc-res-so',{text:d.soText+'.'}):null,
+qpCoinsEl(d.coins),
+d.mission?h('p','md-mission',{role:'status'},[h('span',null,{text:d.mission})]):null,
+d.lives>0?h('p','sec-note rc-qmr-note',{text:'Stayed in '+(d.lives===1?'once':d.lives+' times')+' with a life. The full card says where.'}):null
+]),
+h('div','rc-qmr-col rc-qmr-col--meta',null,[
+potmCard,
+tap(h('button','rs-more md-qm-card rc-res-cardbtn',{type:'button','data-fid':'qm-card'},[
 h('span','rs-more-txt',null,[h('span','rs-more-t',{text:'VIEW FULL SCORECARD'}),h('small','rs-more-sub',{text:'EVERY INNINGS · PARTNERSHIPS · RUN RATES'})]),svg('next','rs-more-chev')
-]),go(d.card)),
-h('p','sec-note',{text:'A friendly: nothing goes in the record books.'})];
+]),go(d.card))
+])
+])
+];
 var foot=[btn('btn-ghost md-menu',[svg('home'),h('span',null,{text:'MENU'})],go(d.menu),{label:'Menu'}),hlBtn(),
 btn('btn-secondary md-qm-new',[h('span',null,{text:'NEW MATCH'})],go(d.setup),{label:'A new match: the setup'}),
 btn('btn-primary md-again-b',[svg('replay'),h('span',null,{text:'PLAY AGAIN'})],go(d.again),{primary:true})].filter(Boolean);
-return panel('PLAY A MATCH',go(d.menu),body,foot,{eyebrow:'RESULT · '+(d.fmt||''),footRow:true,cls:'md-panel--result md-panel--qm-result'});
+return panel('MATCH SUMMARY',go(d.menu),body,foot,{eyebrow:'POST-MATCH · '+(d.fmt||''),footRow:true,cls:'md-panel--result md-panel--qm-result rc-post-panel rc-qmr-panel'});
 };
 
 
@@ -3748,11 +3753,21 @@ BUILDERS.bb_break=function(d){
 var mine=d.mine||{},fo=function(b){return U.formatOvers?U.formatOvers(b):String(b);};
 var go=btn('btn-primary md-again-b',[svg('play'),h('span',null,{text:d.cta||'START BOWLING'})],function(){if(typeof d.go==='function')d.go();},{primary:true});
 var body=[
-h('div','md-rounds',null,[h('div','md-round md-round--line',null,[h('span','md-round-k',{text:upper(d.team)}),h('b','md-round-v num',{text:(mine.runs|0)+'/'+(mine.wickets|0)}),
+h('div','rc-qmb-grid',null,[
+h('div','rc-qmb-col rc-qmb-col--score',null,[
+h('span','rc-sec-k',{text:'FIRST INNINGS'}),
+h('div','md-rounds md-qm-rounds',null,[h('div','md-round md-round--line is-mine',null,[h('span','md-round-k',{text:upper(d.team)}),h('b','md-round-v num',{text:(mine.runs|0)+'/'+(mine.wickets|0)}),
 h('span','md-round-l',{text:fo(mine.balls|0)+' OV\u00a0\u00b7 '+(mine.allOut?'ALL OUT':'BATTED FIRST')})])]),
-d.top?h('p','md-tip',{text:d.top}):null,
-h('div','md-res-banner md-bb-need',null,[h('span','md-bb-opp',{text:upper(d.opp),translate:'no'}),h('b',null,{text:'NEED '+d.need+' OFF '+d.ballsLeft}),h('span',null,{text:d.keep||''})])];
-return panel('INNINGS BREAK',null,body,[go],{eyebrow:d.eyebrow||('BAT AND BOWL \u00b7 '+(d.overs|0)+' OVERS A SIDE'),cls:'md-panel--result md-panel--bb-break'});
+d.top?h('p','md-tip rc-qmb-top',{text:d.top}):null
+]),
+h('div','md-res-banner md-bb-need rc-qmb-target',null,[
+h('span','md-bb-opp rc-res-eyebrow',{text:upper(d.opp),translate:'no'}),
+h('b',null,{text:'NEED '+d.need+' OFF '+d.ballsLeft}),
+h('span',null,{text:d.keep||''})
+])
+])
+];
+return panel('INNINGS BREAK',null,body,[go],{eyebrow:d.eyebrow||('BAT AND BOWL \u00b7 '+(d.overs|0)+' OVERS A SIDE'),footRow:true,cls:'md-panel--result md-panel--bb-break rc-qmb-panel'});
 };
 
 
@@ -3765,25 +3780,34 @@ return h('div','md-round md-round--line',null,[h('span','md-round-k',{text:upper
 h('span','md-round-l',{text:fo(x.balls)+' OV'+(note?'\u00a0· '+note:'')})]);
 };
 var go=function(fn){return function(){if(typeof fn==='function')fn();};};
-var body=[h('div','md-res-banner md-res-banner--'+(won?'won':lost?'lost':'tie'),null,[h('b',null,{text:won?'YOU WIN':lost?'THEY WIN':'TIED'}),h('span',null,{text:d.text||''})]),qpCoinsEl(d.coins)]
-.concat(recEls(d.rec),[
-h('div','md-rounds',null,[line(d.team,mine,'BATTED FIRST'),line(d.opp,th,th.allOut?'ALL OUT':'CHASED '+(mine.runs+1))]),
-d.line?h('p','md-tip',{text:d.line}):null,
-
-
+var body=[
+h('div','md-res-banner rc-res-hero md-res-banner--'+(won?'won':lost?'lost':'tie'),null,[
+h('span','rc-res-eyebrow',{text:'BAT & BOWL · '+(d.overs|0)+' OVERS'}),
+h('b',null,{text:won?'YOU WIN':lost?'THEY WIN':'TIED'}),
+h('span',null,{text:d.text||''})
+]),
+h('div','rc-qmr-grid',null,[
+h('div','rc-qmr-col rc-qmr-col--score',null,[
+h('span','rc-sec-k',{text:'SCORES'}),
+h('div','md-rounds md-qm-rounds',null,[line(d.team,mine,'BATTED FIRST'),line(d.opp,th,th.allOut?'ALL OUT':'CHASED '+(mine.runs+1))]),
+d.line?h('p','md-tip rc-res-so',{text:d.line}):null,
+qpCoinsEl(d.coins)
+].concat(recEls(d.rec))),
+h('div','rc-qmr-col rc-qmr-col--meta',null,[
 bbChase(d),
-
-
-typeof d.card==='function'?tap(h('button','rs-more md-bb-card',{type:'button','data-fid':'bb-card'},[
+typeof d.card==='function'?tap(h('button','rs-more md-bb-card rc-res-cardbtn',{type:'button','data-fid':'bb-card'},[
 h('span','rs-more-txt',null,[h('span','rs-more-t',{text:'VIEW FULL SCORECARD'}),h('small','rs-more-sub',{text:'BOTH INNINGS · PARTNERSHIPS · RUN RATES'})]),svg('next','rs-more-chev')
 ]),function(){d.card();}):null,
-statGrid([{k:'WON',v:(rec.won|0)+' OF '+(rec.played|0)},{k:'BEST WIN STREAK',v:inARow(rec.top|0),hot:rec.top>=3},{k:'HIGHEST',v:rec.best|0}])]);
+statGrid([{k:'WON',v:(rec.won|0)+' OF '+(rec.played|0)},{k:'BEST WIN STREAK',v:inARow(rec.top|0),hot:rec.top>=3},{k:'HIGHEST',v:rec.best|0}])
+])
+])
+];
 
 var nx=d.next&&typeof d.next.go==='function'?d.next:null;
 var foot=[btn('btn-ghost md-menu',[svg('home'),h('span',null,{text:'MENU'})],go(d.menu),{label:'Menu'}),recShareBtn(d.rec),hlBtn(),
 btn((nx?'btn-secondary':'btn-primary')+' md-again-b',[svg('replay'),h('span',null,{text:'PLAY AGAIN'})],go(d.again),nx?{label:'Play again'}:{primary:true}),
 nx?btn('btn-primary btn-2l md-next-b',[h('span','btn-2l-t',null,[h('span',null,{text:'NEXT MATCH'}),h('small',null,{text:nx.sub||''})]),svg('play')],go(nx.go),{primary:true,label:'Next match'}):null].filter(Boolean);
-return panel('QUICK MATCH',go(d.menu),body,foot,{eyebrow:'BAT AND BOWL · '+(d.overs|0)+' OVERS A SIDE',footRow:true,cls:'md-panel--result'+(nx?' md-panel--bb-next':'')});
+return panel('MATCH SUMMARY',go(d.menu),body,foot,{eyebrow:'BAT AND BOWL · '+(d.overs|0)+' OVERS A SIDE',footRow:true,cls:'md-panel--result md-panel--bb-result rc-post-panel rc-qmr-panel'+(nx?' md-panel--bb-next':'')});
 };
 
 function bbChase(d){
@@ -4015,8 +4039,13 @@ var resEl=v.results.length?h('div','md-results',null,v.results.slice(0,8).map(fu
 return h('div','md-result'+(r.mine?' is-mine':''),null,[h('span','md-result-m',null,[cupBadge(r.a,16),' '+(r.aAbbr||cupAbbr(r.a))+' '+r.sa+' v '+(r.bAbbr||cupAbbr(r.b))+' '+r.sb+' ',cupBadge(r.b,16)]),h('span','md-result-t',{text:r.text})]);
 })):null;
 
+var tblLegend=h('div','rc-tbl-legend',null,[
+h('span','rc-tbl-leg-item',null,[h('i','rc-tbl-dot rc-tbl-dot--q'),h('span',null,{text:'QUALIFICATION ZONE'})]),
+h('span','rc-tbl-leg-item',null,[h('i','rc-tbl-dot rc-tbl-dot--you'),h('span',null,{text:'YOUR TEAM'})]),
+h('span','rc-tbl-leg-item',null,[h('span',{text:'W = 2 PTS · T = 1 PT · SORTED BY NRR'})])
+]);
 var tabs=[];
-if(tables.length)tabs.push({id:'table',label:v.isLeague?'POINTS TABLE':'STANDINGS',el:h('div','rc-ch-pane-in',null,tables)});
+if(tables.length)tabs.push({id:'table',label:v.isLeague?'POINTS TABLE':'STANDINGS',el:h('div','rc-ch-pane-in',null,tables.concat([tblLegend]))});
 if(koEl)tabs.push({id:'ko',label:v.isLeague?'PLAYOFFS':'KNOCKOUTS',el:koEl});
 if(schedEl)tabs.push({id:'sched',label:'SCHEDULE',el:schedEl});
 if(leadEl)tabs.push({id:'lead',label:'LEADERS',el:leadEl});
@@ -4085,17 +4114,22 @@ return rootEl;
 BUILDERS.cup_post=function(d){
 var r=d.result,v=d.view,m=M(),inn=d.innings;
 var mine=r.mine,theirs=r.theirs;
-
-var body=[h('div','md-res-banner md-res-banner--'+(r.won?'won':r.tied?'tie':'lost'),null,[h('b',null,{text:r.won?'WON':r.tied?'TIED':'LOST'}),h('span',null,{text:(r.result&&r.result.text)||''})])].concat(recEls(d.rec),[
+var myOv=mine?(U.formatOvers?U.formatOvers(mine.balls):mine.balls):inn.overs;
+var thOv=theirs?(U.formatOvers?U.formatOvers(theirs.balls):theirs.balls):'';
+var body=[h('div','md-res-banner rc-res-hero md-res-banner--'+(r.won?'won':r.tied?'tie':'lost'),null,[
+h('span','rc-res-eyebrow',{text:upper((d.match&&d.match.label)||v.stageLabel||v.name)}),
+h('b',null,{text:r.won?'VICTORY':r.tied?'MATCH TIED':'DEFEAT'}),
+h('span',null,{text:(r.result&&r.result.text)||''})
+])].concat(recEls(d.rec),[
 v.done?null:raceEl(v.race),
-h('div','md-rounds',null,[
-h('div','md-round',null,[h('span','md-round-k',null,[cupBadge(v.nation,22),' '+(v.nationAbbr||cupAbbr(v.nation))]),h('b','md-round-v num',{text:mine?mine.runs+'/'+mine.wickets:inn.runs+'/'+inn.wickets}),
-h('span','md-round-l',{text:(mine?(U.formatOvers?U.formatOvers(mine.balls):mine.balls):inn.overs)+' OV'})]),
-h('div','md-round',null,[h('span','md-round-k',null,[cupBadge(r.opp,22),' '+cupAbbr(r.opp)]),h('b','md-round-v num',{text:theirs?theirs.runs+'/'+theirs.wickets:'\u2013'}),
-h('span','md-round-l',{text:theirs?(U.formatOvers?U.formatOvers(theirs.balls):theirs.balls)+' OV':''})])]),
-section(v.done?'THE TABLES':v.stageLabel,v.groups.filter(function(g){return g.mine&&g.rows.length;}).map(function(g){return tableEl(g,v.nation);}))]);
+h('div','md-rounds rc-post-versus',null,[
+h('div','md-round rc-post-side'+(r.won?' is-win':''),null,[cupLogoNode(v.nation,42),h('span','md-round-k',{text:upper(v.nationAbbr||cupAbbr(v.nation))}),h('b','md-round-v num',{text:mine?mine.runs+'/'+mine.wickets:inn.runs+'/'+inn.wickets}),h('span','md-round-l num',{text:myOv+' OV'})]),
+h('div','rc-post-vs',{text:'VS'}),
+h('div','md-round rc-post-side'+(!r.won&&!r.tied?' is-win':''),null,[cupLogoNode(r.opp,42),h('span','md-round-k',{text:upper(cupAbbr(r.opp))}),h('b','md-round-v num',{text:theirs?theirs.runs+'/'+theirs.wickets:'\u2013'}),h('span','md-round-l num',{text:theirs?thOv+' OV':''})])
+]),
+section(v.done?'FINAL STANDINGS':v.stageLabel+' TABLE',v.groups.filter(function(g){return g.mine&&g.rows.length;}).map(function(g){return tableEl(g,v.nation);}))]);
 var go=function(){if(d.__went)return;d.__went=true;d.go();};
-return panel(upper(v.name),function(){go();},body,[startBtn(v.done||(r.won&&d.match&&d.match.stage==='final')?'CONTINUE':'NEXT MATCH',go)],{eyebrow:d.match?d.match.label:'',cls:'md-panel--result'});
+return panel(upper(v.name),function(){go();},body,[startBtn(v.done||(r.won&&d.match&&d.match.stage==='final')?'CONTINUE':'NEXT MATCH',go)],{eyebrow:d.match?d.match.label:'',cls:'md-panel--result rc-post-panel'});
 };
 BUILDERS.cup_end=function(d){
 var s=d.summary,m=M(),v=d.view;

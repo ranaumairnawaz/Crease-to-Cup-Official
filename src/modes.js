@@ -2671,6 +2671,30 @@ restart:function(){BO3.exit(true);start('bowlout',RUN.setup,{skipIntro:true});}
 };
 
 
+function cupLiveKey(wc,m){
+if(!wc|| !m)return'';
+var id=m.id!==undefined&&m.id!==null?m.id:(m.stage||'')+':'+(m.round||0)+':'+(m.opp&&m.opp.code||'');
+return String((wc.league||wc.edition||wc.format||'cup')+'|'+id);
+}
+function cupLiveLine(wc,m,fm){
+var inn=Array.isArray(fm&&fm.innings)?fm.innings.filter(Boolean):[];
+var cur=inn[inn.length-1]||null;
+var vs=m&&m.opp?'V '+upper(m.opp.short||m.opp.code||m.opp.name||''):'';
+if(!cur)return(m&&m.label?upper(m.label):'MATCH')+(vs?' · '+vs:'');
+var bt=cur.battingTeam&&upper(cur.battingTeam.short||cur.battingTeam.name||cur.battingTeam.id||'')||'';
+return(bt?bt+' ':'')+(cur.runs|0)+'/'+(cur.wickets|0)+' ('+overs(cur.balls|0)+' OV)'+(vs?' · '+vs:'');
+}
+function cupSaveLive(wc,m,fm){
+if(!wc|| !m|| !fm||fm.result)return false;
+try{
+wc.liveMatch={v:1,key:cupLiveKey(wc,m),at:Date.now(),line:cupLiveLine(wc,m,fm),fm:clone(fm)};
+MD.cup.save(wc);
+return true;
+}catch(e){return false;}
+}
+function cupClearLive(wc){
+if(wc&&wc.liveMatch){delete wc.liveMatch;try{MD.cup.save(wc);}catch(e){}}
+}
 FLOWS.worldcup={
 start:function(run,opts){
 var wc=MD.cup.load();
@@ -2679,6 +2703,10 @@ wc=MD.cup.create(run.setup,newSeed());
 MD.cup.save(wc);
 }
 run.data={wc:wc};
+if(opts&&opts.resumeLive&&wc.liveMatch&&wc.liveMatch.fm){
+var nextM=MD.cup.next(wc);
+if(nextM&&wc.liveMatch.key===cupLiveKey(wc,nextM)){run.data.m=nextM;FLOWS.worldcup.play(run);return;}
+}
 FLOWS.worldcup.hub(run);
 },
 
@@ -2708,24 +2736,35 @@ var cond=null;
 try{if(TC.Conditions&&typeof TC.Conditions.make==='function')cond=TC.Conditions.make({seed:seed,venue:m.venue});}catch(eC){cond=null;}
 var batFirst=m.toss&&m.toss.battingFirst==='ai'?'B':'A';
 var tossWin=m.toss&&m.toss.winner==='ai'?'B':'A';
-var fm=null;
+var fm=null,resumedLive=false;
+if(wc.liveMatch&&wc.liveMatch.key===cupLiveKey(wc,m)&&wc.liveMatch.fm&&typeof FM.restore==='function'){
+try{
+fm=FM.restore(wc.liveMatch.fm);
+if(fm&&fm.result)fm=null;
+if(fm)resumedLive=true;
+}catch(eRL){fm=null;}
+}
+if(!fm){
 try{
 fm=FM.create({format:wc.format==='ODI'?'ODI':'T20',overs:mc.overs,wickets:mc.wickets,teamA:A,teamB:B,playerId:null,
 battingFirst:batFirst,tossWinner:tossWin,seed:seed,venue:m.venue||null,venueName:m.venueName||null,
 conditions:cond,level:teamLv,competition:wc.league?'league':'worldcup',knockout:isKoStage(m.stage),
 event:evObj,difficulty:diffOk(wc.difficultyId)});
 }catch(eF){fm=null;}
+}
 if(fm){
 fm.cupMatch=true;
 fm.human={side:'A',bat:true,bowl:true,mode:'both'};
 run.data.cupDone=false;
 run.data.cupFm=fm;
+if(!resumedLive)cupSaveLive(wc,m,fm);
 if(typeof Gm.debugTrophy!=='function')stadiumEvent(evObj);
 else EVENT_ON=true;
 ui('hideAll');
 var finishCup=function(doneFm,simmed){
 if(run.data.cupDone||RUN!==run)return;
 run.data.cupDone=true;
+cupClearLive(wc);
 stadiumEvent(null);
 var innA=null,innB=null;
 (doneFm.innings||[]).forEach(function(ix){
@@ -2775,12 +2814,15 @@ go:function(){if(went)return;went=true;ui('hideAll');go();}
 };
 var ok=Gm.playManagerMatch({fm:fm,side:'A',venue:m.venue||null,ads:true,bowlers:true,
 labels:{quit:'BACK TO THE CUP',restart:'SIM TO END',quitAgain:'TAP AGAIN TO LEAVE'},
-opening:cupOpening,
+opening:resumedLive?null:cupOpening,
+onBall:function(ev){if(!run.data.cupDone&&ev&&(ev.kind==='ball'||ev.kind==='bowler'))cupSaveLive(wc,m,fm);},
+onFlush:function(curFm){if(!run.data.cupDone&&curFm&& !curFm.result)cupSaveLive(wc,m,curFm);},
 onEnd:function(doneFm){finishCup(doneFm,false);},
-onBreak:cupBreak,
+onBreak:function(curFm,go){if(!run.data.cupDone)cupSaveLive(wc,m,curFm);cupBreak(curFm,go);},
 onHandBack:function(curFm,o){
 if(o&&o.simToEnd&&PM&&typeof PM.simRest==='function'){PM.simRest(curFm);finishCup(curFm,true);return;}
 if(run.data.cupDone)return;
+if(curFm&& !curFm.result)cupSaveLive(wc,m,curFm);
 run.data.cupDone=true;
 stadiumEvent(null);
 if(RUN===run)FLOWS.worldcup.hub(run);
@@ -2894,7 +2936,19 @@ return null;
 }
 
 MD.cupNew=function(setup){MD.remember('worldcup',setup);MD.cup.clear();return start('worldcup',setup,{fresh:true});};
-MD.cupResume=function(){var s=MD.setup('worldcup');return start('worldcup',s,{});};
+MD.cupResume=function(resumeLive){var s=MD.setup('worldcup');return start('worldcup',s,resumeLive?{resumeLive:true}:{});};
+MD.cupLive=function(){
+var wc=MD.cup.load();
+if(!wc||wc.champion||wc.playerOut|| !wc.liveMatch|| !wc.liveMatch.fm)return null;
+var m=MD.cup.next(wc);
+if(!m||wc.liveMatch.key!==cupLiveKey(wc,m))return null;
+return{name:wc.name,line:wc.liveMatch.line||'',at:wc.liveMatch.at||0,format:wc.format};
+};
+MD.cupLiveDiscard=function(){
+var wc=MD.cup.load();
+if(wc&&wc.liveMatch){cupClearLive(wc);return true;}
+return false;
+};
 
 
 MD._kit={launch:function(o){return launch(o);},ui:ui,showGo:showGo,tieSO:tieSO,tieSim:tieSim,trophyLift:function(o){return trophyLift(o);},
@@ -2904,7 +2958,8 @@ MD.cupInProgress=function(){
 var wc=MD.cup.load();
 if(!wc||wc.champion||wc.playerOut)return null;
 var v=MD.cup.view(wc);
-return{name:wc.name,nation:wc.nation,nationName:nationName(wc.nation),stageLabel:v.stageLabel,played:v.summary.played,won:v.summary.won,lost:v.summary.lost,format:wc.format,women: !!wc.women};
+var lv=MD.cupLive();
+return{name:wc.name,nation:wc.nation,nationName:nationName(wc.nation),stageLabel:v.stageLabel,played:v.summary.played,won:v.summary.won,lost:v.summary.lost,format:wc.format,women: !!wc.women,liveLine:lv?lv.line:'',liveAt:lv?lv.at:0};
 };
 
 
@@ -3332,10 +3387,10 @@ onStart:function(e){RUN.data.st=e.match;},
 onBall:function(e){
 var run=RUN,st=e.match,ev=e.events||[];
 if(!st||st.status!=='in_progress')return;
+pnpWrite(run,st);
 var overDone=ev.indexOf('over_complete')>=0,need=0;
 if(overDone)need=6;
 else if(!run.data.queue.length)need=1;
-if(overDone)pnpWrite(run,st);
 if(!need)return;
 
 run.data.hold=true;
@@ -3610,7 +3665,7 @@ var cfg=null;
 try{cfg=S.matchFor(scn.id,run.data.seed);}catch(e){report(e,'scenario.match');cfg=null;}
 if(!cfg){ui('toast','That one would not start. Try another.');menu(scnHome(run));return;}
 launch({mode:cfg.mode,team:cfg.team,opponent:cfg.opponent,venue:cfg.venue,time:cfg.time,difficulty:'normal',seed:cfg.seed,target:cfg.target,
-match:cfg.match,setup:cfg.setup,heat:cfg.heat,event:cfg.event||undefined,marker: !!D.pitchMarker,sim:false,
+match:cfg.match,setup:cfg.setup,heat:cfg.heat,event:cfg.event||undefined,marker: !!D.pitchMarker,sim:false,save:true,
 restartLabel:scnRetryFree(scn.id)?'RETRY':false,quitLabel:'QUIT'});
 },
 

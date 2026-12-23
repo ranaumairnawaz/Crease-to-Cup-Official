@@ -156,30 +156,30 @@ return-1;
 
 var TUNING={
 
-deliveryDrag:0.0024,
-bounceE:{fast:0.64,medium:0.67,spin:0.56},
-bounceH:{fast:0.88,medium:0.88,spin:0.86},
-laterBounceE:0.45,laterBounceH:0.85,
+deliveryDrag:0.0022,
+bounceE:{fast:0.67,medium:0.69,spin:0.59},
+bounceH:{fast:0.89,medium:0.89,spin:0.86},
+laterBounceE:0.47,laterBounceH:0.86,
 slowerBall:{fast:[0.76,0.84],medium:[0.78,0.86],spin:[0.84,0.9]},
-slowerChance:{fast:0.12,medium:0.14,spin:0.1},
+slowerChance:{fast:0.13,medium:0.15,spin:0.1},
 
 
-knuckle:{pace:{fast:[0.76,0.81],medium:[0.77,0.82]},swing:0.1,seam:0.25,dip:[3.2,5.2],dipZ:0.5,
-wob:[2.2,3.6],wobW:[10,13]},
+knuckle:{pace:{fast:[0.76,0.81],medium:[0.77,0.82]},swing:0.12,seam:0.26,dip:[3.4,5.4],dipZ:0.5,
+wob:[2.3,3.7],wobW:[10,13]},
 
 
-wobble:{swing:0.25,seam:{fast:[0.04,0.15],medium:[0.05,0.17]},cond:1},
+wobble:{swing:0.27,seam:{fast:[0.05,0.16],medium:[0.06,0.18]},cond:1},
 wideRate:0.03,
 noBallRate:0.02,
-seamDev:{fast:[0.0,0.09],medium:[0.02,0.12],spin:[0.1,0.5]},
+seamDev:{fast:[0.01,0.10],medium:[0.025,0.13],spin:[0.12,0.54]},
 offBreakShare:0.6,
 
-hitDrag:0.0068,
-grassE:0.35,
-grassFriction:0.34,
-rollDecel:3.0,
-rollDragFactor:0.25,
-rollVy:1.1,
+hitDrag:0.0064,
+grassE:0.38,
+grassFriction:0.31,
+rollDecel:2.75,
+rollDragFactor:0.23,
+rollVy:1.05,
 maxHitT:14,
 
 

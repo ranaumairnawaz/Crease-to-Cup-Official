@@ -2219,6 +2219,45 @@ schedule:[
 {date:'Nov 2028',label:'Semi-Finals · SCG, Sydney & Eden Park, Auckland'},
 {date:'Nov 2028',label:'FINAL · MCG, Melbourne'}
 ]
+},
+champions:{
+id:'champions',eventId:'champions',name:'Champions Cup',short:'CHAMPIONS CUP',format:'ODI',
+teams:8,groups:2,then:'semis',shape:'full',adv:2,
+formatDesc:'2 GROUPS OF 4 · SEMI-FINALS · FINAL',
+dates:'Feb – Mar',hosts:'Global Elite Series',
+matches:15,
+order:['IND','AUS','ENG','RSA','NZL','PAK','SRI','AFG'],
+venues:[
+{name:'Gaddafi Stadium',city:'Lahore',country:'PAK',stadium:'grand',role:'FINAL'},
+{name:'Dubai International',city:'Dubai',country:'UAE',stadium:'highrise',role:'SEMI-FINAL'},
+{name:'National Stadium',city:'Karachi',country:'PAK',stadium:'docks',role:'GROUP'},
+{name:'Rawalpindi Cricket Stadium',city:'Rawalpindi',country:'PAK',stadium:'koppie',role:'GROUP'}
+],
+schedule:[
+{date:'Matchday 1',label:'Group A Opener · Top 8 Nations Clash'},
+{date:'Matchday 2',label:'Group B Marquee · Double-Header'},
+{date:'Matchday 3',label:'Final Group Deciders · Top 2 Advance'},
+{date:'Semi-Finals',label:'Semi-Final 1 (A1 v B2) & Semi-Final 2 (B1 v A2)'},
+{date:'FINAL',label:'Champions Cup Final · Gaddafi Stadium'}
+]
+},
+triseries:{
+id:'triseries',eventId:'triseries',name:'ODI Tri-Series',short:'TRI-SERIES',format:'ODI',
+teams:3,groups:1,then:'directfinal',shape:'full',adv:2,doubleRR:true,
+formatDesc:'DOUBLE ROUND ROBIN · TOP 2 FINAL',
+dates:'Summer Series',hosts:'Three-Nation Showdown',
+matches:7,
+order:['IND','AUS','PAK','ENG','RSA','NZL','SRI','WIN'],
+venues:[
+{name:'MCG',city:'Melbourne',country:'AUS',stadium:'grand',role:'FINAL'},
+{name:'Lord\'s',city:'London',country:'ENG',stadium:'grand',role:'GROUP'},
+{name:'Newlands',city:'Cape Town',country:'RSA',stadium:'mountainview',role:'GROUP'}
+],
+schedule:[
+{date:'Match 1–3',label:'First Leg · Every Nation Meets Once'},
+{date:'Match 4–6',label:'Return Leg · Top 2 Qualify for the Final'},
+{date:'FINAL',label:'Tri-Series Final · Winner Takes the Trophy'}
+]
 }
 },
 short:{teams:8,groups:2,then:'semis'},
@@ -2388,7 +2427,12 @@ then:shape.then,overs:cfg.overs>0?Math.round(cfg.overs):ovDef,nation:nation,
 difficultyId:diffOf(cfg.difficultyId),teams:teams,groups:groups,fixtures:[],tables:{},stage:'group',
 champion:null,playerOut:false,log:[]};
 if(women)wc.women=true;
-if(ed)wc.edition=ed.id;
+if(ed){
+wc.edition=ed.id;
+if(ed.doubleRR)wc.doubleRR=true;
+if(ed.adv)wc.adv=ed.adv;
+if(ed.formatDesc)wc.formatDesc=ed.formatDesc;
+}
 if(lgMeta){
 wc.league=lgMeta.id;
 wc.playoffType=lgFmt.playoffType;
@@ -2402,7 +2446,7 @@ if(schedule)wc.schedule=schedule;
 if(venues)wc.venues=venues;
 var n=0;
 groups.forEach(function(gr){
-var pairs=(lgFmt&&lgFmt.doubleRR)?doubleRoundRobin(gr.teams):roundRobin(gr.teams);
+var pairs=((lgFmt&&lgFmt.doubleRR)||wc.doubleRR)?doubleRoundRobin(gr.teams):roundRobin(gr.teams);
 pairs.forEach(function(p){wc.fixtures.push({id:'f'+(++n),stage:'group',group:gr.id,grp:tableKey(wc,gr.id),a:p[0],b:p[1],played:false,result:null});});
 });
 
@@ -2608,6 +2652,13 @@ var kh=keys[0],h1=placeOf(wc,kh,1),h2=placeOf(wc,kh,2),h3=placeOf(wc,kh,3);
 wc.stage='elim';
 wc.fixtures.push({id:'f'+(++n),stage:'elim',group:null,a:h2,b:h3,neutral:true,played:false,result:null});
 if([h1,h2,h3].indexOf(wc.nation)<0)wc.playerOut=true;
+return;
+}
+if(pt==='directfinal'){
+var kd=keys[0],d1=placeOf(wc,kd,1),d2=placeOf(wc,kd,2);
+wc.stage='final';
+wc.fixtures.push({id:'f'+(++n),stage:'final',group:null,a:d1,b:d2,neutral:true,played:false,result:null});
+if([d1,d2].indexOf(wc.nation)<0)wc.playerOut=true;
 return;
 }
 semis(wc,keys,n);

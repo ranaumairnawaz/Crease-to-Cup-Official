@@ -499,8 +499,8 @@
     sa20:      { p: '#0A6E38', s: '#101820', r: '#F5C430', sh: 'crest', m: 'bolt', t: 'SA20' },
     cpl:       { p: '#0C356A', s: '#D95D10', r: '#FFD04D', sh: 'arch', m: 'palm', t: 'CPL' },
     ilt20:     { p: '#8C1120', s: '#1A1114', r: '#F0C04A', sh: 'hex', m: 'eagle', t: 'ILT20' },
-    champions: { p: '#1E2A3A', s: '#0F1620', r: '#E2E8F0', sh: 'shield', m: 'crown', t: 'CUP' },
-    triseries: { p: '#3B4252', s: '#1E242E', r: '#D99B4E', sh: 'crest', m: 'swords', t: 'TRI' }
+    champions: { p: '#0E4D64', s: '#082430', r: '#F5C430', sh: 'shield', m: 'crown', t: 'CUP' },
+    triseries: { p: '#8A3B08', s: '#2A1205', r: '#FFD04D', sh: 'crest', m: 'swords', t: 'TRI' }
   };
 
   function tournNode(id, size) {

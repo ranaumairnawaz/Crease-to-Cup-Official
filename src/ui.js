@@ -6673,38 +6673,49 @@ return;
 bentoOpenMode('pnp');
 }
 function bentoMain(){
-var pt=proTeaser(),mt=null,cup=null;
+var pt=proTeaser(),mt=null,cup=null,qsv=null;
 try{mt=TC.ManagerFlow&&typeof TC.ManagerFlow.teaser==='function'?TC.ManagerFlow.teaser():null;}catch(e){mt=null;}
 try{cup=TC.Modes&&typeof TC.Modes.cupInProgress==='function'?TC.Modes.cupInProgress():null;}catch(e){cup=null;}
+try{qsv=TC.QPMatch&&typeof TC.QPMatch.saved==='function'?TC.QPMatch.saved():null;}catch(e){qsv=null;}
 mt=mt&&typeof mt==='object'?mt:{has:false};
 
 // 4 tall poster cards on the left showing ONLY our existing core modes
-var qpCard=btn('rc-card rc-card--poster rc-card--qp',[
+var qpKicker=qsv?'CONTINUE':'MATCHDAY';
+var qpSub=qsv?(qsv.line||'RESUME SAVED MATCH'):'T10 \u00b7 100 \u00b7 T20 \u00b7 ODI \u00b7 TEST';
+var qpCard=btn('rc-card rc-card--poster rc-card--qp'+(qsv?' is-live':''),[
 bentoCardImg(BENTO_IMG.qp,'Quick Play cricket action','rc-poster-bg'),
 h('span','rc-poster-scrim',{'aria-hidden':'true'}),
-h('span','rc-poster-top',null,[h('span','rc-poster-k',{text:'MATCHDAY'})]),
+h('span','rc-poster-top',null,[h('span','rc-poster-k',{text:qpKicker})]),
 h('span','rc-poster-bot',null,[
-h('span','rc-poster-t',{text:'QUICK PLAY'}),
-h('span','rc-poster-sub',{text:'T10 \u00b7 100 \u00b7 T20 \u00b7 ODI \u00b7 TEST'})
+h('span','rc-poster-t',{text:qsv?'RESUME MATCH':'QUICK PLAY'}),
+h('span','rc-poster-sub',{text:qpSub})
 ])
 ],function(ev){
-afterPaint(ev,'qmatch',function(){bentoOpenQM();});
-},{label:'Quick Play: Team selection, match settings, stadium and squad XI',fid:'bento-qp'});
+afterPaint(ev,'qmatch',function(){
+if(qsv&&TC.QPMatch&&typeof TC.QPMatch.resume==='function'&&TC.UI&&typeof TC.UI.resumePrompt==='function'){
+TC.UI.resumePrompt({title:'QUICK MATCH',line:qsv.line||'',eyebrow:'Match in progress',quip:'Saved automatically. Continue from the exact ball.',mode:'quick',savedAt:qsv.at||null},
+function(){TC.QPMatch.resume();},
+function(){if(typeof TC.QPMatch.clear==='function')TC.QPMatch.clear();bentoOpenQM();});
+return;
+}
+bentoOpenQM();
+});
+},{label:'Quick Play: '+qpSub,fid:'bento-qp'});
 qpCard.setAttribute('data-primary','');
 
 var tournTitle=cup?'CONTINUE CUP':'TOURNAMENTS';
-var tournSub=cup?upper(cup.name):'WORLD CUPS & 2026 LEAGUES';
-var tournCard=btn('rc-card rc-card--poster rc-card--tourn',[
+var tournSub=cup?(cup.liveLine||upper(cup.name)):'WORLD CUPS & 2026 LEAGUES';
+var tournCard=btn('rc-card rc-card--poster rc-card--tourn'+(cup&&cup.liveLine?' is-live':''),[
 bentoCardImg(BENTO_IMG.trophy,'Golden championship trophy','rc-poster-bg rc-poster-bg--trophy'),
 h('span','rc-poster-scrim',{'aria-hidden':'true'}),
-h('span','rc-poster-top',null,[h('span','rc-poster-k',{text:cup?'IN PROGRESS':'CHAMPIONSHIPS'})]),
+h('span','rc-poster-top',null,[h('span','rc-poster-k',{text:cup?(cup.liveLine?'LIVE MATCH':'IN PROGRESS'):'CHAMPIONSHIPS'})]),
 h('span','rc-poster-bot',null,[
 h('span','rc-poster-t',{text:tournTitle}),
 h('span','rc-poster-sub',{text:tournSub})
 ])
 ],function(ev){
 afterPaint(ev,'tournaments',function(){
-if(cup&&TC.Modes&&typeof TC.Modes.cupResume==='function'){TC.Modes.cupResume();return;}
+if(cup&&TC.Modes&&typeof TC.Modes.cupResume==='function'){TC.Modes.cupResume(!!cup.liveLine);return;}
 bentoOpenTournaments();
 });
 },{label:'Tournaments: '+tournSub});
@@ -6776,6 +6787,7 @@ if(d.career!==undefined)S.career=d.career;
 // Slim frosted shortcut strip (only real existing destinations)
 var utilNav=h('nav','rc-util-nav',{'aria-label':'Menu shortcuts'},[
 btn('rc-util-link','SQUADS',function(){if(TC.SquadXI&&TC.SquadXI.openHub)TC.SquadXI.openHub({cat:'intl'});},{label:'Team Squads and Playing XI'}),
+btn('rc-util-link','KITS & DRAFT',function(){if(TC.QPStudio&&TC.QPStudio.openKitStudio)TC.QPStudio.openKitStudio();},{label:'Kit Studio and Fantasy Draft'}),
 btn('rc-util-link','NETS',function(){bentoOpenMode('nets');},{label:'Practice Nets'}),
 btn('rc-util-link','LOCKER',function(){bentoOpenLocker();},{label:'Locker and Kit'}),
 btn('rc-util-link','TIPS',function(){learnCard();},{label:'How to play tips'}),
@@ -8696,79 +8708,152 @@ return b;
 }
 
 
+function pauseEmblem(team,sz){
+sz=sz||68;
+try{
+if(TC.Emblems&&typeof TC.Emblems.team==='function'&&team)return TC.Emblems.team({id:team.id,code:team.short,short:team.short,name:team.name,kit:team.kit||{},nation:team.nation},sz);
+}catch(e){}
+try{
+if(team&&team.nation&&TC.Flags&&typeof TC.Flags.el==='function'){
+var fe=TC.Flags.el(team.nation,{w:sz,h:Math.round(sz*0.66),rounded:4});
+if(fe)return fe;
+}
+}catch(e){}
+return h('span','rc-pz-abbr',{text:upper((team&&team.short||'XI').slice(0,4))});
+}
+
 function buildPause(d){
 mergeSettings(d.settings||d);
 S.pauseData=d;
 var st=S.settings;
 var line=d.scoreLine||d.sub||'';
-
 var mid=S.matchMeta&&S.matchMeta.modes;
 if(mid&&mid!=='nets'&& / · NETS$/.test(line)&&TC.Modes&&typeof TC.Modes.info==='function'){
 var mi=TC.Modes.info(String(mid));
 if(mi&&(mi.short||mi.name))line=line.replace(/ · NETS$/,' · '+upper(mi.short||mi.name));
 }
 var lb=d.labels||{};
-var resume=btn('btn-primary btn-block',[icon('play','btn-play-ic'),h('span',null,{text:'RESUME'})],function(){call('onResume');});
-resume.setAttribute('data-primary','');
-var simOn= !!d.sim&&typeof S.handlers.onSimToEnd==='function';
+var sum=d.summary||null;
+var autoOpts=Array.isArray(d.autoOpts)&&d.autoOpts.length?d.autoOpts:[{id:'end',label:'SIM TO END'}];
+var simOn=!!(d.sim&&(typeof S.handlers.onAutoPlay==='function'||typeof S.handlers.onSimToEnd==='function'));
+var boardOn=!!d.board&&(typeof S.handlers.onBoardTab==='function'||typeof S.handlers.onBoardPause==='function');
 
-
-
-var restartSims= /^SIM\b/.test(upper(lb.restart||''));
-
-
-var quitNote=lb.quitNote?h('p','pause-quitnote',{text:lb.quitNote,role:'status','aria-live':'polite'}):null;
-if(quitNote)quitNote.hidden=true;
-
-
-
-var boardOn= !!d.board&&typeof S.handlers.onBoardPause==='function',proRow=null;
-if(d.pro&&TC.ProNowUI&&typeof TC.ProNowUI.pauseRow==='function'){
-try{proRow=TC.ProNowUI.pauseRow({board:boardOn?function(){call('onBoardPause','card');}:null});}catch(eR){proRow=null;}
-}
-var card=h('div','pause-card rc-pause-card'+(simOn?' has-sim':''),null,[
-h('div','pause-head rc-pause-head',null,[
-h('div','rc-pause-hl',null,[
-h('h2','pause-title rc-pause-title',{text:'PAUSED'}),
-d.match&&d.match.kicker?h('span','rc-pause-badge',{text:upper(d.match.kicker).replace(/ · /g,'\u00a0· ')+(d.match.format?' \u00b7 '+upper(d.match.format):'')}):null
-]),
-line?h('div','rc-pause-score num',{text:line}):null
-]),
-h('div','rc-pause-body',null,[
-h('div','rc-pause-primary-col',null,[
-resume,
-lb.restart===false?null
-:restartSims?pauseHold('btn-secondary btn-block rc-pbtn pause-simrest',upper(lb.restart),function(){call('onRestart');})
-:confirmBtn('btn-secondary btn-block rc-pbtn',upper(lb.restart||'RESTART'),upper(lb.restartAgain||'TAP AGAIN TO '+(lb.restart||'RESTART')),function(){call('onRestart');},5000),
-proRow||(boardOn?btn('btn-secondary btn-block rc-pbtn pause-board',[icon('list'),h('span',null,{text:'SCOREBOARD'})],function(){call('onBoardPause');},{label:'Scoreboard'}):null),
-confirmBtn('btn-ghost btn-block rc-pbtn rc-pbtn--quit',upper(lb.quit||'QUIT TO MENU'),upper(lb.quitAgain||'TAP AGAIN TO QUIT'),function(){call('onQuit');},5000,
-quitNote?function(on){quitNote.hidden= !on;}:null)
-]),
-h('div','rc-pause-grid-col tx-stagger',null,[
-lb.back&&typeof S.handlers.onFtueBack==='function'?confirmBtn('btn-secondary rc-ptile pause-ftback',upper(lb.back),upper(lb.backAgain||'TAP AGAIN TO GO BACK'),function(){call('onFtueBack');},5000):null,
-simOn?pauseHold('btn-secondary rc-ptile pause-sim','SIM TO END',function(){call('onSimToEnd');}):null,
-lb.handBack&&typeof S.handlers.onHandBack==='function'?confirmBtn('btn-secondary rc-ptile pause-handback',upper(lb.handBack),'TAP AGAIN TO '+upper(lb.handBack),function(){call('onHandBack');},5000):null,
-lb.changeBowler&&typeof S.handlers.onChangeBowler==='function'?btn('btn-secondary rc-ptile pause-bowler',upper(lb.changeBowler),function(){call('onChangeBowler');}):null,
+var topUtils=h('div','rc-pz-utils',null,[
+lb.changeBowler&&typeof S.handlers.onChangeBowler==='function'?btn('rc-pz-chip',upper(lb.changeBowler),function(){call('onChangeBowler');}):null,
 lb.declare&&typeof S.handlers.onDeclare==='function'?declareBtn(lb.declare):null,
-TC.CheatUI&&TC.CheatUI.inMatch()?btn('btn-secondary rc-ptile pause-cheats',[icon('bolt'),h('span',null,{text:'CHEATS'})],function(){TC.CheatUI.sheet({from:'pause'});},{label:'Cheats'}):null,
-d.photo&&typeof S.handlers.onPhoto==='function'?btn('btn-secondary rc-ptile pause-photo',[icon('camera'),h('span',null,{text:'PHOTO MODE'})],function(){call('onPhoto');},{label:'Photo mode'}):null,
-btn('btn-secondary rc-ptile pause-set',[icon('gear'),h('span',null,{text:'SETTINGS'})],function(){
-openScreen('settings',S.settings,'pause');
-},{label:'Settings'}),
-TC.BugReport?btn('btn-ghost rc-ptile pause-report',[icon('flag'),h('span',null,{text:'REPORT'})],function(){TC.BugReport.open({from:'pause'});},{label:'Report a problem'}):null
-])
+d.photo&&typeof S.handlers.onPhoto==='function'?btn('rc-pz-chip',[icon('camera'),h('span',null,{text:'PHOTO'})],function(){call('onPhoto');}):null,
+btn('rc-pz-chip',[icon('sound'),h('span',null,{text:st.sound!==false?'SOUND ON':'MUTED'})],function(){pushSettings({sound:st.sound===false});}),
+btn('rc-pz-chip',[icon('gear'),h('span',null,{text:'SETTINGS'})],function(){openScreen('settings',S.settings,'pause');}),
+TC.CheatUI&&TC.CheatUI.inMatch()?btn('rc-pz-chip','CHEATS',function(){TC.CheatUI.sheet({from:'pause'});}):null,
+confirmBtn('rc-pz-chip rc-pz-chip--quit',upper(lb.quit||'QUIT'),upper(lb.quitAgain||'SURE?'),function(){call('onQuit');},5000)
+]);
+
+var head=h('header','rc-pz-head',null,[
+h('div','rc-pz-hl',null,[
+h('h2','rc-pz-title',{text:'GAME PAUSE'}),
+d.match&&d.match.format?h('span','rc-pz-fmt',{text:upper(d.match.format)}):null
 ]),
-quitNote,
-h('div','rc-pause-foot',null,[
-h('div','rc-pause-sound',null,[
-icon('sound','set-ic'),
-h('span','set-label',{text:'AUDIO / SOUND'}),
-switchBtn(st.sound!==false,'Sound',function(v){pushSettings({sound:v});})
+topUtils
+]);
+
+// Center VS Stage with diamond team crests
+var teamA=sum&&sum.teamA||{short:'TEAM A',score:'',overs:'',rows:[]};
+var teamB=sum&&sum.teamB||{short:'TEAM B',score:'',overs:'',rows:[]};
+var vsStage=h('div','rc-pz-vs-stage',null,[
+h('div','rc-pz-side rc-pz-side--a',null,[
+h('div','rc-pz-diamond',null,[pauseEmblem(teamA,66)])
 ]),
-h('span','rc-pause-brand',{text:'CREASE TO CAP'})
+h('div','rc-pz-vs-ring',null,[h('span',{text:'VS'})]),
+h('div','rc-pz-side rc-pz-side--b',null,[
+h('div','rc-pz-diamond',null,[pauseEmblem(teamB,66)])
 ])
 ]);
-return h('div','rc-pause-wrap',{role:'dialog','aria-label':'Paused'},card);
+
+// Dual-team horizontal broadcast summary matching Screenshot 2
+var maxRows=3;
+var sumRows=[];
+for(var i=0;i<maxRows;i++){
+var ra=teamA.rows&&teamA.rows[i];
+var rb=teamB.rows&&teamB.rows[i];
+sumRows.push(h('div','rc-pz-srow'+(i%2?' is-alt':''),null,[
+h('span','rc-pz-sn-a',{text:ra?upper(ra.name):''}),
+h('span','rc-pz-sv-a num',{text:ra?ra.stat:''}),
+h('span','rc-pz-sv-b num',{text:rb?rb.stat:''}),
+h('span','rc-pz-sn-b',{text:rb?upper(rb.name):''})
+]));
+}
+var colA=teamA.kit&&teamA.kit.shirt?teamA.kit.shirt:'#1E7CC2';
+var colB=teamB.kit&&teamB.kit.shirt?teamB.kit.shirt:'#D4A21A';
+var reqText=sum&&sum.chasing&&sum.need!==null?('NEED '+sum.need+' ('+(sum.ballsLeft!==null?sum.ballsLeft+'B':'')+') · RRR '+(sum.rrr||'0.00')):(sum&&sum.rrr?'RRR '+sum.rrr:'FIRST INNINGS');
+var sumTable=h('section','rc-pz-table',{'aria-label':'Match summary'},[
+h('div','rc-pz-thead',null,[
+h('div','rc-pz-th-a',{style:'background:'+colA},[
+h('b',{text:upper(teamA.short)+(teamA.score?' '+teamA.score:'')}),
+h('span','num',{text:teamA.overs?teamA.overs+' OVERS':''})
+]),
+h('div','rc-pz-th-b',{style:'background:'+colB},[
+h('span','num',{text:teamB.overs?teamB.overs+' OVERS':''}),
+h('b',{text:upper(teamB.short)+(teamB.score?' '+teamB.score:'')})
+])
+]),
+h('div','rc-pz-srows',null,sumRows),
+h('div','rc-pz-rrbar',null,[
+h('span','rc-pz-rrl',{text:'CURRENT RR'}),
+h('span','rc-pz-rrv num',{text:'['+(sum?sum.crr:'0.00')+']'}),
+h('span','rc-pz-rrr',{text:reqText})
+])
+]);
+
+// Autoplay popover bar (toggled cleanly by the AUTO PLAY tile)
+var apPop=h('div','rc-pz-ap-pop',{hidden:true},[
+h('span','rc-pz-ap-k',{text:'AUTO PLAY'}),
+h('div','rc-pz-ap-btns',null,autoOpts.map(function(o){
+var b=btn('rc-pz-ap-btn',o.label,function(){
+if(typeof S.handlers.onAutoPlay==='function')call('onAutoPlay',o.id);
+else call('onSimToEnd');
+});
+return b;
+}))
+]);
+
+function dockTile(ic,lbl,fn,cls,primary){
+var b=btn('rc-pz-tile'+(cls?' '+cls:''),[
+h('span','rc-pz-tic',null,[ic]),
+h('span','rc-pz-tl',{text:lbl})
+],fn,{label:lbl});
+if(primary)b.setAttribute('data-primary','');
+return b;
+}
+
+var restartTile=null;
+if(lb.restart!==false){
+var rLbl0=upper(lb.restart||'RESTART'),rLbl1=upper(lb.restartAgain||'SURE?');
+var rArmed=false,rTimer=0;
+var rTextEl=h('span','rc-pz-tl',{text:rLbl0});
+restartTile=btn('rc-pz-tile',[h('span','rc-pz-tic',null,[icon('restart')]),rTextEl],function(){
+if(rArmed){rArmed=false;clearTimeout(rTimer);restartTile.classList.remove('is-armed');setText(rTextEl,rLbl0);call('onRestart');return;}
+rArmed=true;restartTile.classList.add('is-armed');setText(rTextEl,rLbl1);
+rTimer=later(function(){rArmed=false;restartTile.classList.remove('is-armed');setText(rTextEl,rLbl0);},5000);
+},{label:rLbl0});
+restartTile.setAttribute('data-confirm','');
+}
+
+var dock=h('nav','rc-pz-dock',{'aria-label':'Pause actions'},[
+dockTile(icon('play'),'RESUME',function(){call('onResume');},'rc-pz-tile--resume',true),
+restartTile,
+simOn?dockTile(icon('bolt'),'AUTO PLAY',function(){apPop.hidden=!apPop.hidden;},'rc-pz-tile--auto'):null,
+boardOn?dockTile(icon('list'),'SCORE CARD',function(){
+if(typeof S.handlers.onBoardTab==='function')call('onBoardTab','card');
+else call('onBoardPause');
+},'rc-pz-tile--card'):null,
+boardOn?dockTile(icon('trophy'),'STATISTICS',function(){
+if(typeof S.handlers.onBoardTab==='function')call('onBoardTab','rates');
+else call('onBoardPause');
+},'rc-pz-tile--stats'):null
+]);
+
+var stage=h('div','rc-pz-stage',null,[head,vsStage,sumTable,apPop,dock]);
+return h('div','rc-pause-fs',{role:'dialog','aria-label':'Game Pause'},stage);
 }
 
 

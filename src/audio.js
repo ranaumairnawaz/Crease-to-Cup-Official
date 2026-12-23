@@ -1460,52 +1460,52 @@ j.tone({type:'sine',t:0.17,f:620,path:[[0.04,520]],a:0.002,d:0.04,amp:0.1*I});
 
 
 var DEFS={
-bat_perfect:{gain:1.961,cap:2},bat_good:{gain:1.922,cap:2},bat_edge:{gain:3.443,cap:2},
-bat_block:{gain:2.039,cap:2},bounce:{gain:0.718,cap:3,phone:1.6},stumps:{gain:5.495,cap:2},
-catch:{gain:3.348,cap:2},whoosh:{gain:4.411,cap:2},footstep:{gain:1.455,cap:4,phone:1.35},
-throw:{gain:3.732,cap:2},crowd_cheer:{gain:0.75,cap:2},crowd_groan:{gain:0.66,cap:2},
-crowd_ooh:{gain:0.6,cap:2},six_horn:{gain:1.40,cap:1},fireworks:{gain:1.324,cap:2},
-wicket_sting:{gain:1.392,cap:1},ui_tap:{gain:3.303,cap:3},ui_back:{gain:2.49,cap:3},
-win:{gain:2.314,cap:1},lose:{gain:1.228,cap:1},coin_tick:{gain:1.422,cap:4},
-star_pop:{gain:2.087,cap:3},level_up:{gain:1.982,cap:1},bag_shake:{gain:5.413,cap:1},
+bat_perfect:{gain:2.35,cap:2},bat_good:{gain:2.2,cap:2},bat_edge:{gain:3.7,cap:2},
+bat_block:{gain:2.15,cap:2},bounce:{gain:0.8,cap:3,phone:1.65},stumps:{gain:6.1,cap:2},
+catch:{gain:3.75,cap:2},whoosh:{gain:4.75,cap:2},footstep:{gain:1.55,cap:4,phone:1.35},
+throw:{gain:3.95,cap:2},crowd_cheer:{gain:0.92,cap:2},crowd_groan:{gain:0.78,cap:2},
+crowd_ooh:{gain:0.72,cap:2},six_horn:{gain:1.65,cap:1},fireworks:{gain:1.55,cap:2},
+wicket_sting:{gain:1.62,cap:1},ui_tap:{gain:3.1,cap:3},ui_back:{gain:2.35,cap:3},
+win:{gain:2.55,cap:1},lose:{gain:1.35,cap:1},coin_tick:{gain:1.422,cap:4},
+star_pop:{gain:2.087,cap:3},level_up:{gain:2.15,cap:1},bag_shake:{gain:5.413,cap:1},
 bag_burst:{gain:1.561,cap:1},reveal_common:{gain:1.217,cap:2},reveal_rare:{gain:1.483,cap:2},
 reveal_epic:{gain:1.679,cap:2},reveal_legendary:{gain:1.467,cap:1},
-ui_toggle:{gain:3.925,cap:3},wait_tick:{gain:2.937,cap:2},tutorial_ok:{gain:1.661,cap:2},
-focus_on:{gain:1.6,cap:1},focus_off:{gain:2.16,cap:1},heartbeat:{gain:1.86,cap:2},
+ui_toggle:{gain:3.8,cap:3},wait_tick:{gain:2.937,cap:2},tutorial_ok:{gain:1.75,cap:2},
+focus_on:{gain:1.72,cap:1},focus_off:{gain:2.16,cap:1},heartbeat:{gain:2.05,cap:2},
 
-four_rope:{gain:2.9,cap:1,phone:1.25},eye_up:{gain:3.8,cap:1},rhythm_tick:{gain:3.6,cap:2},
-callout:{gain:3.8,cap:1},
+four_rope:{gain:3.25,cap:1,phone:1.3},eye_up:{gain:3.95,cap:1},rhythm_tick:{gain:3.6,cap:2},
+callout:{gain:4.1,cap:1},
 
-bat_ok:{gain:1.7,cap:2},bat_nick:{gain:3.0,cap:2},bat_pad:{gain:2.4,cap:2},glove_thud:{gain:2.6,cap:2},
-crowd_gasp:{gain:0.62,cap:1},crowd_chant:{gain:0.6,cap:1},crowd_anthem:{gain:0.6,cap:1},crowd_wave:{gain:0.62,cap:1},
-
-
-call_yes:{gain:0.64,cap:1},call_no:{gain:0.64,cap:1},call_wait:{gain:0.64,cap:1},call_two:{gain:0.64,cap:1},
-call_bowling:{gain:0.7,cap:1},glove_clap:{gain:2.0,cap:1},net_thwack:{gain:2.2,cap:2},replay_wipe:{gain:6.0,cap:1},
-whistle_up:{gain:3.5,cap:1},
-
-ovation:{gain:0.7,cap:1},pa_chime:{gain:2.6,cap:1},card_sweep:{gain:2.0,cap:1},
+bat_ok:{gain:1.88,cap:2},bat_nick:{gain:3.25,cap:2},bat_pad:{gain:2.6,cap:2},glove_thud:{gain:2.85,cap:2},
+crowd_gasp:{gain:0.76,cap:1},crowd_chant:{gain:0.78,cap:1},crowd_anthem:{gain:0.75,cap:1},crowd_wave:{gain:0.76,cap:1},
 
 
-gull:{gain:4.0,cap:2},moo:{gain:1.4,cap:1},bell:{gain:2.9,cap:1},birds:{gain:5.4,cap:2},pigeon:{gain:3.5,cap:1},
-bark:{gain:2.1,cap:1},ship_horn:{gain:1.4,cap:1},hadeda:{gain:2.5,cap:1},steel_pan:{gain:3.4,cap:1},
-dhol:{gain:1.4,cap:1},brass:{gain:2.7,cap:1},baa:{gain:2.0,cap:1},mower:{gain:2.5,cap:1},teacup:{gain:3.2,cap:1},
+call_yes:{gain:0.72,cap:1},call_no:{gain:0.72,cap:1},call_wait:{gain:0.72,cap:1},call_two:{gain:0.72,cap:1},
+call_bowling:{gain:0.78,cap:1},glove_clap:{gain:2.2,cap:1},net_thwack:{gain:2.45,cap:2},replay_wipe:{gain:6.0,cap:1},
+whistle_up:{gain:3.75,cap:1},
 
-pad_thud:{gain:1.6,cap:2},keeper_take:{gain:2.6,cap:2},ball_by:{gain:3.8,cap:1},runup_steps:{gain:1.15,cap:1},
-appeal:{gain:1.1,cap:1},crowd_rise:{gain:0.75,cap:1},
-crickets:{gain:4.0,cap:1},cowbell:{gain:3.0,cap:1},crow:{gain:1.6,cap:1}
+ovation:{gain:0.88,cap:1},pa_chime:{gain:2.85,cap:1},card_sweep:{gain:2.15,cap:1},
+
+
+gull:{gain:4.0,cap:2},moo:{gain:1.4,cap:1},bell:{gain:3.2,cap:1},birds:{gain:5.4,cap:2},pigeon:{gain:3.5,cap:1},
+bark:{gain:2.1,cap:1},ship_horn:{gain:1.55,cap:1},hadeda:{gain:2.5,cap:1},steel_pan:{gain:3.9,cap:1},
+dhol:{gain:1.85,cap:1},brass:{gain:3.15,cap:1},baa:{gain:2.0,cap:1},mower:{gain:2.5,cap:1},teacup:{gain:3.2,cap:1},
+
+pad_thud:{gain:1.8,cap:2},keeper_take:{gain:2.9,cap:2},ball_by:{gain:4.0,cap:1},runup_steps:{gain:1.3,cap:1},
+appeal:{gain:1.32,cap:1},crowd_rise:{gain:0.9,cap:1},
+crickets:{gain:4.2,cap:1},cowbell:{gain:3.4,cap:1},crow:{gain:1.6,cap:1}
 };
 
 function voiceGain(def,phone){return def.gain*(phone&&def.phone?def.phone:1);}
-var DEFAULT_INTENSITY={crowd_cheer:0.7,fireworks:0.6};
+var DEFAULT_INTENSITY={crowd_cheer:0.84,fireworks:0.75};
 
 
 
 var DUCK={
-bat_perfect:[0.7,0.12,0.5],stumps:[0.5,0.35,0.9],six_horn:[0.4,1.0,1.4],wicket_sting:[0.35,0.9,1.5],
-fireworks:[0.55,0.9,1.2],win:[0.45,1.3,1.6],lose:[0.45,1.3,1.6],level_up:[0.5,0.9,1.2],
+bat_perfect:[0.62,0.14,0.45],stumps:[0.42,0.38,0.85],six_horn:[0.38,1.0,1.3],wicket_sting:[0.32,0.9,1.4],
+fireworks:[0.52,0.85,1.1],win:[0.42,1.25,1.5],lose:[0.45,1.25,1.5],level_up:[0.48,0.9,1.15],
 reveal_epic:[0.6,0.6,1.0],reveal_legendary:[0.35,1.5,1.6],bag_burst:[0.6,0.4,0.9],
-four_rope:[0.7,0.2,0.7]
+four_rope:[0.64,0.22,0.62]
 };
 
 function duckLevelAt(st,t){

@@ -159,16 +159,78 @@ function ordinal(n){var v=n%100;return n+(ORD[(v-20)%10]||ORD[v]||ORD[0]);}
 
 
 
+function bowlerList(fm){
+var X=FMx(),inn=X&&fm?X.currentInnings(fm):null,bw=inn&&inn.bowlers||[];
+if(!inn||!bw.length)return[];
+var isTest=X.isTest(fm)||!isFinite(num(fm.overs,Infinity));
+var isHun=!!(fm&&fm.format==='HUNDRED');
+var bpo=isHun?5:6;
+var maxO=isTest?Infinity:num(fm.maxOversPerBowler,Math.ceil(num(fm.overs,20)/5));
+var prev=inn.lastBowlerIdx;
+var fmt=function(n){return n%1===0?String(n):n.toFixed(1);};
+return bw.map(function(e,idx){
+var p=e.player||{},cap=isTest?Infinity:Math.min(num(e.quota,maxO),maxO);
+var done=num(e.oversBowled,0),balls=num(e.balls,done*bpo),left=isTest?Infinity:Math.max(0,cap-done);
+var ovStr=Math.floor(balls/bpo)+'.'+(balls%bpo);
+var econ=balls>0?((num(e.runs,0)*bpo)/balls).toFixed(1):'-';
+var blockedPrev=(!isHun&&idx===prev&&bw.length>1);
+var ok=true;
+try{ok=!isTest&&left<=0?false:(blockedPrev?false:bowlable(fm,idx));}catch(err){ok=!blockedPrev&&(isTest||left>0);}
+var reason='';
+if(blockedPrev)reason='BOWLED LAST';
+else if(!isTest&&left<=0)reason='QUOTA DONE';
+else if(!ok)reason='RESTING';
+var rawType=e.type||p.bowl||p.bowlStyle||p.bowlType||'medium';
+var type=String(rawType).replace(/_/g,' ').toUpperCase();
+return{
+idx:idx,id:p.id!==undefined?p.id:idx,name:String(p.name||e.name||p.short||e.short||('Bowler '+(idx+1))),
+short:String(p.short||e.short||p.name||e.name||('B'+(idx+1))),
+type:type,isPrev:idx===prev,isCur:idx===inn.bowlerIdx,isTest:isTest,
+overs:ovStr,runs:num(e.runs,0),wickets:num(e.wickets,0),maidens:num(e.maidens,0),econ:econ,
+fig:ovStr+'-'+num(e.maidens,0)+'-'+num(e.runs,0)+'-'+num(e.wickets,0),
+oversLeft:isTest?null:left,maxOvers:isTest?null:cap,oversBowled:done,
+leftLabel:isTest?'UNLIMITED':(left===0?'0 LEFT':(left===1?'1 OVER LEFT':fmt(left)+' OVERS LEFT')),
+rating:Math.round(num(p.ratings&&(p.ratings.bowling||p.ratings.bowl)||e.skill||p.bowlSkill,70)),
+canBowl:ok,reason:reason,you:!!(p.isPlayer||e.isPlayer)
+};
+});
+}
+
 function bowlerCard(fm,o){
 o=o||{};
-var b=bowlerCall(fm);
-if(!b|| !b.alts.length)return null;
-var first= !!o.first;
-return{kind:'bowler',compact:true,team:true,first:first,change: !!b.change,
-kicker:first?'OPENING THE BOWLING':'NEXT OVER · '+ordinal(b.over),title:b.pick.name,sub:b.pick.fig,word:b.pick.word,
-options:[{id:b.pick.idx,label:'KEEP',primary:true}],
-more:{label:'CHANGE',rows:b.alts.map(function(a){return{id:a.idx,label:a.name,sub:a.fig,word:a.word,you:a.you};})},
-auto:b.pick.idx,seconds:num(o.seconds,4.5)};
+var X=FMx(),inn=X&&fm?X.currentInnings(fm):null;
+var list=bowlerList(fm);
+if(!inn||!list.length)return null;
+var avail=list.filter(function(r){return r.canBowl;});
+var b=null;
+try{b=bowlerCall(fm);}catch(e){b=null;}
+var first=!!o.first;
+var isHun=!!(fm&&fm.format==='HUNDRED');
+var bpo=isHun?5:6;
+var overNo=Math.floor(num(inn.balls,0)/bpo)+1;
+var isTest=X.isTest(fm)||!isFinite(num(fm.overs,Infinity));
+var maxO=isTest?null:num(fm.maxOversPerBowler,null);
+var pickRow=null;
+if(b&&b.pick){
+for(var i=0;i<list.length;i++)if(list[i].idx===b.pick.idx&&list[i].canBowl){pickRow=list[i];break;}
+}
+if(!pickRow)pickRow=avail[0]||list[inn.bowlerIdx]||list[0];
+var byIdx={};
+list.forEach(function(r){byIdx[r.idx]=r;});
+var fmtLeft=function(idx){var r=byIdx[idx];return r&&!r.isTest?' · '+r.leftLabel:'';};
+var alts=(b&&b.alts&&b.alts.length?b.alts:avail.filter(function(r){return r.idx!==pickRow.idx;})).slice(0,11);
+return{kind:'bowler',compact:true,team:true,listMode:true,first:first,change:!!(b&&b.change),
+bowlers:list,maxOvers:maxO,overNo:overNo,
+kicker:first?'OPENING OVER':'OVER '+overNo,
+title:pickRow.name,
+sub:pickRow.fig+fmtLeft(pickRow.idx),
+word:b&&b.pick?b.pick.word:'',
+options:[{id:pickRow.idx,label:'KEEP',primary:true}],
+more:alts.length?{label:'CHANGE',rows:alts.map(function(a){
+var r=byIdx[a.idx]||a;
+return{id:r.idx,label:r.name,sub:(r.fig||'')+fmtLeft(r.idx),word:a.word||'',you:!!r.you};
+})}:null,
+auto:pickRow.idx,seconds:0};
 }
 
 
@@ -207,6 +269,6 @@ return K.openModal(box,{cls:'pui-modal-card--team',label:'Play the whole team',o
 TC.ProTeam={
 MODES:MODES,WORDS:WORDS,
 unlocked:unlocked,sideOf:sideOf,started:started,can:can,set:set,mode:mode,handBack:handBack,who:who,
-bowlable:bowlable,bowlerCall:bowlerCall,changeDue:changeDue,bowlerCard:bowlerCard,words:words,picker:picker,sideIcon:sideIcon
+bowlable:bowlable,bowlerList:bowlerList,bowlerCall:bowlerCall,changeDue:changeDue,bowlerCard:bowlerCard,words:words,picker:picker,sideIcon:sideIcon
 };
 })(typeof window!=='undefined'?window:globalThis);

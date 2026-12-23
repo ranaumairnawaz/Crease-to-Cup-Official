@@ -387,49 +387,143 @@ o.why===false?null:h('p','sbd-win-why',{text:winWhy()})
 ]);
 };
 
+function scEmblem(team,sz){
+sz=sz||40;
+try{
+if(TC.Emblems&&typeof TC.Emblems.team==='function'&&team)return TC.Emblems.team({id:team.id,code:team.short,short:team.short,name:team.name,kit:team.kit||{},nation:team.nation},sz);
+}catch(e){}
+return h('span','rc-sc-em-fb',{text:upper((team&&team.short||'XI').slice(0,3))});
+}
+
+function splitDismissal(b,I){
+if(b.atCrease)return{how:'NOT OUT',bwl:''};
+if(b.notOut)return{how:'NOT OUT',bwl:''};
+if(b.dnb)return{how:'',bwl:''};
+var t=String(b.how||'').trim();
+if(!t)return{how:'',bwl:''};
+var m=t.match(/^(.*?)\s+(b\s+.+)$/i);
+if(m)return{how:upper(m[1]),bwl:upper(m[2])};
+if(/^b\s+/i.test(t))return{how:'',bwl:upper(t)};
+return{how:upper(t),bwl:''};
+}
+
 function viewCard(body,d){
+if(!S.scMode)S.scMode='bat';
+var innCount=d.innings.length;
 var I=cur();
-append(body,innSeg(d));
-append(body,h('div','sbd-tot num',{text:upper(I.team.name)+'  '+I.total.text}));
+var isBat=S.scMode!=='bowl';
 
-var t=h('div','sbd-tbl sbd-tbl--bat',{role:'table','aria-label':'Batting'});
-t.appendChild(h('div','sbd-r sbd-r--h',{role:'row'},[th(null,'BATTER'),th('num','R'),th('num','B'),th('num','4s'),th('num','6s'),th('num','SR')]));
-I.batting.forEach(function(b){
-var nm=h('span','sbd-who',{role:'cell'},[who(b,fitNameEl('sbd-nm',b.short,(b.wk?' \u2020':'')+(b.me?' \u2605':'')+(b.atCrease?'*':'')),I.team,true),
-howEl(b,I)]);
-t.appendChild(h('div','sbd-r'+(b.atCrease?' is-in':'')+(b.me?' is-me':''),{role:'row'},
-[nm,cell('num sbd-big',b.runs),cell('num',b.balls),cell('num',b.fours),cell('num',b.sixes),cell('num',b.sr===null?'-':b.sr)]));
+// Build both-teams tab selector so both teams are ALWAYS accessible
+var teamPills=[];
+d.innings.forEach(function(J,k){
+var on=k===S.inn;
+var tp=h('button','rc-sc-tp'+(on?' is-on':''),{type:'button'},[
+h('span',{text:upper(J.team.short+(innCount>2?' '+sideNo(d,k):''))}),
+h('small','num',{text:J.total.runs+'-'+J.total.wickets})
+]);
+press(tp,function(){S.inn=k;paint();});
+teamPills.push(tp);
 });
-if(!I.batting.length)t.appendChild(h('p','sbd-empty',{text:'No one has batted yet.'}));
-body.appendChild(t);
-var ex=I.extras;
-body.appendChild(h('p','sbd-line num',{text:'EXTRAS '+ex.total+'  (B '+ex.byes+', LB '+ex.legbyes+', W '+ex.wides+', NB '+ex.noballs+(ex.pen?', PEN '+ex.pen:'')+')'}));
-if(I.didNotBat.length){
-var dnb=h('p','sbd-line sbd-dnb'+(namesOn()?' tc-nlines':''),null,h('span','sbd-k',{text:'YET TO BAT '}));
-I.didNotBat.forEach(function(p,k){if(k)dnb.appendChild(document.createTextNode(namesOn()?', ':' '));dnb.appendChild(namesOn()?who(p,nameEl('span',null,p.short),I.team):nameEl('span','sbd-dn',p.short));});
-body.appendChild(dnb);
+// If only 1 innings started, still show the opposing team pill so user sees both sides
+if(innCount===1&&d.bowlTeam){
+var oppBtn=h('button','rc-sc-tp is-wait',{type:'button',disabled:true},[
+h('span',{text:upper(d.bowlTeam.short||d.bowlTeam.name)}),
+h('small',{text:'YET TO BAT'})
+]);
+teamPills.push(oppBtn);
 }
 
-if(I.fow.length){
-var fw=h('div','sbd-fow',null,h('span','sbd-k',{text:'FALL OF WICKETS'}));
-var lst=h('p','sbd-fows num'+(namesOn()?' tc-nlines':''));
-I.fow.forEach(function(f){
-var man=namesOn()&&f.batter?who({id:f.id,short:f.batter,name:f.batter},nameEl('span',null,f.batter),I.team):null;
-lst.appendChild(h('span','sbd-fw',null,[h('b',null,{text:f.runs+'-'+f.wicket}),' ',man?h('small',null,[man,', '+f.over+' ov']):h('small',null,{text:f.batter+', '+f.over+' ov'})]));
-});
-fw.appendChild(lst);
-body.appendChild(fw);
-}
+var card=h('div','rc-sc-wrap');
+card.appendChild(h('div','rc-sc-head',null,[
+h('div','rc-sc-hl',null,[
+h('span','rc-sc-tname',{text:upper(I.team.name||I.team.short)}),
+h('div','rc-sc-teams',null,teamPills)
+]),
+h('div','rc-sc-badge',null,[scEmblem(I.team,42)])
+]));
 
-var tb=h('div','sbd-tbl sbd-tbl--bowl',{role:'table','aria-label':'Bowling'});
-tb.appendChild(h('div','sbd-r sbd-r--h',{role:'row'},[th(null,'BOWLER'),th('num','O'),th('num','M'),th('num','R'),th('num','W'),th('num','ECON')]));
-I.bowling.forEach(function(w){
-var nm=h('span','sbd-who',{role:'cell'},[who(w,fitNameEl('sbd-nm',w.short,w.me?' \u2605':''),fieldSide(I),true),w.now?h('span','sbd-how',{text:'bowling'}):null]);
-tb.appendChild(h('div','sbd-r'+(w.now?' is-in':'')+(w.me?' is-me':''),{role:'row'},
-[nm,cell('num',w.overs),cell('num',w.maidens),cell('num',w.runs),cell('num sbd-big',w.wickets),cell('num',w.econ.toFixed(1))]));
+var batTab=h('button','rc-sc-tab rc-sc-tab--bat'+(isBat?' is-on':''),{type:'button',text:'BATTING SCORECARD'});
+var bowlTab=h('button','rc-sc-tab rc-sc-tab--bowl'+(!isBat?' is-on':''),{type:'button',text:'BOWLING SCORECARD'});
+press(batTab,function(){S.scMode='bat';paint();});
+press(bowlTab,function(){S.scMode='bowl';paint();});
+card.appendChild(h('div','rc-sc-tabs',null,[batTab,bowlTab]));
+
+var rowsBox=h('div','rc-sc-rows');
+if(isBat){
+var batRows=(I.batting||[]).slice();
+// Append yet-to-bat players so all 11 rows match broadcast style
+(I.didNotBat||[]).forEach(function(p){batRows.push({id:p.id,short:p.short,name:p.name||p.short,dnb:true,runs:'',balls:''});});
+if(!batRows.length){
+rowsBox.appendChild(h('p','rc-sc-empty',{text:'NO ONE HAS BATTED YET.'}));
+}else{
+batRows.forEach(function(b,idx){
+var dm=splitDismissal(b,I);
+var nm=upper(b.short||b.name)+(b.wk?' \u2020':'')+(b.me?' \u2605':'')+(b.atCrease?'*':'');
+var row=h('div','rc-sc-row rc-sc-row--bat'+(idx%2?' is-alt':'')+(b.atCrease?' is-in':'')+(b.dnb?' is-dnb':''),null,[
+who(b,h('span','rc-sc-c-name',{text:nm}),I.team,true),
+h('span','rc-sc-c-how',{text:dm.how}),
+h('span','rc-sc-c-bwl',{text:dm.bwl}),
+h('span','rc-sc-c-num num',{text:b.dnb?'':String(b.runs)}),
+h('span','rc-sc-c-num rc-sc-c-b num',{text:b.dnb?'':String(b.balls)})
+]);
+rowsBox.appendChild(row);
 });
-if(!I.bowling.length)tb.appendChild(h('p','sbd-empty',{text:'No one has bowled yet.'}));
-body.appendChild(tb);
+}
+}else{
+var bRows=I.bowling||[];
+if(!bRows.length){
+rowsBox.appendChild(h('p','rc-sc-empty',{text:'NO ONE HAS BOWLED YET.'}));
+}else{
+rowsBox.appendChild(h('div','rc-sc-row rc-sc-row--bwl is-hdr',null,[
+h('span','rc-sc-c-name',{text:'BOWLER'}),
+h('span','rc-sc-c-num',{text:'O'}),
+h('span','rc-sc-c-num',{text:'M'}),
+h('span','rc-sc-c-num',{text:'R'}),
+h('span','rc-sc-c-num',{text:'W'}),
+h('span','rc-sc-c-num',{text:'ECON'})
+]));
+bRows.forEach(function(w,idx){
+var nm=upper(w.short||w.name)+(w.me?' \u2605':'')+(w.now?' *':'');
+rowsBox.appendChild(h('div','rc-sc-row rc-sc-row--bwl'+(idx%2?' is-alt':'')+(w.now?' is-in':''),null,[
+who(w,h('span','rc-sc-c-name',{text:nm}),fieldSide(I),true),
+h('span','rc-sc-c-num num',{text:String(w.overs)}),
+h('span','rc-sc-c-num num',{text:String(w.maidens)}),
+h('span','rc-sc-c-num num',{text:String(w.runs)}),
+h('span','rc-sc-c-num rc-sc-c-w num',{text:String(w.wickets)}),
+h('span','rc-sc-c-num num',{text:w.econ.toFixed(1)})
+]));
+});
+}
+}
+card.appendChild(rowsBox);
+
+var ex=I.extras||{total:0};
+card.appendChild(h('div','rc-sc-foot',null,[
+h('span','num',{text:'EXTRAS: '+ex.total}),
+h('span','num',{text:'OVERS: '+I.total.overs}),
+h('span','num rc-sc-tot',{text:'TOTAL: '+I.total.runs+'-'+I.total.wickets})
+]));
+
+// Bottom chevron cycle bar: cycles Batting <-> Bowling <-> Other Team
+function cycle(dir){
+var states=[];
+d.innings.forEach(function(J,k){states.push({inn:k,mode:'bat'});states.push({inn:k,mode:'bowl'});});
+var curIdx=0;
+for(var i=0;i<states.length;i++)if(states[i].inn===S.inn&&states[i].mode===S.scMode)curIdx=i;
+var nx=states[(curIdx+dir+states.length)%states.length];
+S.inn=nx.inn;S.scMode=nx.mode;paint();
+}
+var prevB=h('button','rc-sc-nav-ar',{type:'button','aria-label':'Previous scorecard',text:'\u25C0'});
+var nextB=h('button','rc-sc-nav-ar',{type:'button','aria-label':'Next scorecard',text:'\u25B6'});
+press(prevB,function(){cycle(-1);});
+press(nextB,function(){cycle(1);});
+card.appendChild(h('div','rc-sc-nav',null,[
+prevB,
+h('span','rc-sc-nav-lbl',{text:isBat?'BATTING SCORECARD':'BOWLING SCORECARD'}),
+nextB
+]));
+
+body.appendChild(card);
 }
 
 function viewStands(body,d){
