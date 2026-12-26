@@ -141,7 +141,7 @@ westville:{
 sky:{top:'#2C79CF',mid:'#7DB8EA',horizon:'#DDEFF8',bottom:'#DDEFF8',midH:0.30,
 sunColor:'#FFF8DE',glowColor:'#FFF1C4',glow:0.55,disc:0.0009},
 fog:['#DDEFF8',190,640],
-hemi:['#DDEEFF','#607F42',0.58],sun:['#FFF3DA',1.02],amb:['#FFFFFF',0.05],
+hemi:['#CBE6FF','#58783A',0.54],sun:['#FFF6E0',1.16],amb:['#FFF8EE',0.06],
 sunPos:[-34,62,44],
 clouds:{count:12,top:'#FFFFFF',bottom:'#C4D5E6',warm:'#FFF6E6'},
 stars:0,led:false,zing:false,crowdMax:520,
@@ -156,7 +156,7 @@ docks:{
 sky:{top:'#040A20',mid:'#0B1A42',horizon:'#284470',bottom:'#284470',midH:0.22,
 sunColor:'#F2F5FF',glowColor:'#8FA9F0',glow:0.45,disc:0.00026,sunDir:[-0.134,0.259,-0.956]},
 fog:['#284470',200,950],
-hemi:['#5C72AC','#1B2130',0.5],sun:['#EFF3FF',1.18],amb:['#9FB0E0',0.07],
+hemi:['#5570B8','#182032',0.46],sun:['#F4F7FF',1.34],amb:['#9AB0EA',0.08],
 sunPos:[26,84,30],
 clouds:null,stars:460,led:true,zing:true,crowdMax:1100,seat:'#5E6876',seatDark:'#434B56',
 grassTint:'#F4FFF0',mow:'checker',mowWidth:7.5,rope:'cushion',cushion:{cols:['#FF7A1A','#14181F'],len:7},
@@ -171,7 +171,7 @@ grand:{
 sky:{top:'#261F63',mid:'#8A4A8E',horizon:'#FF9C58',bottom:'#FF9C58',midH:0.20,
 sunColor:'#FFE3AA',glowColor:'#FF9A55',glow:1.0,disc:0.0012},
 fog:['#FF9C58',230,720],
-hemi:['#FFC7A0','#4A3A66',0.72],sun:['#FFD2A2',1.1],amb:['#FFB38A',0.05],
+hemi:['#FFBF94','#3F325C',0.64],sun:['#FFD8A8',1.24],amb:['#FFAD80',0.06],
 sunPos:[-55,26,80],
 clouds:{count:9,top:'#B79ED8',bottom:'#FF9A74',warm:'#FFC08E'},
 stars:0,led:true,zing:true,crowdMax:1800,seat:'#3452A8',seatDark:'#243C80',
@@ -6279,24 +6279,24 @@ var SCREEN_MIN_SHOW=1.6;
 var TIME_LOOK={
 day:{
 sky:{top:'#2C79CF',mid:'#7DB8EA',horizon:'#DDEFF8',bottom:'#DDEFF8',midH:0.30,sunColor:'#FFF8DE',glowColor:'#FFF1C4',glow:0.55,disc:0.0009},
-fog:'#DDEFF8',hemi:['#DDEEFF','#607F42',0.58],sun:['#FFF3DA',1.02],amb:['#FFFFFF',0.05],sunPos:[-34,62,44],
+fog:'#DDEFF8',hemi:['#CBE6FF','#58783A',0.54],sun:['#FFF6E0',1.16],amb:['#FFF8EE',0.06],sunPos:[-34,62,44],
 clouds:{count:10,top:'#FFFFFF',bottom:'#C4D5E6',warm:'#FFF6E6'},stars:0
 },
 dusk:{
 sky:{top:'#261F63',mid:'#8A4A8E',horizon:'#FF9C58',bottom:'#FF9C58',midH:0.20,sunColor:'#FFE3AA',glowColor:'#FF9A55',glow:1.0,disc:0.0012},
-fog:'#F09A62',hemi:['#FFC7A0','#4A3A66',0.72],sun:['#FFD2A2',1.1],amb:['#FFB38A',0.05],sunPos:[-55,26,80],
+fog:'#F09A62',hemi:['#FFBF94','#3F325C',0.64],sun:['#FFD8A8',1.24],amb:['#FFAD80',0.06],sunPos:[-55,26,80],
 clouds:{count:9,top:'#B79ED8',bottom:'#FF9A74',warm:'#FFC08E'},stars:0
 },
 night:{
 sky:{top:'#040A20',mid:'#0B1A42',horizon:'#284470',bottom:'#284470',midH:0.22,sunColor:'#F2F5FF',glowColor:'#8FA9F0',glow:0.45,
 disc:0.00026,sunDir:[-0.134,0.259,-0.956]},
-fog:'#284470',hemi:['#5C72AC','#1B2130',0.5],sun:['#EFF3FF',1.18],amb:['#9FB0E0',0.07],sunPos:[26,84,30],
+fog:'#284470',hemi:['#5570B8','#182032',0.46],sun:['#F4F7FF',1.34],amb:['#9AB0EA',0.08],sunPos:[26,84,30],
 clouds:null,stars:320
 },
 evening:{
 sky:{top:'#141C46',mid:'#3B3A74',horizon:'#E2865C',bottom:'#B8765E',midH:0.16,sunColor:'#FFC48C',glowColor:'#FF8A4E',glow:0.85,
 disc:0.0014,sunDir:[-0.84,0.04,-0.54]},
-fog:'#6C5A76',hemi:['#9C9CD0','#2E3A2C',0.6],sun:['#FFB27C',0.62],amb:['#A69CD0',0.09],sunPos:[-70,14,-45],
+fog:'#6C5A76',hemi:['#9A9AD8','#293528',0.54],sun:['#FFBC82',0.76],amb:['#A69CD0',0.1],sunPos:[-70,14,-45],
 clouds:{count:8,top:'#6C6A9C',bottom:'#E08A6A',warm:'#FFB080'},stars:70
 }
 };

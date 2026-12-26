@@ -23,9 +23,19 @@ function saveKits(map){
 }
 var CUSTOM=loadKits();
 
+function normKitKey(raw){
+  return String(raw||'').replace(/^(w:|ps:|natA:|nat:|team:)+/i,'').trim();
+}
 function overrideKey(key,o){
   if(!CUSTOM||!key)return null;
-  var hit=CUSTOM[key]||CUSTOM[String(key).replace(/^nat:/,'')]||CUSTOM['team:'+String(key).replace(/^team:/,'')];
+  var ks=String(key).trim();
+  var bare=normKitKey(ks);
+  var hit=CUSTOM[ks]
+    ||CUSTOM['nat:'+bare]
+    ||CUSTOM['team:'+bare]
+    ||CUSTOM['ps:'+bare]
+    ||CUSTOM[bare]
+    ||CUSTOM[ks.replace(/^natA:/i,'nat:')];
   if(!hit||typeof hit!=='object')return null;
   var out=Object.assign({},o);
   ['shirt','accent','trim','trousers','cap','helmet'].forEach(function(f){if(isHex(hit[f]))out[f]=hit[f];});
@@ -57,8 +67,17 @@ function toast(msg){try{if(TC.UI&&TC.UI.toast)TC.UI.toast(msg,2200);}catch(e){}}
 function upper(s){return String(s||'').toUpperCase();}
 function jerseySvg(k,sz){
   sz=sz||136;
-  try{if(TC.Kits&&typeof TC.Kits.shirtSvg==='function')return TC.Kits.shirtSvg(k,sz);}catch(e){}
-  var sh=k.shirt||'#0B3C9D',ac=k.accent||'#F8C91C',tr=k.trim||'#F7F5EF';
+  var preview={
+    shirt:isHex(k&&k.shirt)?k.shirt:'#0B3C9D',
+    accent:isHex(k&&k.accent)?k.accent:'#F8C91C',
+    trim:isHex(k&&k.trim)?k.trim:'#F7F5EF',
+    trousers:isHex(k&&k.trousers)?k.trousers:'#092154',
+    cap:isHex(k&&k.cap)?k.cap:(k&&k.shirt||'#0B3C9D'),
+    helmet:isHex(k&&k.helmet)?k.helmet:'#092154',
+    design:DESIGNS.indexOf(k&&k.design)>=0?k.design:'yoke'
+  };
+  try{if(TC.Kits&&typeof TC.Kits.shirtSvg==='function')return TC.Kits.shirtSvg(preview,sz);}catch(e){}
+  var sh=preview.shirt,ac=preview.accent,tr=preview.trim;
   return '<svg viewBox="0 0 100 100" width="'+sz+'" height="'+sz+'"><path d="M22 18 L36 10 L64 10 L78 18 L92 38 L78 46 L72 34 L72 90 L28 90 L28 34 L22 46 L8 38 Z" fill="'+sh+'" stroke="'+tr+'" stroke-width="2.5"/><path d="M28 24 L72 24 L72 36 L28 36 Z" fill="'+ac+'" opacity="0.9"/><path d="M36 10 Q50 22 64 10" fill="none" stroke="'+tr+'" stroke-width="3"/></svg>';
 }
 
@@ -90,14 +109,21 @@ function allTeams(){
 }
 
 var ACTIVE_OV=null;
-function closeStudio(){
-  if(ACTIVE_OV&&ACTIVE_OV.parentNode)ACTIVE_OV.parentNode.removeChild(ACTIVE_OV);
+function closeStudio(immediate){
+  var old=ACTIVE_OV;
   ACTIVE_OV=null;
   try{document.documentElement.classList.remove('rc-studio-open');}catch(e){}
+  if(!old||!old.parentNode)return;
+  if(immediate){old.parentNode.removeChild(old);return;}
+  old.classList.remove('is-in');
+  old.classList.add('is-leaving');
+  window.setTimeout(function(){
+    if(old.parentNode)old.parentNode.removeChild(old);
+  },220);
 }
 
 function openStudio(startTab){
-  closeStudio();
+  closeStudio(true);
   var tab=startTab==='draft'?'draft':'kits';
   var teams=allTeams();
   var selTeam=teams[0]||null;
@@ -105,6 +131,7 @@ function openStudio(startTab){
   if(DESIGNS.indexOf(draftKit.design)<0)draftKit.design='yoke';
   if(!isHex(draftKit.trim))draftKit.trim='#F7F5EF';
   var activeColorField='shirt';
+  var teamSearch='';
 
   // Fantasy Draft state
   var draftState={step:'pool',format:'T20',overs:20,teamName:'MY ALL-STARS',kit:Object.assign({},PRESETS[0]),pool:[],mine:[],ai:[],turn:'mine',filter:'ALL',query:''};
@@ -167,33 +194,52 @@ function openStudio(startTab){
   ov.addEventListener('pointerdown',function(ev){ev.stopPropagation();});
   (document.getElementById('ui-root')||document.body).appendChild(ov);
   try{document.documentElement.classList.add('rc-studio-open');}catch(e){}
+  void ov.offsetWidth;
+  ov.classList.add('is-in');
   ACTIVE_OV=ov;
 
   function renderKits(){
     body.innerHTML='';
     var left=h('div','rc-ks-left');
+    var sIn=h('input','rc-ks-search',{type:'search',value:teamSearch,placeholder:'Search team\u2026','aria-label':'Search teams'});
     var list=h('div','rc-ks-teams');
-    var prevGroup='';
-    teams.forEach(function(t){
-      if(t.group!==prevGroup){
-        prevGroup=t.group;
-        list.appendChild(h('div','rc-ks-grp',{text:t.group}));
+    function fillTeams(){
+      list.innerHTML='';
+      var q=teamSearch.trim().toLowerCase();
+      var prevGroup='';
+      var shown=teams.filter(function(t){
+        if(!q)return true;
+        return (t.name+' '+t.short+' '+t.group+' '+t.id).toLowerCase().indexOf(q)>=0;
+      });
+      if(!shown.length){
+        list.appendChild(h('div','rc-ks-empty',{text:'No matching teams.'}));
+        return;
       }
-      var hasCust=!!CUSTOM[t.key];
-      var b=h('button','rc-ks-team'+(selTeam&&selTeam.id===t.id?' is-on':''),{type:'button'},[
-        h('span','rc-ks-sw',{style:'background:'+(CUSTOM[t.key]?CUSTOM[t.key].shirt:t.kit.shirt)}),
-        h('span','rc-ks-tn',{text:upper(t.short||t.name)}),
-        hasCust?h('small','rc-ks-cust',{text:'CUSTOM'}):null
-      ]);
-      b.onclick=function(){
-        sfx('ui_tap');selTeam=t;
-        draftKit=Object.assign({},CUSTOM[t.key]||t.kit);
-        if(DESIGNS.indexOf(draftKit.design)<0)draftKit.design='yoke';
-        if(!isHex(draftKit.trim))draftKit.trim='#F7F5EF';
-        renderKits();
-      };
-      list.appendChild(b);
-    });
+      shown.forEach(function(t){
+        if(t.group!==prevGroup){
+          prevGroup=t.group;
+          list.appendChild(h('div','rc-ks-grp',{text:t.group}));
+        }
+        var bare=normKitKey(t.key);
+        var savedKit=CUSTOM[t.key]||CUSTOM['ps:'+bare]||CUSTOM['team:'+bare]||CUSTOM['nat:'+bare]||null;
+        var b=h('button','rc-ks-team'+(selTeam&&selTeam.id===t.id?' is-on':''),{type:'button'},[
+          h('span','rc-ks-sw',{style:'background:'+(savedKit&&isHex(savedKit.shirt)?savedKit.shirt:t.kit.shirt)}),
+          h('span','rc-ks-tn',{text:upper(t.short||t.name)}),
+          savedKit?h('small','rc-ks-cust',{text:'CUSTOM'}):null
+        ]);
+        b.onclick=function(){
+          sfx('ui_tap');selTeam=t;
+          draftKit=Object.assign({},savedKit||t.kit);
+          if(DESIGNS.indexOf(draftKit.design)<0)draftKit.design='yoke';
+          if(!isHex(draftKit.trim))draftKit.trim='#F7F5EF';
+          renderKits();
+        };
+        list.appendChild(b);
+      });
+    }
+    sIn.oninput=function(){teamSearch=sIn.value;fillTeams();};
+    fillTeams();
+    left.appendChild(sIn);
     left.appendChild(list);
 
     var center=h('div','rc-ks-preview');
@@ -204,9 +250,13 @@ function openStudio(startTab){
     var saveBtn=h('button','rc-ks-save',{type:'button',text:'SAVE KIT'});
     saveBtn.onclick=function(){
       if(!selTeam)return;
-      CUSTOM[selTeam.key]=Object.assign({},draftKit);
+      var savedCopy=Object.assign({},draftKit);
+      var bare=normKitKey(selTeam.key);
+      CUSTOM[selTeam.key]=savedCopy;
+      if(!selTeam.nation){CUSTOM['ps:'+bare]=savedCopy;CUSTOM['team:'+bare]=savedCopy;}
       saveKits(CUSTOM);
-      try{if(TC.Kits&&TC.Kits.reset)TC.Kits.reset();}catch(e){}
+      try{if(TC.Kits&&typeof TC.Kits.dressAll==='function')TC.Kits.dressAll();}catch(e){}
+      try{if(TC.Kits&&typeof TC.Kits.reset==='function')TC.Kits.reset();}catch(e){}
       sfx('ui_confirm');
       toast('Saved custom kit for '+selTeam.short+'!');
       renderKits();
@@ -214,8 +264,14 @@ function openStudio(startTab){
     var resetBtn=h('button','rc-ks-reset',{type:'button',text:'RESET'});
     resetBtn.onclick=function(){
       if(!selTeam)return;
+      var bare=normKitKey(selTeam.key);
       delete CUSTOM[selTeam.key];
+      delete CUSTOM['ps:'+bare];
+      delete CUSTOM['team:'+bare];
+      delete CUSTOM['nat:'+bare];
+      delete CUSTOM[bare];
       saveKits(CUSTOM);
+      try{if(TC.Kits&&typeof TC.Kits.dressAll==='function')TC.Kits.dressAll();}catch(e){}
       draftKit=Object.assign({},selTeam.kit);
       if(DESIGNS.indexOf(draftKit.design)<0)draftKit.design='yoke';
       sfx('ui_back');
@@ -255,7 +311,13 @@ function openStudio(startTab){
       swrow.appendChild(sb);
     });
     var picker=h('input','rc-ks-color',{type:'color',value:isHex(draftKit[activeColorField])?draftKit[activeColorField]:'#0B3C9D'});
-    picker.oninput=function(){draftKit[activeColorField]=picker.value;var j=center.querySelector('.rc-ks-jersey');if(j)j.innerHTML=jerseySvg(draftKit,196);};
+    picker.oninput=function(){
+      draftKit[activeColorField]=picker.value;
+      var j=center.querySelector('.rc-ks-jersey');
+      if(j)j.innerHTML=jerseySvg(draftKit,196);
+      var activeDot=frow.querySelector('.rc-ks-fld.is-on .rc-ks-dot');
+      if(activeDot)activeDot.style.background=picker.value;
+    };
     swrow.appendChild(picker);
     right.appendChild(swrow);
 

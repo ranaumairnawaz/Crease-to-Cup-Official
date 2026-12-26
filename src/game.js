@@ -768,24 +768,31 @@ function tvCamZoom(){
 if(!tvView()|| !G.camera||G.mode!=='match')return 1;
 return clamp(Math.tan(TVD.REF_FOV*Math.PI/360)/Math.tan(Math.max(1,G.camera.fov)*Math.PI/360),1,16);
 }
-function tvView(){return!!(G.director&&typeof G.director.style==='function'&&G.director.style()==='tv');}
-
-
+var CAM_LIST=['classic','tv','pro_low','wide','bowler_close','side_on'];
+var CAM_LABELS={classic:'CLASSIC',tv:'TV BROADCAST',pro_low:'PRO LOW',wide:'WIDE STADIUM',bowler_close:'CLOSE BROADCAST',side_on:'SIDE-ON'};
+function normCam(v){return CAM_LIST.indexOf(v)>=0?v:'classic';}
+function tvView(){
+var st=G.director&&typeof G.director.style==='function'?G.director.style():'classic';
+return st==='tv'||st==='bowler_close';
+}
 
 var TV_CAM_ON= !(TC.Remote&&typeof TC.Remote.on==='function')||TC.Remote.on('tv_camera_on');
 function camStyleWanted(){
-
-return!!(TV_CAM_ON&&G.settings&&G.settings.camera==='tv'&&(G.settings.batControls==='advanced'||G.settings.batControls==='swipe')&&G.mode==='match'&& !(G.watch&&G.watch.on));
+var want=G.settings?normCam(G.settings.camera):'classic';
+if(G.mode!=='match'||(G.watch&&G.watch.on))return'classic';
+if((want==='tv'||want==='bowler_close')&&!TV_CAM_ON)return'classic';
+return want;
 }
 
 function camStyleSync(){
 var D=G.director;
 if(!D||typeof D.setStyle!=='function')return;
-var want=camStyleWanted()?'tv':'classic',tier=G.profile?G.profile.tier:null;
-var simple=want==='tv'&&(tier==='low'||tier==='potato');
+var want=camStyleWanted(),tier=G.profile?G.profile.tier:null;
+var isBowl=(want==='tv'||want==='bowler_close');
+var simple=isBowl&&(tier==='low'||tier==='potato');
 if(D.style()===want&& !!D._simple===simple)return;
 D.setStyle(want,{simple:simple});
-try{if(TC.FX&&typeof TC.FX.setBroadcastView==='function')TC.FX.setBroadcastView(want==='tv');}catch(e){report(e,'tvcam.fx');}
+try{if(TC.FX&&typeof TC.FX.setBroadcastView==='function')TC.FX.setBroadcastView(isBowl);}catch(e){report(e,'tvcam.fx');}
 handUI(G.H);
 G.safeKey=null;safeAreaSoon(true);
 }
@@ -986,7 +993,7 @@ s.fieldAlerts=s.fieldAlerts!==false;
 if(s.capCalls!=='all'&&s.capCalls!=='key'&&s.capCalls!=='none')s.capCalls=null;
 s.running=s.running==='manual'?'manual':'auto';
 s.batControls=s.batControls==='advanced'||s.batControls==='swipe'?s.batControls:'normal';
-s.camera=s.camera==='tv'?'tv':'classic';
+s.camera=normCam(s.camera);
 return s;
 }
 
@@ -1610,6 +1617,16 @@ if(TC.Kits&&typeof TC.Kits.dayKit==='function'){try{opts.kit=TC.Kits.dayKit(opts
 
 if(player&&player.outfit&&role!=='umpire'&&TC.HomeKit&&typeof TC.HomeKit.kitFor==='function'){
 try{opts.kit=TC.HomeKit.kitFor(opts.kit,player.outfit);}catch(eH){report(eH,'homekit');}
+}
+if(role!=='umpire'&&opts.kit&&typeof opts.kit==='object'&& !opts.kit.outfit){
+var tCode=team&&(team.code||team.short||'');
+var sNo=player&&(player.shirtNo!==undefined?player.shirtNo:player.jerseyNo!==undefined?player.jerseyNo:player.number);
+if(tCode|| (sNo!==undefined&&sNo!==null&&sNo!=='')){
+var kCopy=U.shallowMerge({},opts.kit);
+if(tCode&& !kCopy.code)kCopy.code=String(tCode).slice(0,8);
+if(sNo!==undefined&&sNo!==null&&sNo!==''&&kCopy.shirtNo===undefined)kCopy.shirtNo=sNo;
+opts.kit=kCopy;
+}
 }
 return opts;
 }
@@ -30346,6 +30363,21 @@ gl:G.renderer&&L?(function(){lensVecs();var R=G.renderer,v=R.getViewport(new THR
 };
 
 Game.playManagerMatch=function(o){try{return playManagerMatch(o);}catch(e){report(e,'playManagerMatch');return false;}};
+
+Game.CAMERAS=CAM_LIST.map(function(id){return{id:id,label:CAM_LABELS[id]||id.toUpperCase()};});
+Game.getCamera=function(){return G.settings?normCam(G.settings.camera):'classic';};
+Game.setCamera=function(mode){
+var next=normCam(mode);
+try{applySettings({camera:next});}catch(e){if(G.settings)G.settings.camera=next;camStyleSync();}
+return next;
+};
+Game.cycleCamera=function(){
+var cur=Game.getCamera(),idx=CAM_LIST.indexOf(cur);
+var next=CAM_LIST[(idx+1)%CAM_LIST.length];
+Game.setCamera(next);
+try{if(TC.UI&&typeof TC.UI.toast==='function')TC.UI.toast('CAMERA: '+(CAM_LABELS[next]||next.toUpperCase()),1500);}catch(e){}
+return next;
+};
 
 Game.managerState=function(){
 var F=G.full,M=F&&F.mgr;

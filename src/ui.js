@@ -1745,6 +1745,18 @@ call('onPause');
 });
 E.hPause.addEventListener('click',function(ev){if(ev.detail===0){sfx('ui_tap');call('onPause');}});
 
+E.hCam=h('button','hud-cam-btn',{type:'button','aria-label':'Switch camera angle','data-noskip':'',text:'CAM'});
+var onCamTap=function(ev){
+if(ev&&ev.button!==undefined&&ev.button>0)return;
+if(ev&&ev.preventDefault)ev.preventDefault();
+if(ev&&ev.stopPropagation)ev.stopPropagation();
+flash(E.hCam,260);
+sfx('ui_tap');
+if(TC.Game&&typeof TC.Game.cycleCamera==='function')TC.Game.cycleCamera();
+};
+E.hCam.addEventListener('pointerdown',onCamTap);
+E.hCam.addEventListener('click',function(ev){if(ev.detail===0)onCamTap(ev);});
+
 
 E.hFree=h('div','hud-freehit',{role:'status'},[icon('star','hud-freehit-star'),h('span',null,{text:'FREE HIT'})]);
 
@@ -1783,7 +1795,7 @@ E.ocOver
 E.hCardMeta,
 E.hCardMeta2
 ]);
-append(hud,[E.hBar,E.hPause,E.hEyeTile,E.hFree,E.hCards]);
+append(hud,[E.hBar,E.hCam,E.hPause,E.hEyeTile,E.hFree,E.hCards]);
 return hud;
 }
 
@@ -2067,11 +2079,34 @@ function setRate(t,parV){
 var key=parV!==null&&parV!==undefined?'P'+parV:'T'+String(t||'');
 toggle(E.hBar,'has-par',key.charAt(0)==='P'&& !!t);
 if(E.hRate.__rk===key)return;
+var changed=E.hRate.__rk!==undefined&&E.hRate.__rk!==null&&E.hRate.__rk!==''&&!!t;
 E.hRate.__rk=key;
 toggle(E.hRate,'is-par',key.charAt(0)==='P');
 E.hRate.textContent='';
 if(key.charAt(0)==='P')append(E.hRate,[h('span','rt-k',{text:'PAR'}),h('b','rt-v',{text:String(parV)})]);
 else E.hRate.textContent=String(t||'');
+if(changed&&S.hudVisible&& !reducedMotion()){
+restartAnim(E.hRate,'is-rate-pulse');
+if(E.hSegInfo)restartAnim(E.hSegInfo,'is-info-pulse');
+}
+}
+var _sbPulseT=null;
+function pulseScorebug(kind){
+if(!E.hBar||reducedMotion())return;
+var cls='is-ev-'+kind;
+var all=['is-ev-four','is-ev-six','is-ev-wicket'];
+[E.hBar,E.hSegScore,E.hSegInfo,E.hRate].forEach(function(el){
+if(!el)return;
+all.forEach(function(c){el.classList.remove(c);});
+restartAnim(el,cls);
+});
+if(_sbPulseT)clearTimeout(_sbPulseT);
+_sbPulseT=later(function(){
+[E.hBar,E.hSegScore,E.hSegInfo,E.hRate].forEach(function(el){
+if(!el)return;
+all.forEach(function(c){el.classList.remove(c);});
+});
+},kind==='six'?1150:950);
 }
 
 
@@ -2290,12 +2325,16 @@ S.hudRuns=runs;S.hudWk=wk;S.hudTeam=m.teamCode||'';
 E.hSep.hidden=E.hWk.hidden= !!m.runsOnly;
 if(!m.runsOnly)setText(E.hWk,String(wk));
 if(sameSide&&isNum(prevRuns)&&runs>prevRuns&&runs-prevRuns<=7&&S.hudVisible){
+var _delta=runs-prevRuns;
 countUp(E.hRuns,runs,{from:prevRuns,ms:260});
 bump(E.hSegScore);
+if(!m.runsOnly&&isNum(prevWk)&&wk>prevWk)pulseScorebug('wicket');
+else if(_delta>=6)pulseScorebug('six');
+else if(_delta===4)pulseScorebug('four');
 }else{
 if(E.hRuns.__tcRoll)E.hRuns.__tcRoll.finish();
 setText(E.hRuns,String(runs));
-if(!m.runsOnly&&sameSide&&isNum(prevWk)&&wk>prevWk&&S.hudVisible)bump(E.hSegScore);
+if(!m.runsOnly&&sameSide&&isNum(prevWk)&&wk>prevWk&&S.hudVisible){bump(E.hSegScore);pulseScorebug('wicket');}
 }
 var hasTarget= !nets&&m.target!==null&&m.target!==undefined&&m.target!=='';
 var bl=isNum(m.ballsLeft)?m.ballsLeft:0;
@@ -3172,12 +3211,16 @@ if(over){flushToasts();pumpCallouts();}
 }
 
 function setHUDVisible(b){
+var was= !!S.hudVisible;
 S.hudVisible= !!b;
 toggle(E.hud,'is-hidden',!S.hudVisible);
 toggle(E.mid,'is-hidden',!S.hudVisible&& !S.broadcast);
 
 if(!S.hudVisible){hideCards();S.eyeLevel= -1;S.eyeFill= -1;S.eyeWho=null;S.rhythmMult=1;S.hudRuns=null;S.hudWk=null;}
-else{ocTry();raf(fitTiers);}
+else{
+if(!was&&E.hBar&& !reducedMotion())restartAnim(E.hBar,'rc-sb-slide');
+ocTry();raf(fitTiers);
+}
 refreshLive();
 }
 function setControlsVisible(b){
@@ -5889,6 +5932,7 @@ on= !!on&&S.screen==='none'&&S.hudVisible;
 if(on=== !E.replay.hidden)return;
 E.replay.hidden= !on;
 toggle(E.mid,'has-replay',on);
+if(E.play)toggle(E.play,'has-replay',on);
 if(on){restartAnim(E.replay,'is-in');clearOfMoved(E.replay);}
 if(on&&E.ticker&&E.ticker.classList.contains('is-on'))tickLong();
 }
@@ -6766,7 +6810,27 @@ h('span','rc-poster-sub',{text:pnpSub})
 afterPaint(ev,'pnp',function(){bentoOpenPnP();});
 },{label:'Pass and Play: '+pnpSub,fid:'bento-pnp'});
 
-var cardsRow=h('div','rc-cards-row rc-cards-row--5',null,[qpCard,tournCard,carCard,mgrCard,pnpCard]);
+var tmList=[];
+try{tmList=TC.TourMaker&&typeof TC.TourMaker.list==='function'?TC.TourMaker.list():[];}catch(e){tmList=[];}
+var tmActive=tmList.find(function(t){return t.status!=='complete';})||tmList[0]||null;
+var tmKicker=tmActive?(tmActive.status==='complete'?'COMPLETED':'RESUME TOUR'):'MULTI-FORMAT';
+var tmSub=tmActive?(upper(tmActive.name)):'T20 \u00b7 ODI \u00b7 TEST SCHEDULE';
+var tourMakerCard=btn('rc-card rc-card--poster rc-card--tourmaker'+(tmActive&&tmActive.status!=='complete'?' is-live':''),[
+bentoCardImg('/src/assets/images/rc_stadium_backdrop_1797706930744.jpg','Stadium lights for a multi-format bilateral tour','rc-poster-bg'),
+h('span','rc-poster-scrim',{'aria-hidden':'true'}),
+h('span','rc-poster-top',null,[h('span','rc-poster-k',{text:tmKicker})]),
+h('span','rc-poster-bot',null,[
+h('span','rc-poster-t',{text:'TOUR MAKER'}),
+h('span','rc-poster-sub',{text:tmSub})
+])
+],function(ev){
+afterPaint(ev,'tourmaker',function(){
+if(TC.TourMakerUI&&typeof TC.TourMakerUI.open==='function'){TC.TourMakerUI.open({onBack:function(){}});return;}
+bentoOpenQM();
+});
+},{label:'Tour Maker: '+tmSub,fid:'bento-tourmaker'});
+
+var cardsRow=h('div','rc-cards-row rc-cards-row--6',null,[qpCard,tournCard,tourMakerCard,carCard,mgrCard,pnpCard]);
 
 // Right dynamic hero batter showcase blended over stadium backdrop
 var heroStage=h('div','rc-home-hero',{'aria-hidden':'true'},[
@@ -7797,17 +7861,31 @@ var rnSeg=segmented([{id:'auto',label:'AUTO'},{id:'manual',label:'MANUAL'}],rnNo
 
 var CAM_NOTES={
 classic:'Behind the batter, the bowler running in at you.',
-tv:'High behind the bowler, like on TV. Stand cameras follow the shot.'
+tv:'High behind the bowler, like on TV. Stand cameras follow the shot.',
+pro_low:'Low helmet-line behind the batter for dramatic bounce & pace.',
+wide:'Wide elevated stadium view showing the full ring and crowd.',
+bowler_close:'Tight broadcast telephoto lens behind the bowler.',
+side_on:'Side-on coaching angle to watch swing, seam & footwork.'
 };
+var CAM_OPTS=[
+{id:'classic',label:'CLASSIC'},
+{id:'tv',label:'TV'},
+{id:'pro_low',label:'PRO LOW'},
+{id:'wide',label:'WIDE'},
+{id:'bowler_close',label:'CLOSE TV'},
+{id:'side_on',label:'SIDE-ON'}
+];
+var camCur=CAM_NOTES[st.camera]?st.camera:'classic';
 var camNote=h('p','sec-note');
-var camSeg=segmented([{id:'classic',label:'CLASSIC'},{id:'tv',label:'TV BROADCAST'}],st.camera==='tv'?'tv':'classic',
-function(v){setText(camNote,CAM_NOTES[v]||'');pushSettings({camera:v});},'Camera');
+var camSeg=segmented(CAM_OPTS,camCur,
+function(v){setText(camNote,CAM_NOTES[v]||'');pushSettings({camera:v});},'Camera','seg--cams');
+camSeg.style.display='';
+setText(camNote,CAM_NOTES[camCur]||'');
 
-
-function camGate(bc){
-var adv=bc==='advanced'||bc==='swipe';
-camSeg.style.display=adv?'':'none';
-setText(camNote,adv?(CAM_NOTES[S.settings.camera==='tv'?'tv':'classic']||''):'The TV camera comes with SWIPE or AIM batting');
+function camGate(){
+var cur=S.settings&&CAM_NOTES[S.settings.camera]?S.settings.camera:'classic';
+camSeg.style.display='';
+setText(camNote,CAM_NOTES[cur]||'');
 }
 camGate(bcNow);
 
@@ -8930,7 +9008,12 @@ if(d.newRecord&& !newRec.length)newRec.push(typeof d.newRecord==='string'?d.newR
 
 var tl=word.length>5?' textLength="330" lengthAdjust="spacingAndGlyphs"':'';
 var scoreNum=scoreLine?h('span','num rs-score-n',{text:upper(scoreLine)}):null;
+var confetti=status==='won'&& !reducedMotion()?h('div','rs-confetti',{'aria-hidden':'true'},
+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].map(function(i){
+return h('i','rs-cf rs-cf--'+(i%4),{style:'--cf-i:'+i+';--cf-x:'+((i*37+11)%94)+'%;--cf-d:'+((i%6)*0.18).toFixed(2)+'s;--cf-t:'+(2.4+(i%5)*0.42).toFixed(2)+'s'});
+})):null;
 var head=h('div','rs-head rs-head--'+tone,null,[
+confetti,
 h('div','rs-word',{html:'<svg class="rs-word-svg" viewBox="0 0 360 110" role="img" aria-label="'+word+'" focusable="false">'+
 '<text x="186" y="95" text-anchor="middle" class="rs-w-sh"'+tl+'>'+word+'</text>'+
 '<text x="180" y="88" text-anchor="middle" class="rs-w-line"'+tl+'>'+word+'</text>'+

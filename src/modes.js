@@ -597,6 +597,7 @@ var wc=P().worldCup.create({seed:seed,format:fmt,nation:setup.nation,overs:ov,di
 shape:setup.shape==='full'?'full':'short',women: !!setup.women,edition:setup.edition||null,league:setup.league||null});
 wc.started=today();
 wc.myLog=[];
+if(Array.isArray(setup.squadPool)&&setup.squadPool.length>=11)wc.squadPool=setup.squadPool.slice(0,22);
 return wc;
 },
 
@@ -2004,7 +2005,16 @@ later(30,function(){ui('hideAll');try{TC.ProFlow.open();}catch(e){report(e,'toCa
 return;
 }
 
-later(30,function(){if(to==='scenarios')ui('openScenarios','back');else if(to==='hallway_pick')ui('show','hallway_pick',{});else ui('openHub','back');});
+later(30,function(){
+if(to==='scenarios')ui('openScenarios','back');
+else if(to==='hallway_pick')ui('show','hallway_pick',{});
+else if(to==='tournaments')ui('openTournaments','back');
+else if(to==='title')ui('hideAll');
+else if(to==='short_games')ui('show','short_games',{});
+else if(to==='challenges')ui('show','challenges',{});
+else if(was&&was.id==='worldcup')ui('openTournaments','back');
+else ui('openHub','back');
+});
 }
 
 function fromPro(run){return!!(run&&run.opts&&run.opts.from==='pro');}
@@ -2715,7 +2725,14 @@ if(RUN!==run)return;
 var wc=run.data.wc,m=MD.cup.next(wc);
 run.data.m=m;
 if(!m){FLOWS.worldcup.end(run);return;}
-ui('show','cup_hub',{view:MD.cup.view(wc),next:m,play:function(){FLOWS.worldcup.play(run);}});
+var vw=MD.cup.view(wc);
+if(vw){vw.squadPool=Array.isArray(wc.squadPool)?wc.squadPool.slice():null;vw.matchXI=wc.matchXI||null;vw.hasLive=!!(wc.liveMatch&&wc.liveMatch.fm&&wc.liveMatch.key===cupLiveKey(wc,m));}
+ui('show','cup_hub',{view:vw,next:m,play:function(xiObj){
+if(xiObj&&Array.isArray(xiObj.xi)&&xiObj.xi.length===11){wc.matchXI=xiObj;try{MD.cup.save(wc);}catch(eXI){}}
+FLOWS.worldcup.play(run);
+},savePool:function(poolNames){
+if(Array.isArray(poolNames)&&poolNames.length>=11){wc.squadPool=poolNames.slice(0,22);try{MD.cup.save(wc);}catch(eP){}}
+}});
 if(autoplay())later(600,function(){if(RUN===run&&run.data.m===m)FLOWS.worldcup.play(run);});
 },
 play:function(run){
@@ -2731,6 +2748,18 @@ if(FM&&typeof FM.create==='function'&&SC&&typeof SC.fmTeam==='function'&&Gm&&typ
 var seed=(mc.seed>>>0)||1,teamLv=wc.league?'franchise':'international';
 var A=null,B=null;
 try{A=SC.fmTeam(mySide,teamLv,seed);B=SC.fmTeam(oppSide,teamLv,(seed^0xB0B)>>>0);}catch(eT){A=B=null;}
+if(A&&wc.matchXI&&Array.isArray(wc.matchXI.xi)&&wc.matchXI.xi.length===11&&TC.SquadXI&&typeof TC.SquadXI.applyCustomXI==='function'){
+try{
+var baseA=TC.SquadXI.rawTeam?TC.SquadXI.rawTeam(mySide):A;
+var customA=TC.SquadXI.applyCustomXI(mySide,baseA||A,wc.matchXI);
+if(customA&&Array.isArray(customA.players)&&customA.players.length>=11){
+var rA=customA;
+A=Object.assign({},A,{players:rA.players.slice(0,11).map(function(p,i){
+return Object.assign({},p,{id:p.id||(A.id+'-'+(i+1)),ratings:p.ratings||(A.players[i]&&A.players[i].ratings)});
+}),keeper:rA.keeper,captain:rA.captain,_customXI:true});
+}
+}catch(eMX){}
+}
 if(A&&B&&A.id!==B.id){
 var cond=null;
 try{if(TC.Conditions&&typeof TC.Conditions.make==='function')cond=TC.Conditions.make({seed:seed,venue:m.venue});}catch(eC){cond=null;}

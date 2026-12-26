@@ -651,8 +651,28 @@ this._solveBatting(true);
 
 
 
+var CAM_MODES=['classic','tv','pro_low','wide','bowler_close','side_on'];
+var CAM_EXTRA={
+pro_low:{
+portrait:{pos:[-0.08,1.58,13.1],target:[0.05,0.48,2.0],fov:46},
+landscape:{pos:[0.22,1.62,13.6],target:[0.0,0.48,2.5],fov:36}
+},
+wide:{
+portrait:{pos:[-0.1,4.6,21.0],target:[0.0,0.2,2.5],fov:48},
+landscape:{pos:[0.4,5.0,22.2],target:[0.0,0.3,2.0],fov:38}
+},
+bowler_close:{
+portrait:{pos:[0.72,4.4,-24.5],target:[0.15,0.65,6.8],fov:21},
+landscape:{pos:[0.72,4.8,-27.5],target:[0.08,0.72,7.2],fov:15}
+},
+side_on:{
+portrait:{pos:[23.5,3.8,1.6],target:[0.0,0.85,1.2],fov:44},
+landscape:{pos:[25.5,3.6,1.4],target:[0.0,0.85,1.0],fov:34}
+}
+};
+Director.CAM_MODES=CAM_MODES.slice();
 Director.prototype.setStyle=function(style,o){
-var s=style==='tv'?'tv':'classic';
+var s=CAM_MODES.indexOf(style)>=0?style:'classic';
 this._simple= !!(o&&o.simple);
 if(s===this._style)return s;
 this._style=s;
@@ -661,14 +681,29 @@ if(!this._held&&(this.mode==='batting'||this.mode==='bowling'))this.setMode(this
 return s;
 };
 Director.prototype.style=function(){return this._style;};
+Director.prototype.isBowlerEnd=function(){return this._style==='tv'||this._style==='bowler_close';};
 
-Director.prototype._batF=function(){return this._style==='tv'?this._bc&&this._bc.end:this._frame.batting;};
+Director.prototype._batF=function(){
+if(this._style==='tv')return this._bc&&this._bc.end;
+if(CAM_EXTRA[this._style]){
+var k=aspectMix(this.aspect);
+return mixPair(CAM_EXTRA[this._style],k);
+}
+return this._frame.batting;
+};
 
 Director.prototype._batEye=function(F){
-if(this._style!=='tv')return F.pos;
+if(this._style==='tv'||this._style==='bowler_close'){
 var e=this._eyeTmp,hr=this._hand*this._rel;
 e[0]=hr*F.pos[0];e[1]=F.pos[1];e[2]=F.pos[2];
 return e;
+}
+if(this._style==='side_on'){
+var s=this._eyeTmp;
+s[0]=(this._hand<0?-1:1)*F.pos[0];s[1]=F.pos[1];s[2]=F.pos[2];
+return s;
+}
+return F.pos;
 };
 
 
@@ -709,10 +744,18 @@ Director.prototype._angleFrom=function(x,z){return U.rad2deg(Math.atan2(x-this._
 Director.prototype._solveBatting=function(snap){
 var F=this._batF();
 if(!F)return;
-var E=this._batEye(F),P=[E[0],E[1],E[2]],T=F.target,a=this.aspect,B=this._style==='tv'?TV_PROTECT:BAT_PROTECT,o=this._pp;
+var isBowlEnd=this._style==='tv'||this._style==='bowler_close';
+var isFree=(this._style==='side_on'||this._style==='wide'||this._style==='pro_low');
+var E=this._batEye(F),P=[E[0],E[1],E[2]],T=F.target,a=this.aspect,B=isBowlEnd?TV_PROTECT:BAT_PROTECT,o=this._pp;
 var dx=T[0]-P[0],dy=T[1]-P[1],dz=T[2]-P[2];
 var dist=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
 var yaw=Math.atan2(dx,dz),pitch0=Math.asin(U.clamp(dy/dist,-1,1));
+if(isFree){
+this._batGoal={yaw:yaw,pitch:pitch0,dist:dist,fov:F.fov,pitch0:pitch0,fov0:F.fov,pos:P,
+lowest:0.5,highest:0.5,botLim:1,topLim:0};
+if(snap|| !this._bat)this._bat={pitch:pitch0,fov:F.fov};
+return;
+}
 var botLim=1-this._safe.bottom-B.marginBottom,topLim=this._safe.top+B.marginTop;
 var i,k;
 

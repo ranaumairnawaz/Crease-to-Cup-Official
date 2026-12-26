@@ -785,6 +785,9 @@ var RKEYS=['timing','power','placement','vsPace','vsSpin','temperament','accurac
 function fmTeam(id,level,seed){
 var t=teamOf(id);
 if(!t)return null;
+if(TC.SquadXI&&typeof TC.SquadXI.applyTeam==='function'){
+try{var applied=TC.SquadXI.applyTeam(id,t);if(applied&&Array.isArray(applied.players)&&applied.players.length>=11)t=applied;}catch(eXI){}
+}
 var rng=rngOf((hash('fm:'+t.id)^seed)>>>0),base=LEVEL_BASE[level]||LEVEL_BASE.franchise;
 var players=t.players.slice(0,11).map(function(p,i){
 var role=p.bowl==='fast'?'pace':p.bowl==='medium'?(i<7?'allrounder_pace':'pace'):p.bowl==='spin'?(i<6?'allrounder_spin':'spin'):'batter';

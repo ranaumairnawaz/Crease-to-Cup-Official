@@ -435,6 +435,45 @@ out._customXI=true;
 return out;
 }
 
+function applyCustomXI(teamOrId,baseOverride,xiObj){
+var base=baseOverride||rawTeam(teamOrId);
+if(!base||!Array.isArray(base.players)||base.players.length<11||!xiObj||!Array.isArray(xiObj.xi)||xiObj.xi.length<11)return base;
+var pool=buildPool(teamOrId,base);
+var byName={};
+pool.forEach(function(p){byName[normName(p.name)]=p;});
+var picked=[],used={};
+xiObj.xi.forEach(function(nm){
+var key=normName(nm);
+if(byName[key]&&!used[key]&&picked.length<11){used[key]=true;picked.push(clone(byName[key]));}
+});
+for(var i=0;i<pool.length&&picked.length<11;i++){
+var pn=normName(pool[i].name);
+if(!used[pn]){used[pn]=true;picked.push(clone(pool[i]));}
+}
+if(picked.length<11)return base;
+var capIdx=0,wkIdx=-1;
+var capKey=normName(xiObj.captain),wkKey=normName(xiObj.keeper);
+picked.forEach(function(p,idx){
+p.captain=false;p.keeper=false;
+var pn=normName(p.name);
+if(pn===capKey)capIdx=idx;
+if(pn===wkKey)wkIdx=idx;
+});
+if(wkIdx<0){
+for(var w=0;w<picked.length;w++)if(picked[w].role==='keeper'){wkIdx=w;break;}
+if(wkIdx<0)wkIdx=Math.min(4,picked.length-1);
+}
+picked[capIdx].captain=true;
+picked[wkIdx].keeper=true;
+var out={};
+Object.keys(base).forEach(function(k){out[k]=base[k];});
+out.players=picked;
+out.captain=capIdx;
+out.keeper=wkIdx;
+out._customXI=true;
+return out;
+}
+
 function autoBestXI(pool){
 if(!Array.isArray(pool)||!pool.length)return{xi:[],captain:'',keeper:''};
 var scoreOf=function(p){
@@ -529,25 +568,35 @@ function sfx(name){try{if(TC.Audio&&typeof TC.Audio.play==='function'&&(!TC.Audi
 /* ==================== OVERLAY HOST ==================== */
 var ACTIVE_OVERLAY=null;
 var ACTIVE_KEY=null;
-function closeOverlay(){
+function closeOverlay(immediate){
 if(ACTIVE_KEY){
 try{document.removeEventListener('keydown',ACTIVE_KEY,true);}catch(e){}
 ACTIVE_KEY=null;
 }
-if(ACTIVE_OVERLAY&&ACTIVE_OVERLAY.parentNode){
-ACTIVE_OVERLAY.parentNode.removeChild(ACTIVE_OVERLAY);
-}
+var old=ACTIVE_OVERLAY;
 ACTIVE_OVERLAY=null;
+if(!old||!old.parentNode)return;
+if(immediate){
+old.parentNode.removeChild(old);
+return;
+}
+old.classList.remove('is-in');
+old.classList.add('is-leaving');
+window.setTimeout(function(){
+if(old.parentNode)old.parentNode.removeChild(old);
+},220);
 }
 function mountOverlay(node){
-closeOverlay();
+closeOverlay(true);
 var wrap=h('div','rcxi-wrap',{role:'dialog','aria-modal':'true'});
 var scrim=h('div','rcxi-scrim');
-scrim.addEventListener('click',closeOverlay);
+scrim.addEventListener('click',function(){closeOverlay(false);});
 wrap.appendChild(scrim);
 wrap.appendChild(node);
 var host=document.getElementById('ui-root')||document.body;
 host.appendChild(wrap);
+void wrap.offsetWidth;
+wrap.classList.add('is-in');
 ACTIVE_OVERLAY=wrap;
 ACTIVE_KEY=function(ev){
 if(ev&&ev.key==='Escape'){
@@ -1378,10 +1427,206 @@ renderHub();
 mountOverlay(card);
 }
 
+/* Tournament Squad Pool Editor (select 15-18 player pool for a tournament) */
+function openPoolEditor(opts){
+opts=opts||{};
+var tid=opts.teamId;
+var base=rawTeam(tid);
+if(!base){toast('Squad unavailable for this team.');return;}
+var minP=Math.max(11,opts.min||15);
+var maxP=Math.max(minP,opts.max||18);
+var fullPool=buildPool(tid,base);
+if(fullPool.length<11){toast('Not enough players in team pool.');return;}
+var maxAllowed=Math.min(maxP,fullPool.length);
+var minAllowed=Math.min(minP,maxAllowed);
+var chosen={};
+var initList=Array.isArray(opts.selected)&&opts.selected.length>=11
+?opts.selected
+:fullPool.slice(0,Math.min(16,maxAllowed)).map(function(p){return p.name;});
+initList.forEach(function(nm){chosen[normName(nm)]=true;});
+function chosenArr(){
+return fullPool.filter(function(p){return chosen[normName(p.name)];}).map(function(p){return normName(p.name);});
+}
+var roleFilter='ALL';
+var searchQ='';
+var card=h('div','rcxi-modal rcxi-modal--pool');
+
+function renderPool(){
+card.innerHTML='';
+var sel=chosenArr();
+var xBtn=h('button','rcxi-close',{type:'button','aria-label':'Close'},'\u2715');
+xBtn.addEventListener('click',function(){sfx('ui_back');closeOverlay();});
+var head=h('header','rcxi-head',null,[
+h('div','rcxi-head-l',null,[
+teamBadgeEl(tid,34),
+h('div','rcxi-title-blk',null,[
+h('span','rcxi-kicker',{text:'TOURNAMENT SQUAD POOL'}),
+h('h2','rcxi-title',{text:upper(opts.label||base.name||tid)})
+])
+]),
+h('div','rcxi-head-r',null,[
+h('span','rcxi-pool-count num',{text:sel.length+' / '+maxAllowed+' SELECTED'}),
+xBtn
+])
+]);
+
+var fWrap=h('div','rc-sq-filters');
+['ALL','BAT','WK','AR','BOWL'].forEach(function(f){
+var fb=h('button','rc-sq-fbtn'+(roleFilter===f?' is-on':''),{type:'button'},f);
+fb.addEventListener('click',function(){roleFilter=f;sfx('ui_tap');renderPool();});
+fWrap.appendChild(fb);
+});
+var sIn=h('input','rc-sq-search',{type:'search',value:searchQ,placeholder:'Search player\u2026',autocomplete:'off'});
+var autoBtn=h('button','rc-f11-util',{type:'button'},'AUTO '+Math.min(16,maxAllowed));
+autoBtn.addEventListener('click',function(){
+chosen={};
+var best=autoBestXI(fullPool);
+best.xi.forEach(function(nm){chosen[nm]=true;});
+fullPool.forEach(function(p){
+var nm=normName(p.name);
+if(chosenArr().length<Math.min(16,maxAllowed)&&!chosen[nm])chosen[nm]=true;
+});
+sfx('ui_tap');renderPool();
+});
+var bar=h('div','rc-sq-lhead rcxi-pool-bar',null,[fWrap,sIn,autoBtn]);
+
+var listEl=h('div','rcxi-pool-grid');
+var paintList=function(){
+listEl.innerHTML='';
+var q=normName(searchQ);
+fullPool.forEach(function(p){
+var nm=normName(p.name),isWk=!!(p.keeper||p.role==='keeper');
+var rc=roleCode(p,isWk);
+if(roleFilter!=='ALL'&&rc!==roleFilter)return;
+if(q&&normName(p.name).indexOf(q)<0)return;
+var on=!!chosen[nm];
+var row=h('button','rcxi-pitem'+(on?' is-on':''),{type:'button'},[
+h('span','rcxi-pcheck',{text:on?'\u2713':'+'}),
+roleIconEl(rc),
+h('span','rcxi-pinfo',null,[
+h('b',null,{text:upper(p.name)}),
+h('small',null,{text:roleLabel(p,isWk)+' \u00b7 BAT '+batScore(p)+' \u00b7 BWL '+(bowlScore(p)>32?bowlScore(p):'-')})
+]),
+h('span','rcxi-prate num',{text:String(Math.round((batScore(p)+bowlScore(p)*0.5)/1.5))})
+]);
+row.addEventListener('click',function(){
+if(chosen[nm]){
+if(chosenArr().length<=minAllowed){toast('Minimum '+minAllowed+' players required in pool');return;}
+delete chosen[nm];
+}else{
+if(chosenArr().length>=maxAllowed){toast('Maximum '+maxAllowed+' players in tournament squad');return;}
+chosen[nm]=true;
+}
+sfx('ui_tap');renderPool();
+});
+listEl.appendChild(row);
+});
+};
+sIn.addEventListener('input',function(ev){searchQ=ev.target.value;paintList();});
+paintList();
+
+var saveBtn=h('button','rcxi-savebtn',{type:'button',disabled:sel.length<minAllowed},'SAVE SQUAD ('+sel.length+')');
+saveBtn.addEventListener('click',function(){
+var finalPool=chosenArr();
+if(finalPool.length<minAllowed){toast('Pick at least '+minAllowed+' players');return;}
+sfx('ui_confirm');
+closeOverlay();
+if(typeof opts.onSave==='function')opts.onSave(finalPool);
+});
+var cancelBtn=h('button','rcxi-cancelbtn',{type:'button'},'CANCEL');
+cancelBtn.addEventListener('click',function(){sfx('ui_back');closeOverlay();});
+var foot=h('footer','rcxi-foot',null,[
+h('span','rcxi-foot-note',{text:'Select '+minAllowed+'\u2013'+maxAllowed+' players. Pick your Playing XI before every match.'}),
+h('div','rcxi-foot-acts',null,[cancelBtn,saveBtn])
+]);
+card.appendChild(head);
+card.appendChild(bar);
+card.appendChild(h('div','rcxi-pool-scroll',null,[listEl]));
+card.appendChild(foot);
+}
+renderPool();
+mountOverlay(card);
+}
+
+/* Pre-Match Playing XI Picker (strictly from the tournament squad pool) */
+function openMatchXI(opts){
+opts=opts||{};
+var tid=opts.teamId;
+var base=rawTeam(tid);
+if(!base){if(typeof opts.onConfirm==='function')opts.onConfirm(null);return;}
+var allPool=buildPool(tid,base);
+var allowedMap=null;
+if(Array.isArray(opts.poolNames)&&opts.poolNames.length>=11){
+allowedMap={};
+opts.poolNames.forEach(function(nm){allowedMap[normName(nm)]=true;});
+}
+var matchPool=allowedMap?allPool.filter(function(p){return allowedMap[normName(p.name)];}):allPool.slice(0,18);
+if(matchPool.length<11)matchPool=allPool.slice(0,Math.max(11,Math.min(18,allPool.length)));
+var saved=opts.current&&Array.isArray(opts.current.xi)&&opts.current.xi.length===11?opts.current:getSaved(tid);
+var def=defaultState(matchPool,base);
+var st={
+id:tid,
+label:opts.label||base.name,
+base:base,
+name:base.name||tid,
+women:!!base.women||isFemaleTeamId(tid),
+pool:matchPool,
+xi:(saved?saved.xi:def.xi).map(normName),
+captain:normName(saved?saved.captain:def.captain),
+keeper:normName(saved?saved.keeper:def.keeper),
+drafted:[],
+dirty:false
+};
+var byNm={},seen={};
+matchPool.forEach(function(p){byNm[normName(p.name)]=p;});
+st.xi=st.xi.filter(function(nm){if(!nm||seen[nm]||!byNm[nm])return false;seen[nm]=true;return true;});
+for(var i=0;i<matchPool.length&&st.xi.length<11;i++){
+var pn=normName(matchPool[i].name);
+if(!seen[pn]){seen[pn]=true;st.xi.push(pn);}
+}
+if(st.xi.indexOf(st.captain)<0)st.captain=st.xi[0]||'';
+if(st.xi.indexOf(st.keeper)<0)st.keeper=st.xi[Math.min(4,st.xi.length-1)]||'';
+
+var card=h('div','rcxi-modal');
+var xBtn=h('button','rcxi-close',{type:'button','aria-label':'Close'},'\u2715');
+xBtn.addEventListener('click',function(){sfx('ui_back');closeOverlay();if(typeof opts.onCancel==='function')opts.onCancel();});
+var head=h('header','rcxi-head',null,[
+h('div','rcxi-head-l',null,[
+teamBadgeEl(tid,34),
+h('div','rcxi-title-blk',null,[
+h('span','rcxi-kicker',{text:opts.title||'PRE-MATCH PLAYING XI'}),
+h('h2','rcxi-title',{text:upper(opts.label||base.name||tid)+(opts.oppLabel?' vs '+upper(opts.oppLabel):'')})
+])
+]),
+xBtn
+]);
+var board=buildBoard({state:st,autoSave:false,onChange:function(){}});
+var startBtn=h('button','rcxi-savebtn',{type:'button'},opts.startLabel||'START MATCH');
+startBtn.addEventListener('click',function(){
+var xiData={xi:st.xi.slice(0,11),captain:st.captain,keeper:st.keeper};
+// Also persist globally so any fallback reads stay consistent
+saveSelection(tid,xiData);
+sfx('ui_confirm');
+closeOverlay();
+if(typeof opts.onConfirm==='function')opts.onConfirm(xiData);
+});
+var backBtn=h('button','rcxi-cancelbtn',{type:'button'},'CANCEL');
+backBtn.addEventListener('click',function(){sfx('ui_back');closeOverlay();if(typeof opts.onCancel==='function')opts.onCancel();});
+var foot=h('footer','rcxi-foot',null,[
+h('span','rcxi-foot-note',{text:'Picking 11 from your '+matchPool.length+'-player tournament squad pool.'}),
+h('div','rcxi-foot-acts',null,[backBtn,startBtn])
+]);
+card.appendChild(head);
+card.appendChild(board);
+card.appendChild(foot);
+mountOverlay(card);
+}
+
 TC.SquadXI={
 KEY:KEY,
 buildPool:buildPool,
 applyTeam:applyTeam,
+applyCustomXI:applyCustomXI,
 isCustom:isCustom,
 resetTeam:resetTeam,
 getSaved:getSaved,
@@ -1392,6 +1637,8 @@ rawTeam:rawTeam,
 normName:normName,
 normKey:normKey,
 openEditor:openEditor,
+openPoolEditor:openPoolEditor,
+openMatchXI:openMatchXI,
 buildBoard:buildBoard,
 openHub:openHub,
 close:closeOverlay,

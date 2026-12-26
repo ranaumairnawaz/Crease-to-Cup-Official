@@ -418,7 +418,7 @@ var teamPills=[];
 d.innings.forEach(function(J,k){
 var on=k===S.inn;
 var tp=h('button','rc-sc-tp'+(on?' is-on':''),{type:'button'},[
-h('span',{text:upper(J.team.short+(innCount>2?' '+sideNo(d,k):''))}),
+h('span',null,{text:upper(J.team.short+(innCount>2?' '+sideNo(d,k):''))}),
 h('small','num',{text:J.total.runs+'-'+J.total.wickets})
 ]);
 press(tp,function(){S.inn=k;paint();});
@@ -427,8 +427,8 @@ teamPills.push(tp);
 // If only 1 innings started, still show the opposing team pill so user sees both sides
 if(innCount===1&&d.bowlTeam){
 var oppBtn=h('button','rc-sc-tp is-wait',{type:'button',disabled:true},[
-h('span',{text:upper(d.bowlTeam.short||d.bowlTeam.name)}),
-h('small',{text:'YET TO BAT'})
+h('span',null,{text:upper(d.bowlTeam.short||d.bowlTeam.name)}),
+h('small',null,{text:'YET TO BAT'})
 ]);
 teamPills.push(oppBtn);
 }
@@ -439,7 +439,7 @@ h('div','rc-sc-hl',null,[
 h('span','rc-sc-tname',{text:upper(I.team.name||I.team.short)}),
 h('div','rc-sc-teams',null,teamPills)
 ]),
-h('div','rc-sc-badge',null,[scEmblem(I.team,42)])
+h('div','rc-sc-badge',null,[scEmblem(I.team,32)])
 ]));
 
 var batTab=h('button','rc-sc-tab rc-sc-tab--bat'+(isBat?' is-on':''),{type:'button',text:'BATTING SCORECARD'});

@@ -39,7 +39,7 @@ var MU=TC.ModesUI={};
 var U=TC.Util||{},C=TC.Config||{};
 function M(){return TC.Modes||null;}
 var S={inited:false,root:null,layer:null,screens:null,hudEl:null,coachEl:null,toastEl:null,boEl:null,screen:null,data:null,el:null,
-toastT:0,confirm:null};
+toastT:0,confirm:null,tournFrom:'title',cupFrom:'tournaments'};
 
 
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
@@ -397,9 +397,15 @@ if(S.confirm){if(!S.confirm.__modal)closeConfirm();return true;}
 var s=S.screen,d=S.data||{};
 sfx('ui_back');
 if(!s)return false;
-if(s==='hub'||s==='tournaments'){hideAll();try{TC.Game.quitToMenu();}catch(e){}return true;}
+if(s==='hub'){hideAll();try{TC.Game.quitToMenu();}catch(e){}return true;}
+if(s==='tournaments'){
+if(S.tournFrom==='hub'){goHub();return true;}
+hideAll();try{TC.Game.quitToMenu();}catch(e){}return true;
+}
+if(s==='short_games'||s==='challenges'){goHub();return true;}
 if(s==='setup'){
 if(d&&d.id==='worldcup'){S.navDir='back';show('tournaments',{});return true;}
+if(d&&(d.id==='superover'||d.id==='lastover'||d.id==='bowlout'||d.id==='sixsmash')){S.navDir='back';show('short_games',{});return true;}
 goHub();return true;
 }
 if(s==='qm_break'&&typeof d.centre==='function'){d.centre();return true;}
@@ -408,21 +414,22 @@ if(s==='intro'){
 if(d.pro){var mp=M();if(mp&&mp.cancelDrill)mp.cancelDrill();return true;}
 if(d.codeText){S.navDir='back';show('code',{text:d.codeText});return true;}
 if(typeof d.tieBack==='function'){d.tieBack();return true;}
-if(d.dsm){goHub();return true;}
+if(d.dsm){S.navDir='back';show('challenges',{tab:'challenges'});return true;}
+if(d.mode==='superover'||d.mode==='lastover'||d.mode==='bowlout'||d.mode==='sixsmash'){S.navDir='back';show('setup',{id:d.mode});return true;}
 if(d.mode){S.navDir='back';show('setup',{id:d.mode});}else goHub();
 return true;
 }
 if(s==='code'){goHub();return true;}
-if(s==='cup_hub'){var m=M();if(m)m.menu();return true;}
+if(s==='cup_hub'){var m=M();if(m)m.menu(S.cupFrom||'tournaments');return true;}
 if(s==='cup_past'){S.navDir='back';show('setup',{id:'worldcup'});return true;}
 if(s==='pass'||s==='planner'||s==='reveal'){askQuit();return true;}
 
 
-if(s==='scn_library'){goHub();return true;}
+if(s==='scn_library'){S.navDir='back';show('challenges',{tab:'scenarios'});return true;}
 
 if(s==='scn_intro'&&d.career){var mc=M();if(mc)mc.menu();return true;}
-if(s==='scn_intro'){S.navDir='back';if(d.code)show('code',{text:d.code.code});else if(d.daily)goHub();else show('scn_library',{});return true;}
-if(s==='scn_result'){var ms=M();if(ms)ms.menu(d.home?undefined:'scenarios');return true;}
+if(s==='scn_intro'){S.navDir='back';if(d.code)show('code',{text:d.code.code});else if(d.daily)show('challenges',{tab:'challenges'});else show('scn_library',{});return true;}
+if(s==='scn_result'){var ms=M();if(ms)ms.menu(d.home?'challenges':'scenarios');return true;}
 if(s==='practise_result'&&typeof d.back==='function'){d.back();return true;}
 if(s==='pnp_result'){var mp2=M();if(mp2){if(mp2.pnpGate)mp2.pnpGate(function(){mp2.menu();});else mp2.menu();}return true;}
 var mm=M();if(mm)mm.menu();
@@ -480,6 +487,8 @@ if(n)later(function(){MU.toast(n);},400);
 MU.openTournaments=function(from){
 init();
 try{if(TC.UI&&TC.UI.showScreen)TC.UI.showScreen('none');}catch(e){}
+if(from==='hub'||from==='title')S.tournFrom=from;
+S.cupFrom=S.tournFrom==='hub'?'hub':'title';
 S.navDir=from==='back'?'back':'fwd';
 show('tournaments',{});
 };
@@ -1108,7 +1117,7 @@ h('div','rc-brand',null,[h('span','rc-brand-a',{text:'CREASE '}),h('span','rc-br
 ]);
 var banner=h('div','rc-skew-banner',null,[
 h('h2','rc-skew-title',{text:'TOURNAMENTS'}),
-cup?tap(h('button','rc-resume-pill',{type:'button'},[h('span',null,{text:'RESUME: '+upper(cup.name)})]),function(){m.cupResume();}):null
+cup?tap(h('button','rc-resume-pill',{type:'button'},[h('span',null,{text:'RESUME: '+upper(cup.name)})]),function(){S.cupFrom='tournaments';m.cupResume();}):null
 ]);
 var track=h('div','rc-tourn-bento');
 tournDefs().forEach(function(c){
@@ -1119,6 +1128,7 @@ c.live?h('span','rc-tcard-fmt',{text:c.k}):h('span','rc-tcard-up',{text:'UPCOMIN
 h('span','rc-tcard-sub',{text:c.live?c.fmt:'COMING SOON'})
 ]),function(){
 if(!c.live||!c.st){MU.toast(c.t+' is upcoming.');return;}
+S.cupFrom='tournaments';
 show('setup',{id:'worldcup',st:Object.assign({},m.setup('worldcup'),c.st)});
 });
 track.appendChild(card);
@@ -1195,123 +1205,241 @@ foot
 ]);
 };
 BUILDERS.hub=function(){
-var m=M(),body=[],Cm=TC.Calm;
+var m=M(),cup=m.cupInProgress();
+var tmCount=0;
+try{tmCount=TC.TourMaker&&typeof TC.TourMaker.list==='function'?TC.TourMaker.list().length:0;}catch(e){}
+var ctCount=0;
+try{ctCount=TC.CustomTour&&typeof TC.CustomTour.list==='function'?TC.CustomTour.list().length:0;}catch(e){}
+var scnStarsCount=0,scnMax=0;
+try{if(TC.Scenarios){scnStarsCount=TC.Scenarios.totalStars();scnMax=TC.Scenarios.maxStars();}}catch(e){}
 
+var topBar=h('header','rc-top rc-top--sub',null,[
+h('div','rc-top-left',null,[
+tap(h('button','rc-back-pill',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'BACK'})]),function(){MU.back();},'ui_back'),
+h('div','rc-brand',null,[h('span','rc-brand-a',{text:'CREASE '}),h('span','rc-brand-b',{text:'TO CAP'})])
+]),
+cup?tap(h('button','rc-resume-pill',{type:'button'},[h('span',null,{text:'RESUME: '+upper(cup.name)})]),function(){S.cupFrom='hub';m.cupResume();}):null
+]);
 
+var banner=h('div','rc-skew-banner',null,[
+h('h2','rc-skew-title',{text:'ALL MODES'})
+]);
 
-var calm= !!(Cm&&typeof Cm.playFold==='function'&&Cm.playFold()),one= !!(Cm&&typeof Cm.oneNew==='function'&&Cm.oneNew());
-body.push(tournHubSection());
-var quick=quickTile();
+function catCard(opts){
+var imgEl=h('img','rc-am-bg',{src:opts.img,alt:'',loading:'eager',decoding:'async'});
+var card=tap(h('button','rc-am-card rc-am-card--'+opts.cls,{type:'button','aria-label':opts.title+'. '+opts.sub},[
+imgEl,
+h('span','rc-am-scrim',{'aria-hidden':'true'}),
+h('span','rc-am-top',null,[
+h('span','rc-am-k',{text:opts.kicker}),
+opts.badge?h('span','rc-am-badge',{text:opts.badge}):null
+]),
+h('span','rc-am-bot',null,[
+h('span','rc-am-ic',null,svg(opts.icon)),
+h('span','rc-am-t',{text:opts.title}),
+h('span','rc-am-sub',{text:opts.sub})
+])
+]),opts.go);
+return card;
+}
 
+var grid=h('div','rc-am-grid',null,[
+catCard({
+cls:'tourn',
+kicker:'CHAMPIONSHIPS',
+badge:ctCount?ctCount+' CUSTOM':null,
+icon:'trophy',
+title:'TOURNAMENTS',
+sub:'World Cups, 2026 leagues & custom cups with full scorecards & Top 5 stats',
+img:'/src/assets/images/rc_trophy_hero_1797706932179.jpg',
+go:function(){MU.openTournaments('hub');}
+}),
+catCard({
+cls:'tourmaker',
+kicker:'BILATERAL SERIES',
+badge:tmCount?tmCount+' SAVED':'NEW',
+icon:'chase',
+title:'TOUR MAKER',
+sub:'Mix T20, ODI & Test matches in one full tour schedule before you play',
+img:'/src/assets/images/rc_stadium_backdrop_1797706930744.jpg',
+go:function(){
+if(TC.TourMakerUI&&typeof TC.TourMakerUI.open==='function'){TC.TourMakerUI.open({onBack:function(){show('hub',{});}});return;}
+MU.toast('Tour Maker unavailable.');
+}
+}),
+catCard({
+cls:'short',
+kicker:'7 QUICK GAMES',
+badge:null,
+icon:'six',
+title:'SHORT GAMES',
+sub:'Gully, Back Garden, The Hallway, Super Over, Last Over, Bowl Out & Six Smash',
+img:'/src/assets/images/bento_quick_play_1797631226256.jpg',
+go:function(){S.navDir='fwd';show('short_games',{});}
+}),
+catCard({
+cls:'challenges',
+kicker:'DAILY & LIBRARY',
+badge:scnMax?(scnStarsCount+'/'+scnMax+' \u2605'):null,
+icon:'star',
+title:'CHALLENGES & SCENARIOS',
+sub:'Daily Challenge, Daily Smash, Weekly Scenarios & Trophy Cabinet',
+img:'/src/assets/images/bento_daily_challenge_1797631226707.jpg',
+go:function(){S.navDir='fwd';show('challenges',{tab:'challenges'});}
+})
+]);
 
-var games=gamesEl();
-var last=m.lastSetup();
-if(last&&last.id==='qmatch'&&QPM()&&QPM().saved())last=null;
-if(quick)body.push(quick);
-
-var qmT=qmTile();
-if(qmT)body.push(qmT);
-if(last){
-var inf=m.info(last.id),ag=againWords(last);
-body.push(tap(h('button','md-again'+(ag.quick?' md-again--quick':''),{type:'button','aria-label':'Play '+(ag.quick?'the same Quick Match':last.name)+' again: '+ag.t+'. '+ag.l},[
-h('span','md-again-ic',null,svg(inf.icon)),
-h('span','md-again-txt',null,[h('span','md-again-k',{text:'PLAY AGAIN'}),h('span','md-again-t',{text:ag.t}),h('span','md-again-l'+(ag.quick||ag.wrap?' md-again-l--wrap':''),{text:glued(ag.l)})]),
-h('span','md-again-go',null,svg('play'))
-]),function(){
-if(last.id==='worldcup'){if(m.cupInProgress())m.cupResume();else show('setup',{id:'worldcup'});}
-else if(last.id==='pnp'&&m.pnpSaved&&m.pnpSaved())m.pnpResume();
-else if(last.id==='pnp'&&m.pnpTour&&m.pnpTour.current())m.pnpTourShow();
-else if(last.id==='pnp'&&Array.isArray(last.setup.players)&&last.setup.players.length>2)show('setup',{id:'pnp'});
-else m.start(last.id,last.setup,{direct:last.id==='quick'});
+var utilItems=[
+{lbl:'PRACTICE NETS',ic:'nets',go:function(){show('setup',{id:'nets'});}},
+{lbl:'PASS & PLAY',ic:'phone',go:function(){
+var saved=m.pnpSaved?m.pnpSaved():null,tour=!saved&&m.pnpTour?m.pnpTour.current():null;
+if(saved)m.pnpResume();else if(tour)m.pnpTourShow();else show('setup',{id:'pnp'});
+}},
+{lbl:'CUSTOM MATCH',ic:'sliders',go:function(){show('setup',{id:'custom'});}},
+{lbl:'ENTER A CODE',ic:'code',go:function(){show('code',{});}}
+];
+var strip=h('nav','rc-am-strip',{'aria-label':'More quick options'},utilItems.map(function(u){
+return tap(h('button','rc-am-pill',{type:'button'},[svg(u.ic),h('span',null,{text:u.lbl})]),u.go);
 }));
-}
 
-var tryEl=tryCard();
-var day=dailyTile(!one|| !tryEl);
+var main=h('div','rc-am-stage',null,[grid,strip]);
+return h('div','rc-full-screen rc-modes-screen',{role:'dialog','aria-label':'All Modes'},[
+h('div','rc-bg rc-bg--stadium',{'aria-hidden':'true'}),
+topBar,
+banner,
+main
+]);
+};
+
+BUILDERS.short_games=function(){
+var m=M();
+var hasGully=!!(TC.Gully&&typeof TC.Gully.hubRow==='function');
+var hasGarden=!!(TC.Garden&&typeof TC.Garden.hubRow==='function');
+var hasHallway=!!(TC.Hallway&&typeof TC.Hallway.hubRow==='function');
+
+var defs=[
+{id:'gully',name:'GULLY',tag:'STREET RULES',sub:'Six overs on the lane. One-tip out & tight walls.',icon:'bat',ok:hasGully||!!m.info('gully')},
+{id:'garden',name:'BACK GARDEN',tag:'12 BALLS',sub:'Today\'s garden targets. Clear the fence, mind the greenhouse.',icon:'fence',ok:hasGarden||!!m.info('garden')},
+{id:'hallway',name:'THE HALLWAY',tag:'5 HOMES',sub:'Twelve balls indoors. Pick your room and play tight.',icon:'door',ok:hasHallway||!!m.info('hallway')},
+{id:'superover',name:'SUPER OVER',tag:'1 OVER',sub:'Six balls each. High-pressure tie-breaker shootout.',icon:'superover',ok:!!m.info('superover')},
+{id:'lastover',name:'LAST OVER TO WIN',tag:'CLUTCH CHASE',sub:'Step in for the final over and pull off the win.',icon:'clock',ok:!!m.info('lastover')},
+{id:'bowlout',name:'BOWL THEM OUT',tag:'AIM & FIRE',sub:'Five deliveries at the stumps. Knock them over to win.',icon:'stumps',ok:!!m.info('bowlout')},
+{id:'sixsmash',name:'SIX SMASH',tag:'ARCADE',sub:'Maximums only. Stack multipliers for a top medal.',icon:'six',ok:!!m.info('sixsmash')}
+];
+
+var topBar=h('header','rc-top rc-top--sub',null,[
+h('div','rc-top-left',null,[
+tap(h('button','rc-back-pill',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'BACK'})]),function(){goHub();},'ui_back'),
+h('div','rc-brand',null,[h('span','rc-brand-a',{text:'CREASE '}),h('span','rc-brand-b',{text:'TO CAP'})])
+])
+]);
+var banner=h('div','rc-skew-banner',null,[h('h2','rc-skew-title',{text:'SHORT GAMES'})]);
+
+var grid=h('div','rc-sg-grid');
+defs.forEach(function(g){
+var rec=m.info(g.id)?keepNums(recLine(g.id)||''):'';
+var card=tap(h('button','rc-sg-card rc-sg-card--'+g.id+(g.ok?'':' is-off'),{type:'button','aria-label':g.name+'. '+g.sub},[
+h('span','rc-sg-top',null,[
+h('span','rc-sg-ic',null,svg(g.icon)),
+h('span','rc-sg-tag',{text:g.tag})
+]),
+h('b','rc-sg-t',{text:g.name}),
+h('span','rc-sg-sub',{text:g.sub}),
+h('span','rc-sg-foot',null,[
+rec?h('span','rc-sg-rec num',{text:rec}):h('span','rc-sg-play',{text:'PLAY NOW'}),
+svg('next','rc-sg-chev')
+])
+]),function(){
+if(!g.ok){MU.toast(g.name+' is not available right now.');return;}
+if(g.id==='gully'||g.id==='garden'||g.id==='hallway'){homeGo(g.id);return;}
+show('setup',{id:g.id});
+});
+grid.appendChild(card);
+});
+
+return h('div','rc-full-screen rc-modes-screen rc-sg-screen',{role:'dialog','aria-label':'Short Games'},[
+h('div','rc-bg rc-bg--stadium',{'aria-hidden':'true'}),
+topBar,
+banner,
+h('div','rc-am-stage',null,[grid])
+]);
+};
+
+BUILDERS.challenges=function(d){
+var activeTab=(d&&d.tab==='scenarios')?'scenarios':'challenges';
+var S0=SCN(),now=scnNow();
+
+var topBar=h('header','rc-top rc-top--sub',null,[
+h('div','rc-top-left',null,[
+tap(h('button','rc-back-pill',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'BACK'})]),function(){goHub();},'ui_back'),
+h('div','rc-brand',null,[h('span','rc-brand-a',{text:'CREASE '}),h('span','rc-brand-b',{text:'TO CAP'})])
+])
+]);
+var tabBar=h('div','rc-chs-tabs',{role:'tablist'});
+var bodyWrap=h('div','rc-chs-body');
+
+function paint(){
+tabBar.innerHTML='';
+bodyWrap.innerHTML='';
+[{id:'challenges',l:'DAILY & CHALLENGES'},{id:'scenarios',l:'SCENARIOS'}].forEach(function(t){
+var tb=tap(h('button','rc-chs-tab'+(activeTab===t.id?' is-on':''),{type:'button',role:'tab','aria-selected':activeTab===t.id?'true':'false'},t.l),function(){
+activeTab=t.id;paint();
+});
+tabBar.appendChild(tb);
+});
+
+if(activeTab==='challenges'){
+var day=dailyTile(true);
 var dsm=dsmTile();
-
-
-var dsmLater=dsm&&calm&& !doorOpen('dsmash',dsmPlayed())?dsm:null;
-var today=todayEl(day,dsmLater?null:dsm);
-if(today)body.push(today);
-
-
+var today=todayEl(day,dsm);
 var sea=null;
-try{sea=TC.SeasonsUI&&typeof TC.SeasonsUI.strip==='function'?TC.SeasonsUI.strip():null;}catch(eSe){warn(eSe);sea=null;}
-var seaLater=null;
-if(!sea&&calm){try{seaLater=TC.SeasonsUI&&typeof TC.SeasonsUI.strip==='function'?TC.SeasonsUI.strip({any:true}):null;}catch(eSl){seaLater=null;}}
-if(sea)body.push(sea);
-if(tryEl)body.push(tryEl);
-
-var scnSec=scnWeekSection(!one);
-var tiles=h('div','md-tiles');
-['sixsmash','superover','lastover','bowlout'].forEach(function(id){
-var inf=m.info(id);
-tiles.appendChild(tap(h('button','md-tile md-tile--'+id,{type:'button','aria-label':inf.name+'. '+inf.tag+' '+recLine(id)},[
-h('span','md-tile-ic',null,svg(inf.icon)),h('span','md-tile-t',{text:inf.name}),h('span','md-tile-tag',{text:marks(inf.tag)}),h('span','md-tile-rec num',{text:keepNums(recLine(id))})
-]),function(){show('setup',{id:id});}));
-});
-
-
-var partySec=section('QUICK MODES',[games,dsmLater,tiles,cabinetEl()].filter(Boolean),'md-sec--party');
-
-if(seaLater)(scnSec||partySec).appendChild(seaLater);
-var cup=m.cupInProgress(),st=m.store(),underWay= !!cup;
-var cupEl=tap(h('button','md-row md-row--cup',{type:'button'},[
-h('span','md-row-ic md-row-ic--cup',null,svg('trophy')),
-h('span','md-row-txt',null,[h('span','md-row-t',{text:'WORLD CUP'}),
-h('span','md-row-l',{text:cup?upper(cup.name)+' · '+upper(cup.nationName)+' · '+cup.stageLabel+' · WON '+cup.won+', LOST '+cup.lost:(st.cup.titles?st.cup.titles+(st.cup.titles===1?' TITLE':' TITLES')+' · ':'')+'Pick a nation. Groups, knockouts, a final.'})]),
-cup?h('span','md-row-badge',{text:'CONTINUE'}):svg('next','md-row-chev')
-]),function(){if(cup)m.cupResume();else show('setup',{id:'worldcup'});});
-var rows=[cupEl].concat(hubRows());
-var gully=TC.Gully&&typeof TC.Gully.hubRow==='function'?TC.Gully.hubRow({h:h,tap:tap,svg:svg}):null;
-if(gully)rows.push(gully);
-var garden=TC.Garden&&typeof TC.Garden.hubRow==='function'?TC.Garden.hubRow({h:h,tap:tap,svg:svg}):null;
-if(garden)rows.push(garden);
-var hallway=TC.Hallway&&typeof TC.Hallway.hubRow==='function'?TC.Hallway.hubRow({h:h,tap:tap,svg:svg}):null;
-if(hallway)rows.push(hallway);
-if(rows.some(function(r){return r.classList&&r.classList.contains('md-row--cont');}))underWay=true;
-
-['nets','pnp','custom'].forEach(function(id){
-var inf=m.info(id);
-
-
-var saved=id==='pnp'&&m.pnpSaved?m.pnpSaved():null,tour=id==='pnp'&& !saved&&m.pnpTour?m.pnpTour.current():null;
-if(saved||tour)underWay=true;
-rows.push(tap(h('button','md-row md-row--'+id+(saved||tour?' md-row--cont':''),{type:'button'},[h('span','md-row-ic',null,svg(inf.icon)),
-h('span','md-row-txt',null,[h('span','md-row-t',{text:inf.name}),h('span','md-row-l',{text:marks(saved?saved.line:tour?tour.label+' · '+tour.line:recLine(id)?recLine(id)+' · '+inf.tag:inf.tag)})]),
-saved||tour?h('span','md-row-badge',{text:'CONTINUE'}):svg('next','md-row-chev')]),
-function(){if(saved)m.pnpResume();else if(tour)m.pnpTourShow();else if(id==='quick')m.start('quick');else show('setup',{id:id});}));
-
-if(id==='pnp'&&m.code){
-rows.push(tap(h('button','md-row md-row--code',{type:'button'},[h('span','md-row-ic',null,svg('code')),
-h('span','md-row-txt',null,[h('span','md-row-t',{text:'ENTER A CODE'}),h('span','md-row-l',{text:'Type a friend\'s share code to beat their score.'})]),
-svg('next','md-row-chev')]),function(){show('code',{});}));
-}
-});
-
-var restSec=section('MATCHES, NETS AND FRIENDS',[h('div','md-rows',null,rows)],'md-sec--more');
-if(calm){
-
-
-var homeSec=homeGamesEl({gully: !!gully,garden: !!garden,hallway: !!hallway});
-if(homeSec)body.push(homeSec);
-
-
-
-
-
-body.push(foldEl('all','ALL WAYS TO PLAY',ALL_WAYS_LINE,[scnSec,partySec,restSec].filter(Boolean),underWay));
+try{sea=TC.SeasonsUI&&typeof TC.SeasonsUI.strip==='function'?TC.SeasonsUI.strip({any:true}):null;}catch(eSe){sea=null;}
+var cab=cabinetEl();
+var cStack=h('div','rc-chs-stack',null,[gamesEl(),today,sea,cab].filter(Boolean));
+if(!cStack.childNodes.length)cStack.appendChild(h('p','sec-note',{text:'Daily challenges will appear here shortly.'}));
+bodyWrap.appendChild(cStack);
 }else{
-
-if(scnSec)body.push(scnSec);
-body.push(partySec);
-body.push(foldEl('more','MORE WAYS TO PLAY',['WORLD CUP','SERIES'].concat(gully?['GULLY']:[],garden?['THE BACK GARDEN']:[],hallway?['THE HALLWAY']:[],['NETS','PASS & PLAY','CUSTOM']),[restSec],true));
+if(!S0){
+bodyWrap.appendChild(h('p','sec-note',{text:'Scenarios are not available yet.'}));
+return;
 }
-var hubEl=panel('PLAY NOW',function(){MU.back();},h('div','tx-stagger',null,body),null,{cls:'md-panel--hub'});
-hubEl.__mounted=function(){scnTimer(hubEl);};
-hubEl.__unmount=function(){scnTimerStop(hubEl);};
-return hubEl;
+var total=S0.totalStars(),ws=S0.weekStars(now);
+var hero=h('div','md-hero md-hero--scn',null,[
+h('p','md-hero-t',{text:total+' OF '+S0.maxStars()+' STARS'}),
+h('p','md-hero-l',{text:total>=S0.maxStars()?'Three stars in every scenario!':'All '+S0.LIBRARY.length+' open. Pick any moment to replay.'})
+]);
+var week=section('THIS WEEK · '+S0.weekLabel(now),[h('div','md-scn-rows',null,ws.ids.map(function(id){return scnRow(id,now);})),
+h('p','md-scn-cdline',null,[h('span',null,{text:nbStars(ws.stars+' OF '+ws.of+' \u2605')+' THIS WEEK\u00a0· '}),h('span','md-scn-cd num',{text:'NEW IN '+S0.countdown(S0.refreshIn(now))})])],'md-sec--scnweek');
+var inWeek={};ws.ids.forEach(function(id){inWeek[id]=true;});
+var order=S0.LIBRARY.map(function(s,i){return{id:s.id,i:i,u:s.unlock,b:S0.best(s.id)};}).filter(function(x){return!inWeek[x.id];});
+order.sort(function(a,b){return(a.b>=3)-(b.b>=3)||a.u-b.u||a.i-b.i;});
+var next=order.filter(function(x){return x.b<3;}).slice(0,4),nextIds={};
+next.forEach(function(x){nextIds[x.id]=true;});
+var rest=order.filter(function(x){return!nextIds[x.id];});
+var sStack=h('div','rc-chs-stack',null,[
+hero,
+week,
+next.length?section('NEXT UP',[h('div','md-scn-rows',null,next.map(function(x){return scnRow(x.id,now);}))],'md-sec--scntier md-sec--scnnext'):null,
+rest.length?section('EVERY SCENARIO',[h('div','md-scn-rows',null,rest.map(function(x){return scnRow(x.id,now);}))],'md-sec--scntier'):null
+].filter(Boolean));
+bodyWrap.appendChild(sStack);
+}
+}
+paint();
+
+var banner=h('div','rc-skew-banner rc-chs-banner',null,[
+h('h2','rc-skew-title',{text:'CHALLENGES & SCENARIOS'}),
+tabBar
+]);
+var el=h('div','rc-full-screen rc-modes-screen rc-chs-screen',{role:'dialog','aria-label':'Challenges and Scenarios'},[
+h('div','rc-bg rc-bg--stadium',{'aria-hidden':'true'}),
+topBar,
+banner,
+h('div','rc-am-stage rc-chs-stage',null,[bodyWrap])
+]);
+el.__mounted=function(){scnTimer(el);};
+el.__unmount=function(){scnTimerStop(el);};
+return el;
 };
 
 
@@ -1631,7 +1759,7 @@ next.length?section('NEXT UP',[h('div','md-scn-rows',null,next.map(function(x){r
 rest.length?section('EVERY SCENARIO',[h('div','md-scn-rows',null,rest.map(function(x){return scnRow(x.id,now);}))],'md-sec--scntier'):null
 ].filter(Boolean);
 var libNote=anyFirst(S0.LIBRARY.map(function(x){return x.id;}))?tryNoteEl():null;
-var el=panel('SCENARIOS',goHub,h('div','tx-stagger',null,[gamesEl(),hero,libNote,week].concat(secs)),null,{eyebrow:'PLAY NOW',cls:'md-panel--scn'});
+var el=panel('SCENARIOS',function(){S.navDir='back';show('challenges',{tab:'scenarios'});},h('div','tx-stagger',null,[gamesEl(),hero,libNote,week].concat(secs)),null,{eyebrow:'CHALLENGES & SCENARIOS',cls:'md-panel--scn'});
 el.__mounted=function(){scnTimer(el);};
 el.__unmount=function(){scnTimerStop(el);};
 return el;
@@ -2016,9 +2144,18 @@ return fmtKey()==='HUNDRED'&&st.overs===17?'100 BALLS':st.overs+' OVERS';
 }
 function pickedName(){return upper(m.nationName(st.nation)||st.nation||'');}
 function openXI(){
-if(!TC.SquadXI||typeof TC.SquadXI.openEditor!=='function')return;
+if(!TC.SquadXI)return;
 var tid=st.women&&!isLg?st.nation+'-W':st.nation;
+if(typeof TC.SquadXI.openPoolEditor==='function'){
+TC.SquadXI.openPoolEditor({teamId:tid,label:pickedName(),min:15,max:18,selected:st.squadPool||null,onSave:function(poolNames){
+st.squadPool=poolNames;
+render();
+}});
+return;
+}
+if(typeof TC.SquadXI.openEditor==='function'){
 TC.SquadXI.openEditor({teamId:tid,label:pickedName(),onSave:function(){render();}});
+}
 }
 function startCup(){
 if(isLg){
@@ -2115,7 +2252,7 @@ h('b','rc-ts-picked-v',{text:pickedName()})
 ])
 ]),
 h('div','rc-ts-picked-r',null,[
-tap(h('button','rc-ts-xibtn',{type:'button'},[svg('sliders'),h('span',null,{text:'SQUAD XI'})]),openXI)
+tap(h('button','rc-ts-xibtn',{type:'button'},[svg('sliders'),h('span',null,{text:Array.isArray(st.squadPool)&&st.squadPool.length>=11?'SQUAD ('+st.squadPool.length+')':'SQUAD POOL'})]),openXI)
 ])
 ]);
 
@@ -4012,17 +4149,44 @@ var v=d.view,nx=d.next,m=M();
 var myAbbr=v.nationAbbr||cupAbbr(v.nation);
 var oppAbbr=nx?(nx.opp.abbr||cupAbbr(nx.opp.code)):'';
 var playLbl=nx&&nx.stage==='final'?'PLAY THE FINAL':'PLAY MATCH';
-function doPlay(){if(typeof d.play==='function')d.play();}
-function openCupXI(){
-if(!TC.SquadXI||typeof TC.SquadXI.openEditor!=='function')return;
+function doPlay(){
+if(typeof d.play!=='function')return;
+if(nx&&!nx.soDue&&!v.hasLive&&TC.SquadXI&&typeof TC.SquadXI.openMatchXI==='function'){
 var myId=v.women&&TC.Data&&TC.Data.womenId&&TC.Data.womenId(v.nation)?TC.Data.womenId(v.nation):v.nation;
-var opId=nx&&v.women&&TC.Data&&TC.Data.womenId&&TC.Data.womenId(nx.opp.code)?TC.Data.womenId(nx.opp.code):nx?nx.opp.code:myId;
-TC.SquadXI.openEditor({
-teams:[
-{id:myId,label:upper(myAbbr)},
-nx?{id:opId,label:upper(oppAbbr)}:null
-].filter(Boolean)
+TC.SquadXI.openMatchXI({
+teamId:myId,
+label:upper(myAbbr),
+oppLabel:upper(oppAbbr),
+poolNames:v.squadPool||null,
+current:v.matchXI||null,
+title:(nx.stage==='final'?'FINAL':'PRE-MATCH')+' PLAYING XI',
+startLabel:nx.stage==='final'?'PLAY FINAL':'START MATCH',
+onConfirm:function(xiData){d.play(xiData);}
 });
+return;
+}
+d.play();
+}
+function openCupXI(){
+if(!TC.SquadXI)return;
+var myId=v.women&&TC.Data&&TC.Data.womenId&&TC.Data.womenId(v.nation)?TC.Data.womenId(v.nation):v.nation;
+if(typeof TC.SquadXI.openPoolEditor==='function'){
+TC.SquadXI.openPoolEditor({
+teamId:myId,
+label:upper(myAbbr)+' SQUAD',
+min:15,max:18,
+selected:v.squadPool||null,
+onSave:function(poolNames){
+v.squadPool=poolNames;
+if(typeof d.savePool==='function')d.savePool(poolNames);
+}
+});
+return;
+}
+if(typeof TC.SquadXI.openEditor==='function'){
+var opId=nx&&v.women&&TC.Data&&TC.Data.womenId&&TC.Data.womenId(nx.opp.code)?TC.Data.womenId(nx.opp.code):nx?nx.opp.code:myId;
+TC.SquadXI.openEditor({teams:[{id:myId,label:upper(myAbbr)},nx?{id:opId,label:upper(oppAbbr)}:null].filter(Boolean)});
+}
 }
 
 var tables=v.groups.filter(function(g){return g.rows.length;}).sort(function(a,b){return(b.mine?1:0)-(a.mine?1:0)||(a.stage==='super8'||a.stage==='super10'||a.stage==='super6'?-1:0);}).map(function(g){return tableEl(g,v.nation);});
@@ -4042,7 +4206,7 @@ return h('div','md-result'+(r.mine?' is-mine':''),null,[h('span','md-result-m',n
 var tblLegend=h('div','rc-tbl-legend',null,[
 h('span','rc-tbl-leg-item',null,[h('i','rc-tbl-dot rc-tbl-dot--q'),h('span',null,{text:'QUALIFICATION ZONE'})]),
 h('span','rc-tbl-leg-item',null,[h('i','rc-tbl-dot rc-tbl-dot--you'),h('span',null,{text:'YOUR TEAM'})]),
-h('span','rc-tbl-leg-item',null,[h('span',{text:'W = 2 PTS · T = 1 PT · SORTED BY NRR'})])
+h('span','rc-tbl-leg-item',null,[h('span',null,{text:'W = 2 PTS · T = 1 PT · SORTED BY NRR'})])
 ]);
 var tabs=[];
 if(tables.length)tabs.push({id:'table',label:v.isLeague?'POINTS TABLE':'STANDINGS',el:h('div','rc-ch-pane-in',null,tables.concat([tblLegend]))});
@@ -4057,7 +4221,7 @@ rootEl.appendChild(h('div','rc-bg rc-bg--stadium',{'aria-hidden':'true'}));
 
 var header=h('header','rc-hdr-bar',null,[
 h('div','rc-hdr-left',null,[
-tap(h('button','rc-back-pill rc-back-pill--sm',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'MENU'})]),function(){m.menu();},'ui_back'),
+tap(h('button','rc-back-pill rc-back-pill--sm',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'MENU'})]),function(){m.menu(S.cupFrom||'tournaments');},'ui_back'),
 h('h2','rc-hdr-title',{text:upper(v.name)})
 ]),
 h('div','rc-ch-hright',null,[
@@ -4098,7 +4262,7 @@ paintTabs();
 var rightCol=h('div','rc-ch-right',null,[tabBar,tabBody]);
 var stage=h('div','rc-ch-grid',null,[vsCard,rightCol]);
 var foot=h('footer','rc-step-foot',null,[
-tap(h('button','rc-nav-arrow rc-nav-arrow--back',{type:'button','aria-label':'Menu'},[h('span',null,{text:'\u00ab'})]),function(){m.menu();},'ui_back'),
+tap(h('button','rc-nav-arrow rc-nav-arrow--back',{type:'button','aria-label':'Menu'},[h('span',null,{text:'\u00ab'})]),function(){m.menu(S.cupFrom||'tournaments');},'ui_back'),
 h('div','rc-ch-sum num',{text:glued(upper(v.nationName)+' \u00b7 WON '+v.summary.won+' \u00b7 LOST '+v.summary.lost+' \u00b7 '+v.played+' OF '+v.total+' PLAYED')}),
 tap(h('button','rc-nav-arrow rc-nav-arrow--next rc-nav-arrow--go',{type:'button','aria-label':playLbl},[
 h('span','rc-nav-lbl',{text:nx&&nx.stage==='final'?'THE FINAL':'PLAY'}),
@@ -4146,14 +4310,14 @@ h('p','md-champ-l',{text:'Won '+s.won+', lost '+s.lost+'. '+(v.isLeague?'The '+u
 d.frame&&d.frame.tags&&d.frame.tags.length?recEls({tags:d.frame.tags})[0]:null,
 path,
 h('div','md-champ-row',null,[recShareBtn(d.frame)]),
-h('div','md-champ-row',null,[btn('btn-ghost','MENU',function(){m.menu();}),btn('btn-primary md-go',[h('span',null,{text:'ANOTHER CUP'})],function(){show('hub',{});},{primary:true})])
+h('div','md-champ-row',null,[btn('btn-ghost','MENU',function(){m.menu(S.cupFrom||'title');}),btn('btn-primary md-go',[h('span',null,{text:'ANOTHER CUP'})],function(){show('tournaments',{});},{primary:true})])
 ]);
 return h('div','md-screen--champ',{role:'dialog','aria-label':'Champions'},[h('div','md-champ-scrim'),card]);
 }
 var body=[h('div','md-res-banner md-res-banner--lost',null,[h('b',null,{text:upper(s.finish||'OUT')}),h('span',null,{text:'The '+upper(d.title)+' went to '+upper(m.nationName(v.champion))+'.'})]),
 h('div','md-champ-other',null,[h('span','md-eyebrow',{text:'CHAMPIONS'}),cupBadge(v.champion,40),h('b',null,{text:upper(m.nationName(v.champion))})]),
 section('YOUR RUN',[path])].concat(recEls(d.frame));
-return panel(upper(d.title),function(){m.menu();},body,[btn('btn-ghost','MENU',function(){m.menu();}),recShareBtn(d.frame),btn('btn-primary',[h('span',null,{text:'TOURNAMENTS'})],function(){show('hub',{});},{primary:true})],
+return panel(upper(d.title),function(){m.menu(S.cupFrom||'title');},body,[btn('btn-ghost','MENU',function(){m.menu(S.cupFrom||'title');}),recShareBtn(d.frame),btn('btn-primary',[h('span',null,{text:'TOURNAMENTS'})],function(){show('tournaments',{});},{primary:true})],
 {eyebrow:v.isLeague?'LEAGUE':'WORLD CUP',footRow:true,cls:'md-panel--result'});
 };
 

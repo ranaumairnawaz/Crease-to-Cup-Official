@@ -41,15 +41,24 @@ function toast(msg){
   try{if(TC.ModesUI&&typeof TC.ModesUI.toast==='function'){TC.ModesUI.toast(msg);return;}}catch(e){}
   try{if(TC.UI&&typeof TC.UI.toast==='function'){TC.UI.toast(msg);return;}}catch(e2){}
 }
-function closeOverlay(){
-  if(_ov&&_ov.parentNode)_ov.parentNode.removeChild(_ov);
+function closeOverlay(immediate){
+  var old=_ov;
   _ov=null;
+  if(!old||!old.parentNode)return;
+  if(immediate){old.parentNode.removeChild(old);return;}
+  old.classList.remove('is-in');
+  old.classList.add('is-leaving');
+  window.setTimeout(function(){
+    if(old.parentNode)old.parentNode.removeChild(old);
+  },220);
 }
 function mountOverlay(node){
-  closeOverlay();
+  closeOverlay(true);
   var ov=h('div','rcct-ov',{role:'dialog','aria-modal':'true'});
   ov.appendChild(node);
   (document.getElementById('ui-root')||document.body).appendChild(ov);
+  void ov.offsetWidth;
+  ov.classList.add('is-in');
   _ov=ov;
 }
 
@@ -362,11 +371,86 @@ function openHub(tourId,opts){
       champBar=h('div','rcct-champ',null,[
         badgeFor(tour.champion,44),
         h('div','rcct-champ-txt',null,[
-          h('span',{text:'TOURNAMENT CHAMPION'}),
-          h('b',{text:String(cm.name).toUpperCase()}),
-          tour.runnerUp?h('small',{text:'Runner-up: '+CT.teamMeta(tour.runnerUp).name}):null
+          h('span',null,{text:'TOURNAMENT CHAMPION'}),
+          h('b',null,{text:String(cm.name).toUpperCase()}),
+          tour.runnerUp?h('small',null,{text:'Runner-up: '+CT.teamMeta(tour.runnerUp).name}):null
         ])
       ]);
+    }
+
+    /* Scorecard modal helper (works for both user & AI-vs-AI matches) */
+    function openScorecardModal(f){
+      var old=shell.querySelector('.rcct-sc-ov');
+      if(old&&old.parentNode)old.parentNode.removeChild(old);
+      var c=f&&f.res&&f.res.card;
+      if(!c)return;
+      function renderInn(inn){
+        if(!inn)return null;
+        var m=CT.teamMeta(inn.teamId);
+        var wrap=h('div','rcct-sc-inn');
+        wrap.appendChild(h('div','rcct-sc-ihdr',null,[
+          badgeFor(inn.teamId,22),
+          h('b',null,{text:m.name}),
+          h('span','num',{text:(inn.runs|0)+'/'+(inn.wkts|0)+' ('+CT.fmtOv(inn.balls|0)+' OV)'})
+        ]));
+        var bt=h('table','rcct-tbl rcct-sc-tbl');
+        bt.appendChild(h('thead',null,null,[h('tr',null,null,[
+          h('th',null,{text:'BATTER'}),h('th',null,{text:'R'}),h('th',null,{text:'B'}),
+          h('th',null,{text:'4s'}),h('th',null,{text:'6s'}),h('th',null,{text:'SR'})
+        ])]));
+        var tb=h('tbody');
+        (inn.batters||[]).forEach(function(b){
+          var sr=b.balls>0?Math.round((b.runs*100)/b.balls):0;
+          tb.appendChild(h('tr',b.out?'':'is-you',null,[
+            h('td','rcct-sc-name',null,[h('b',null,{text:b.name}),h('small',null,{text:b.out?String(b.how||'out'):'not out'})]),
+            h('td','num rcct-td-pts',{text:String(b.runs|0)}),
+            h('td','num',{text:String(b.balls|0)}),
+            h('td','num',{text:String(b.fours|0)}),
+            h('td','num',{text:String(b.sixes|0)}),
+            h('td','num',{text:String(sr)})
+          ]));
+        });
+        bt.appendChild(tb);
+        wrap.appendChild(bt);
+        if(inn.bowlers&&inn.bowlers.length){
+          var wt=h('table','rcct-tbl rcct-sc-tbl');
+          wt.appendChild(h('thead',null,null,[h('tr',null,null,[
+            h('th',null,{text:'BOWLER'}),h('th',null,{text:'O'}),h('th',null,{text:'R'}),
+            h('th',null,{text:'W'}),h('th',null,{text:'ECON'})
+          ])]));
+          var wb=h('tbody');
+          inn.bowlers.forEach(function(w){
+            var econ=w.balls>0?(w.runs*6/w.balls).toFixed(1):'0.0';
+            wb.appendChild(h('tr',null,null,[
+              h('td','rcct-sc-name',null,[h('b',null,{text:w.name})]),
+              h('td','num',{text:CT.fmtOv(w.balls|0)}),
+              h('td','num',{text:String(w.runs|0)}),
+              h('td','num rcct-td-pts',{text:String(w.wickets|0)}),
+              h('td','num',{text:econ})
+            ]));
+          });
+          wt.appendChild(wb);
+          wrap.appendChild(wt);
+        }
+        return wrap;
+      }
+      var xB=h('button','rcct-x',{type:'button','aria-label':'Close scorecard'},'\u2715');
+      var am=f.a?CT.teamMeta(f.a):{short:'A'},bm=f.b?CT.teamMeta(f.b):{short:'B'};
+      var box=h('div','rcct-sc-card',null,[
+        h('div','rcct-head',null,[
+          h('div','rcct-head-l',null,[
+            h('span','rcct-kicker',{text:(f.res&&f.res.summary)||'MATCH SCORECARD'}),
+            h('h3','rcct-title',{text:f.label+' · '+am.short+' VS '+bm.short})
+          ]),
+          xB
+        ]),
+        h('div','rcct-sc-body',null,[renderInn(c.innA),renderInn(c.innB)])
+      ]);
+      var ov=h('div','rcct-sc-ov',{role:'dialog','aria-modal':'true'},[box]);
+      var closeSc=function(){if(ov.parentNode)ov.parentNode.removeChild(ov);};
+      xB.addEventListener('click',closeSc);
+      ov.addEventListener('click',function(ev){if(ev.target===ov)closeSc();});
+      shell.appendChild(ov);
     }
 
     /* Tabs */
@@ -374,6 +458,7 @@ function openHub(tourId,opts){
     var hasTable=tour.structure!=='knockout';
     var tDefs=[{id:'fixtures',l:'FIXTURES'}];
     if(hasTable)tDefs.push({id:'standings',l:'STANDINGS'});
+    tDefs.push({id:'stats',l:'STATS'});
     tDefs.push({id:'bracket',l:'BRACKET'});
     tDefs.push({id:'teams',l:'TEAMS & XI'});
     tDefs.forEach(function(td){
@@ -449,14 +534,40 @@ function openHub(tourId,opts){
         var acts=h('div','rcct-fx-acts');
         if(f.played&&f.res){
           acts.appendChild(h('span','rcct-fx-res',{text:f.res.summary||'COMPLETED'}));
+          if(f.res.card&&(f.res.card.innA||f.res.card.innB)){
+            var scB=h('button','rcct-btn rcct-btn--ghost rcct-btn--sm',{type:'button'},'SCORECARD');
+            scB.addEventListener('click',function(){sfx('ui_tap');openScorecardModal(f);});
+            acts.appendChild(scB);
+          }
         }else if(ready){
           var playB=h('button','rcct-btn rcct-btn--go rcct-btn--sm',{type:'button'},'PLAY');
           playB.addEventListener('click',function(){
-            closeOverlay();
-            var started=CT.playFixture(tour,f.id,function(){
-              openHub(tour.id,{tab:'fixtures',onBack:opts.onBack});
-            });
-            if(!started){toast('Could not launch match. Try simulating.');openHub(tour.id,{tab:'fixtures',onBack:opts.onBack});}
+            var launch=function(xiMap){
+              closeOverlay();
+              var started=CT.playFixture(tour,f.id,function(){
+                openHub(tour.id,{tab:'fixtures',onBack:opts.onBack});
+              },xiMap||null);
+              if(!started){toast('Could not launch match. Try simulating.');openHub(tour.id,{tab:'fixtures',onBack:opts.onBack});}
+            };
+            var myTeam=userSet[f.a]?f.a:(userSet[f.b]?f.b:null);
+            var oppTeam=myTeam===f.a?f.b:f.a;
+            if(myTeam&&TC.SquadXI&&typeof TC.SquadXI.openMatchXI==='function'){
+              var poolNames=typeof CT.getSquadPool==='function'?CT.getSquadPool(tour,myTeam):null;
+              TC.SquadXI.openMatchXI({
+                teamId:myTeam,
+                label:CT.teamMeta(myTeam).short,
+                oppLabel:CT.teamMeta(oppTeam).short,
+                poolNames:poolNames,
+                title:f.label+' · PLAYING XI',
+                startLabel:'START MATCH',
+                onConfirm:function(xiData){
+                  var mp={};mp[myTeam]=xiData;
+                  launch(mp);
+                }
+              });
+              return;
+            }
+            launch(null);
           });
           var simB=h('button','rcct-btn rcct-btn--ghost rcct-btn--sm',{type:'button',disabled:simming},'SIM');
           simB.addEventListener('click',function(){
@@ -521,6 +632,95 @@ function openHub(tourId,opts){
       }else{
         renderTable('POINTS TABLE (TOP 4 ADVANCE)',null);
       }
+    }else if(tab==='stats'){
+      var stData=typeof CT.computeStats==='function'?CT.computeStats(tour):{topRuns:[],fastest50:[],fastest100:[],topWickets:[],topSixes:[]};
+      var sGrid=h('div','rcct-stats-grid');
+      function board(title,accent,cols,rows,emptyMsg,renderRow){
+        var card=h('section','rcct-stat-card'+(accent?' rcct-stat-card--'+accent:''));
+        card.appendChild(h('h3','rcct-stat-hdr',{text:title}));
+        if(!rows||!rows.length){
+          card.appendChild(h('div','rcct-stat-empty',{text:emptyMsg}));
+          return card;
+        }
+        var tbl=h('table','rcct-tbl rcct-stat-tbl');
+        tbl.appendChild(h('thead',null,null,[h('tr',null,null,cols.map(function(c){return h('th',null,{text:c});}))]));
+        var tb=h('tbody');
+        rows.forEach(function(r,idx){tb.appendChild(renderRow(r,idx));});
+        tbl.appendChild(tb);
+        card.appendChild(tbl);
+        return card;
+      }
+      sGrid.appendChild(board(
+        'TOP 5 RUN SCORERS','runs',['#','PLAYER','INNS','RUNS','HS','SR'],
+        stData.topRuns,'No matches played yet. Play or simulate fixtures to populate leaders.',
+        function(r,i){
+          var tm=CT.teamMeta(r.teamId);
+          return h('tr',i===0?'is-q':'',null,[
+            h('td','num',{text:String(i+1)}),
+            h('td','rcct-sc-name',null,[h('b',null,{text:r.name}),h('small',null,{text:tm.short+' · AVG '+r.avg.toFixed(1)})]),
+            h('td','num',{text:String(r.inns)}),
+            h('td','num rcct-td-pts',{text:String(r.runs)}),
+            h('td','num',{text:String(r.hs)}),
+            h('td','num',{text:String(Math.round(r.sr))})
+          ]);
+        }
+      ));
+      sGrid.appendChild(board(
+        'TOP 5 WICKET TAKERS','wkts',['#','PLAYER','INNS','WKTS','BEST','ECON'],
+        stData.topWickets,'No wickets taken yet. Play or simulate fixtures to populate leaders.',
+        function(r,i){
+          var tm=CT.teamMeta(r.teamId);
+          return h('tr',i===0?'is-q':'',null,[
+            h('td','num',{text:String(i+1)}),
+            h('td','rcct-sc-name',null,[h('b',null,{text:r.name}),h('small',null,{text:tm.short})]),
+            h('td','num',{text:String(r.inns)}),
+            h('td','num rcct-td-pts',{text:String(r.wickets)}),
+            h('td','num',{text:r.best||'0/0'}),
+            h('td','num',{text:r.econ.toFixed(1)})
+          ]);
+        }
+      ));
+      sGrid.appendChild(board(
+        'TOP 5 FASTEST 50s','f50',['#','PLAYER','BALLS','SCORE'],
+        stData.fastest50,'No fifties scored yet in this tournament.',
+        function(r,i){
+          var tm=CT.teamMeta(r.teamId),op=r.oppId?CT.teamMeta(r.oppId):null;
+          return h('tr',i===0?'is-q':'',null,[
+            h('td','num',{text:String(i+1)}),
+            h('td','rcct-sc-name',null,[h('b',null,{text:r.name}),h('small',null,{text:tm.short+(op?' vs '+op.short:'')})]),
+            h('td','num rcct-td-pts',{text:r.balls+' b'}),
+            h('td','num',{text:String(r.runs)})
+          ]);
+        }
+      ));
+      sGrid.appendChild(board(
+        'TOP 5 FASTEST 100s','f100',['#','PLAYER','BALLS','SCORE'],
+        stData.fastest100,'No centuries scored yet in this tournament.',
+        function(r,i){
+          var tm=CT.teamMeta(r.teamId),op=r.oppId?CT.teamMeta(r.oppId):null;
+          return h('tr',i===0?'is-q':'',null,[
+            h('td','num',{text:String(i+1)}),
+            h('td','rcct-sc-name',null,[h('b',null,{text:r.name}),h('small',null,{text:tm.short+(op?' vs '+op.short:'')})]),
+            h('td','num rcct-td-pts',{text:r.balls+' b'}),
+            h('td','num',{text:String(r.runs)})
+          ]);
+        }
+      ));
+      sGrid.appendChild(board(
+        'TOP 5 SIX HITTERS','six',['#','PLAYER','INNS','6s','RUNS'],
+        stData.topSixes,'No sixes recorded yet in this tournament.',
+        function(r,i){
+          var tm=CT.teamMeta(r.teamId);
+          return h('tr',i===0?'is-q':'',null,[
+            h('td','num',{text:String(i+1)}),
+            h('td','rcct-sc-name',null,[h('b',null,{text:r.name}),h('small',null,{text:tm.short})]),
+            h('td','num',{text:String(r.inns)}),
+            h('td','num rcct-td-pts',{text:String(r.sixes)}),
+            h('td','num',{text:String(r.runs)})
+          ]);
+        }
+      ));
+      content.appendChild(sGrid);
     }else if(tab==='bracket'){
       var koFx=tour.fixtures.filter(function(f){return f.stage==='ko';});
       if(!koFx.length){
@@ -558,13 +758,31 @@ function openHub(tourId,opts){
             h('small',null,{text:m.catLabel+(userSet[id]?' \u00b7 CONTROLLED BY YOU':'')})
           ]),
           (function(){
+            var pCount=(tour.squadPools&&Array.isArray(tour.squadPools[id]))?tour.squadPools[id].length:0;
+            var acts=h('div','rcct-fx-acts');
+            if(userSet[id]&&TC.SquadXI&&typeof TC.SquadXI.openPoolEditor==='function'){
+              var pb=h('button','rcct-btn rcct-btn--go rcct-btn--sm',{type:'button'},pCount?'SQUAD ('+pCount+')':'SQUAD POOL');
+              pb.addEventListener('click',function(){
+                TC.SquadXI.openPoolEditor({
+                  teamId:id,label:m.name,min:15,max:18,
+                  selected:tour.squadPools&&tour.squadPools[id]||null,
+                  onSave:function(names){
+                    if(typeof CT.setSquadPool==='function')CT.setSquadPool(tour,id,names);
+                    toast('Squad pool saved ('+names.length+' players)');
+                    openHub(tour.id,{tab:'teams',onBack:opts.onBack});
+                  }
+                });
+              });
+              acts.appendChild(pb);
+            }
             var eb=h('button','rcct-btn rcct-btn--ghost rcct-btn--sm',{type:'button'},m.isRep?'SQUAD & XI':'EDIT XI');
             eb.addEventListener('click',function(){
               if(TC.SquadXI&&typeof TC.SquadXI.openEditor==='function'){
                 TC.SquadXI.openEditor({teamId:id,label:m.name,onSave:function(){openHub(tour.id,{tab:'teams',onBack:opts.onBack});}});
               }
             });
-            return eb;
+            acts.appendChild(eb);
+            return acts;
           })()
         ]);
         tg.appendChild(card);
