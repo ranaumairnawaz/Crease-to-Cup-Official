@@ -167,7 +167,13 @@ sc.add(cup);extras.push(cup);
 }
 function build(s){
 var app=appearance(info,s.who)||{},rng=rngOf(info.seed+s.who*31);
-var ch=CH.create(app,{role:'fielder',kit:info.kit||null,headwear:app.fieldHeadwear||'none',blobShadow:false,castShadow:false,bat:false,
+var pKit=info.kit||null;
+var pObj=info.players&&info.players[s.who]?info.players[s.who]:null;
+if(pKit&&pObj&&TC.JerseyNumbers&&typeof TC.JerseyNumbers.resolve==='function'){
+var jr=TC.JerseyNumbers.resolve(pObj,info);
+pKit=Object.assign({},pKit,{shirtNo:jr.shirtNo,shirtName:jr.shirtName});
+}
+var ch=CH.create(app,{role:'fielder',kit:pKit,headwear:app.fieldHeadwear||'none',blobShadow:false,castShadow:false,bat:false,
 seed:3+s.who,proxy:false});
 sc.add(ch.root);
 ch.root.position.set(s.x,0,s.z);

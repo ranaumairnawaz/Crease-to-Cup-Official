@@ -99,7 +99,7 @@
   <link rel="stylesheet" href="styles-update.css"><!-- IN-APP-UPDATE (4 Dec): the title's A NEW VERSION IS OUT / RESTART TO UPDATE chip -->
   <link rel="stylesheet" href="styles-perf.css"><!-- E4 (Update 1.3): low-end overrides under html.tier-lowend; keep it last -->
   <link rel="stylesheet" href="styles-desktop.css">
-  <link rel="stylesheet" href="styles-rc.css?v=26">
+  <link rel="stylesheet" href="styles-rc.css?v=31">
 </head>
 <body>
   <div id="app">
@@ -180,14 +180,15 @@
   <script src="src/pro-u19-data.js"></script><!-- UNDER-19 (30 Oct): TC.ProU19Data, the facts, the season-1 youth squads' shape under original names -->
   <script src="src/home-folk.js"></script><!-- INDIA-C (28 Nov): TC.HomeFolk, the people at home look like the player (skin, lane kids, names by nation) (pure) -->
   <script src="src/kits.js?v=3"></script><!-- KITS (1.4): TC.Kits, every side's kit design and change kit (dresses the data above), the match clash rule -->
-  <script src="src/qp-studio.js?v=3"></script><!-- V15: Quick Play Custom Kit Studio & Standalone Fantasy Draft -->
+  <script src="src/jersey-numbers.js?v=1"></script><!-- JERSEY-NUMBERS: TC.JerseyNumbers, verified men's/women's/iconic shirt numbers, collision-free auto assignment & contrast ink solver -->
+  <script src="src/qp-studio.js?v=7"></script><!-- V15: Quick Play Custom Kit Studio & Standalone Fantasy Draft -->
   <script src="src/real-data.js"></script>
   <script src="src/real-data-w.js"></script><!-- (2026-10-25) THE WOMEN'S WORLD: two JSON strings, parsed only for a woman's career (TC.RealData.women) -->
   <script src="src/name-pack.js"></script><!-- NAME-PACK (16 Nov): TC.NamePack, any player and side renamed in every mode, shared as a file (Settings, MORE, NAMES) -->
   <script src="src/logo-pack.js"></script><!-- LOGO-PACK (27 Nov): TC.LogoPack, the player's own team logos from one file, kept on this phone (Settings, MORE, NAMES, LOGOS) -->
   <script src="src/share-xi.js"></script><!-- SHARE-XI (19 Nov): TC.ShareXI, his Quick Play XI (names, kit, crest) as a code a mate pastes; QUICK MATCH's YOUR XI row -->
   <script src="src/quick-pick.js"></script><!-- QUICK-PICK (4 Dec): TC.QuickPick, QUICK MATCH's BATTING ORDER (his side's eleven in the order he picks, kept per side) -->
-  <script src="src/squad-xi.js?v=10"></script><!-- SQUAD-XI: Real Cricket style player pools and Playing XI manager -->
+  <script src="src/squad-xi.js?v=15"></script><!-- SQUAD-XI: Real Cricket style player pools and Playing XI manager -->
   <script src="src/event-records.js"></script><!-- TOURNAMENT RECORDS (1.1): TC.EventRecords, every event's own record book (pure) -->
   <script src="src/comp.js"></script><!-- TOURNEY (13 Nov): TC.Comp, the one tournament engine: tables, playoffs, Super Overs, the rain (pure) -->
   <script src="src/tournaments.js"></script><!-- C-career (Update 1.3 C11): TC.Tourney, the global events -->
@@ -259,11 +260,11 @@
   <script src="src/pro-heir.js"></script><!-- HEIR (15 Nov): TC.ProHeir, THE HEIR: Alfie, coached by him from 30 (pure) -->
   <script src="src/pro-family.js"></script><!-- FAMILY (16 Nov): TC.ProFamily, THE PEOPLE AT HOME: his mum or dad, his first coach, a mate, a partner at the big moments (pure) -->
   <script src="src/bat-brands.js"></script><!-- BATBRANDS (7 Nov): TC.BatBrands, the bat makers' logos (the 3D bat's sticker and the screens' chips; pure) -->
-  <script src="src/characters.js?v=5"></script>
+  <script src="src/characters.js?v=8"></script>
   <script src="src/shot-clips.js"></script><!-- POSE EDITOR (1.3.14): the owner's authored shots (tools/shot-import.mjs) over the game's clips -->
   <script src="src/lift-roles.js"></script><!-- LIFT-CELEB (22 Nov): who does what at the trophy lift, the game's own clips (TC.LiftRoles) -->
   <script src="src/lift-celeb.js"></script><!-- LIFT-CELEB (b, 22 Nov): new lift celebrations, clip data (TC.LiftCeleb); the owner's yes 23 Nov (LIFT-CELEB-B) -->
-  <script src="src/stadium.js?v=2"></script>
+  <script src="src/stadium.js?v=3"></script>
   <script src="src/venues.js"></script>
   <script src="src/venues-areas.js"></script><!-- THE AREAS (GROUNDS, 18 Nov): a school, a club and a stadium per area, sharing its view -->
   <script src="src/venues-iconic.js"></script><!-- THE ICONIC GROUNDS (ICONIC-GROUNDS, 22 Nov): two free parodies of the most famous grounds -->
@@ -288,11 +289,11 @@
   <script src="src/stump-look.js"></script><!-- COINS (8 Nov): TC.StumpLook, the shop's stump designs on the ground (both ends) and on its cards -->
   <script src="src/home-kit.js"></script><!-- HOME-KIT (27 Nov): TC.HomeKit, the garden's, the hallway's and the lane's clothes (kit.outfit), wickets, bats and balls; after characters.js and stump-look.js -->
   <script src="src/helmet-look.js"></script><!-- THE HELMET SHOP (9 Nov): TC.HelmetLook, the novelty helmet on his own batter only, the shop's cards and turning stage -->
-  <script src="src/fx.js"></script>
+  <script src="src/fx.js?v=2"></script>
   <script src="src/see-through.js"></script><!-- SEE-THROUGH (27 Nov): TC.SeeThrough, the striker fades while he hides the ball or the pitch marker from the camera; after characters.js and fx.js -->
   <script src="src/real-nets.js"></script><!-- REAL-NETS (17 Nov): TC.RealNets, the practice nets every practice is batted in (lanes, netting, mats) -->
   <script src="src/six-arc.js"></script><!-- MATCH-LOOK (15 Nov): the six replay's arc and metres, a TV stand's wide shot (TC.SixArc) -->
-  <script src="src/camera.js?v=2"></script>
+  <script src="src/camera.js?v=3"></script>
   <script src="src/duck-cam.js"></script><!-- DUCK-CAM (5 Dec): TC.DuckCam, the duck on a batter's 0 (the walk-off line, the OUT plate) -->
   <script src="src/ui.js?v=8"></script>
   <script src="src/hstrip.js"></script><!-- FE5-MISC (16 Nov): every sideways strip fades at the edge with more past it (TC.HStrip) -->
@@ -372,8 +373,8 @@
   <script src="src/keeper-nets.js"></script><!-- BALL-AGE (19 Nov): TC.KeeperNets, THE KEEPER'S NETS (a Nets drill for the gloves) -->
   <script src="src/catch-lesson.js"></script><!-- CATCH-LESSON (5 Dec): TC.CatchLesson, the catching lesson after the batting tutorial and the guided first dive's flag -->
   <script src="src/ui-modes.js?v=12"></script><!-- C-modes (Update 1.3): TC.ModesUI, the mode screens -->
-  <script src="src/ui-custom-tour.js?v=5"></script><!-- CUSTOM TOURNAMENT BUILDER & HUB UI -->
-  <script src="src/ui-tour-maker.js?v=3"></script><!-- MULTI-FORMAT TOUR MAKER UI -->
+  <script src="src/ui-custom-tour.js?v=6"></script><!-- CUSTOM TOURNAMENT BUILDER & HUB UI -->
+  <script src="src/ui-tour-maker.js?v=4"></script><!-- MULTI-FORMAT TOUR MAKER UI -->
   <script src="src/ui-series.js"></script><!-- MAKE-A-SERIES (19 Nov): TC.SeriesUI, MAKE A SERIES' builder and screens on TC.ModesUI's layer -->
   <script src="src/broadcast.js"></script><!-- C-match (Update 1.3): the broadcast layer (DRS, the toss, cards, captaincy, photo mode, clips, the first five minutes) -->
   <script src="src/field-plot.js"></script><!-- THE FIELD PLOT (8 Nov): TC.FieldPlot, the one bird's-eye field map (the captain's editor, the scoreboard's FIELD tab, the field's flash) -->
@@ -383,10 +384,10 @@
   <script src="src/moments.js"></script><!-- MOMENTS (8 Nov): TC.Moments, the innings break's key moments and the near misses' thresholds (pure) -->
   <script src="src/name-card.js"></script><!-- NAME TAPS (15 Nov): TC.NameCard, a name a button that opens his card -->
   <script src="src/ui-board.js?v=3"></script><!-- LIVE SCOREBOARD (wave 2): TC.BoardUI, the scoreboard panel, the field's flash, the one-time hint -->
-  <script src="src/game.js?v=8"></script>
+  <script src="src/game.js?v=11"></script>
   <script src="src/career-flow.js"></script>
   <script src="src/trophy-stage.js"></script><!-- SIM-TROPHY (22 Nov): TC.TrophyStage, the trophy on its stand in the menu world (Quick Play's stage path; the Pro Career's short title moment) -->
-  <script src="src/team-photo.js"></script><!-- KEEPSAKES (22 Nov): TC.TeamPhoto, the team photo drawn from its record; the short moment after a title -->
+  <script src="src/team-photo.js?v=2"></script><!-- KEEPSAKES (22 Nov): TC.TeamPhoto, the team photo drawn from its record; the short moment after a title -->
   <script src="src/pro-flow.js"></script>
   <script src="src/manager-flow.js"></script><!-- MANAGER CAREER (1.4): TC.ManagerFlow, the mode's flow -->
   <script src="src/ui-manager-tour.js"></script><!-- MANAGER TOUR (launch): TC.ManagerTour, the assistant's guided first season, the "?" pages, How to Play's Manager pages -->
@@ -434,7 +435,7 @@
   <script src="src/referrer.js"></script><!-- REFERRER (17 Nov): TC.Referrer, a friend's code from Play's install referrer, opened after the first chase -->
   <script src="src/app-update.js"></script><!-- IN-APP-UPDATE (4 Dec): TC.AppUpdate, Google Play's In-App Updates (FLEXIBLE only): the title's update chip -->
   <script src="src/full-moment.js"></script><!-- FULL-GAME-MOMENT (11 Dec): TC.FullMoment, what the Full Game gives, said once after a first hundred, five-for or trophy (after review.js: its rules ask it) -->
-  <script src="src/main.js?v=2"></script>
+  <script src="src/main.js?v=3"></script>
   <script src="src/desktop-controls.js"></script>
 </body>
 </html>

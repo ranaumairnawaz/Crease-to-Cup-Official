@@ -1,4 +1,4 @@
-const CACHE_NAME = 'crease-to-cap-v4';
+const CACHE_NAME = 'crease-to-cap-v8';
 const CORE_ASSETS = [
   './',
   './assets/audio/crowd/bed-club.m4a',

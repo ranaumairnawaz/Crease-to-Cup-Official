@@ -957,22 +957,22 @@ this._shakeAmp=amount;this._shakeDur=Math.max(0.05,sec);this._shakeT=0;
 Director.prototype.punch=function(amount,sec,liftDeg,zoomOnly){
 if(this.mode==='watch')return;
 if(this._style==='tv'&&this.mode!=='catch')zoomOnly=true;
-amount=U.clamp(+amount||0,0,0.12);
-sec=U.clamp(+sec||0.22,0.06,1);
+amount=U.clamp(+amount||0,0,0.14);
+sec=U.clamp(+sec||0.24,0.06,1.1);
 var remaining=this._punchDur>0?this._punchAmp*this._punchEnv(this._punchT/this._punchDur):0;
 if(amount>=remaining){
 this._punchAmp=amount;this._punchDur=sec;this._punchT=0;
 
 
-this._punchLift=U.clamp(+liftDeg||0,0,4)*Math.PI/180;
-this._punchPush=zoomOnly?0:1.2;
+this._punchLift=U.clamp(+liftDeg||0,0,4.5)*Math.PI/180;
+this._punchPush=zoomOnly?0:1.35;
 }
 };
 
 Director.prototype._punchEnv=function(u){
 if(u<=0||u>=1)return 0;
-if(u<0.12)return U.easeOutCubic(u/0.12);
-var k=(u-0.12)/0.88;
+if(u<0.095)return U.easeOutCubic(u/0.095);
+var k=(u-0.095)/0.905;
 return 1-k*k*(3-2*k);
 };
 

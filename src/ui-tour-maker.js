@@ -37,10 +37,18 @@ function toast(msg){
 function closeOverlay(immediate){
   var old=_ov;
   _ov=null;
+  if(immediate){
+    try{
+      if(old&&old.parentNode)old.parentNode.removeChild(old);
+      var all=document.querySelectorAll('.rctm-ov');
+      for(var i=0;i<all.length;i++){if(all[i]&&all[i].parentNode)all[i].parentNode.removeChild(all[i]);}
+    }catch(e){}
+    return;
+  }
   if(!old||!old.parentNode)return;
-  if(immediate){old.parentNode.removeChild(old);return;}
   old.classList.remove('is-in');
   old.classList.add('is-leaving');
+  old.style.pointerEvents='none';
   window.setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old);},220);
 }
 function mountOverlay(node){
@@ -850,7 +858,8 @@ function openHub(tourId,opts){
             var playB=h('button','rcct-btn rcct-btn--go rcct-btn--sm',{type:'button'},'PLAY');
             playB.addEventListener('click',function(){
               var launch=function(xiData){
-                closeOverlay();
+                closeOverlay(true);
+                try{if(TC.SquadXI&&typeof TC.SquadXI.close==='function')TC.SquadXI.close(true);}catch(e){}
                 var ok=TM.playMatch(tour,m.id,function(){openHub(tour.id,opts);},xiData||null);
                 if(!ok){toast('Could not launch match. Try simulating.');openHub(tour.id,opts);}
               };

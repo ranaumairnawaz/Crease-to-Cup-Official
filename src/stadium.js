@@ -730,7 +730,7 @@ return mesh;
 
 
 
-var MOW_K=0.06,MOW_KIND={bands:1,village:1,lengthwise:2,checker:3,diag:4,rings:5};
+var MOW_K=0.095,MOW_KIND={bands:1,village:1,lengthwise:2,checker:3,diag:4,rings:5};
 function mowSheen(st,off){return new THREE.Vector4(off?0:MOW_KIND[st.mow||'bands']||0,st.mowWidth||6.2,MOW_K*(st.mowContrast||1),0);}
 
 var POOL_K={night:0.17,evening:0.22};
@@ -756,9 +756,10 @@ sh.fragmentShader=sh.fragmentShader
 (wu?[
 '',
 
+'  vec3 tcV0 = normalize(cameraPosition - tcWp);',
+'  float tcGraz = pow(1.0 - clamp(tcV0.y, 0.0, 1.0), 3.6);',
 '  if (tcMow.x > 0.5) {',
-'    vec3 tcVm = normalize(cameraPosition - tcWp);',
-'    vec2 tcVh = tcVm.xz / max(length(tcVm.xz), 1e-3) * (1.0 - tcVm.y);',
+'    vec2 tcVh = tcV0.xz / max(length(tcV0.xz), 1e-3) * (1.0 - tcV0.y);',
 '    vec2 tcP = tcWp.xz / tcMow.y + 0.5;',
 '    float tcSh;',
 '    if (tcMow.x < 1.5) tcSh = (1.0 - 2.0 * mod(floor(tcP.y), 2.0)) * tcVh.x;',
@@ -767,11 +768,14 @@ sh.fragmentShader=sh.fragmentShader
 '    else if (tcMow.x < 4.5) tcSh = (1.0 - 2.0 * mod(floor((tcWp.z - tcWp.x) * 0.70710678 / tcMow.y + 0.5), 2.0)) * dot(tcVh, vec2(0.70710678));',
 '    else { vec2 tcR = tcWp.xz / max(length(tcWp.xz), 1e-3); tcSh = (1.0 - 2.0 * mod(floor(length(tcWp.xz) / tcMow.y + 0.35), 2.0)) * (tcVh.x * tcR.y - tcVh.y * tcR.x); }',
 '    diffuseColor.rgb *= 1.0 + tcMow.z * tcSh;',
+'    diffuseColor.rgb *= 1.0 + tcGraz * (0.045 + 0.035 * max(0.0, tcSh));',
 '  }',
 '  if (tcPool > 0.001) diffuseColor.rgb *= 1.0 - tcPool * smoothstep(28.0, 72.0, length(tcWp.xz));',
 '  vec3 tcAdd = vec3(0.0);',
+'  float tcSpec = tcGraz * smoothstep(68.0, 14.0, length(tcWp.xz)) * (0.04 + 0.06 * tcPool);',
+'  tcAdd += mix(vec3(0.86, 0.94, 0.76), vec3(0.92, 0.95, 1.0), clamp(tcPool * 4.5, 0.0, 1.0)) * tcSpec;',
 '  if (tcWet + tcDew > 0.002) {',
-'    vec3 tcV = normalize(cameraPosition - tcWp);',
+'    vec3 tcV = tcV0;',
 '    float tcF = pow(1.0 - clamp(tcV.y, 0.0, 1.0), 6.0);',
 '    diffuseColor.rgb *= 1.0 - 0.36 * tcWet;',
 '    tcAdd += tcSheen * tcF * tcWet * clamp(0.45 + (texture2D(tcDetail, vUv * tcDetailRep * 0.21).r - 0.5) * 1.6, 0.0, 1.0);',
@@ -880,10 +884,12 @@ function patchBoards(mat,uni,key){
 mat.onBeforeCompile=function(sh){
 for(var k in uni)sh.uniforms[k]=uni[k];
 sh.vertexShader=sh.vertexShader
-.replace('#include <common>','#include <common>\nattribute float aIdx;\nattribute float aux;\nuniform float uShift;\nuniform float uCount;\nuniform float uFlash;\nuniform float uFlashIdx;')
+.replace('#include <common>','#include <common>\nattribute float aIdx;\nattribute float aux;\nuniform float uShift;\nuniform float uCount;\nuniform float uFlash;\nuniform float uFlashIdx;\nvarying float tcBoardOn;\nvarying float tcBoardPos;')
 .replace('#include <uv_vertex>',[
 '#ifdef USE_UV',
 '  float tcIdx = aIdx < -0.5 ? (-aIdx - 1.0) : mod(aIdx + uShift, uCount);',
+'  tcBoardOn = (aux > 0.5 && aIdx > -0.5) ? 1.0 : 0.0;',
+'  tcBoardPos = aIdx;',
 '  if (uFlash > 0.5 && aIdx > -0.5) tcIdx = uFlashIdx;',
 '  float tcCol = mod(tcIdx + 0.01, 2.0) > 1.0 ? 1.0 : 0.0;',
 '  float tcRow = floor(tcIdx * 0.5 + 0.01);',
@@ -891,8 +897,19 @@ sh.vertexShader=sh.vertexShader
 '  if (aIdx < -99.5) { tcCell = vec2((-aIdx - 100.0) * '+BAN_U+', 0.0); tcSize = vec2('+BAN_U+', '+BAN_V+'); }',
 '  vUv = aux > 0.5 ? tcCell + uv * tcSize : vec2('+BACK_U+', '+BACK_V+');',
 '#endif'].join('\n'));
+if(key==='led'){
+sh.fragmentShader=sh.fragmentShader
+.replace('#include <common>','#include <common>\nuniform float uFlash;\nuniform float uTime;\nuniform float uFlashKind;\nvarying float tcBoardOn;\nvarying float tcBoardPos;')
+.replace('#include <map_fragment>',[
+'#include <map_fragment>',
+'  if (tcBoardOn > 0.5 && uFlash > 0.02) {',
+'    float tcCh = 0.5 + 0.5 * sin(uTime * (uFlashKind > 1.5 ? 14.0 : 9.0) - tcBoardPos * 1.15);',
+'    vec3 tcTint = uFlashKind > 2.5 ? vec3(1.0, 0.34, 0.36) : (uFlashKind > 1.5 ? vec3(0.84, 1.0, 0.28) : vec3(0.45, 0.92, 1.0));',
+'    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.18 + tcTint * 0.26, tcCh * uFlash * 0.65);',
+'  }'].join('\n'));
+}
 };
-mat.customProgramCacheKey=function(){return'tc-stadium-boards-'+key;};
+mat.customProgramCacheKey=function(){return'tc-stadium-boards-'+key+'-v2';};
 return mat;
 }
 function patchDeck(mat,uni){
@@ -2812,7 +2829,7 @@ var bc=boardCells(spons,st,ctx.venue);
 var as=texSize(ATLAS,ctx.detail.textureScale),cv=makeCanvas(as,as);
 drawBoardsAtlas(cv,bc.cells,st.led,null);
 var tex=ctx.tex(canvasTexture(cv,{aniso:ctx.aniso}));
-var uni=ctx.boardUni={uShift:{value:0},uCount:{value:bc.count},uFlash:{value:0},uFlashIdx:{value:CELL.SIX}};
+var uni=ctx.boardUni={uShift:{value:0},uCount:{value:bc.count},uFlash:{value:0},uFlashIdx:{value:CELL.SIX},uTime:{value:0},uFlashKind:{value:0}};
 var mat=st.led?new THREE.MeshBasicMaterial({map:tex,toneMapped:false}):new THREE.MeshLambertMaterial({map:tex});
 ctx.mat(patchBoards(mat,uni,st.led?'led':'lit'));
 
@@ -2861,7 +2878,7 @@ ctx.counts.boards=list.length;
 }
 
 
-var AIR_NEAR=72;
+var AIR_NEAR=64;
 function buildAtmosphere(ctx,scene){
 var st=ctx.st,sk=st.sky,grp=ctx.group;
 var sp=new THREE.Vector3().fromArray(st.sunPos);
@@ -2876,17 +2893,25 @@ sun.position.copy(target).addScaledVector(sp.clone().normalize(),100);
 sun.target.position.copy(target);
 sun.castShadow= !!ctx.q.shadows;
 if(sun.castShadow){
-var ms=ctx.q.shadowMapSize||1024;
+var ms=ctx.q.shadowMapSize||(ctx.detail.tier==='high'?2048:1024);
 sun.shadow.mapSize.set(ms,ms);
 var sc=sun.shadow.camera;
-sc.left= -18;sc.right=18;sc.top=18;sc.bottom= -18;sc.near=70;sc.far=135;
+sc.left= -26;sc.right=26;sc.top=26;sc.bottom= -26;sc.near=62;sc.far=145;
 sc.updateProjectionMatrix();
-sun.shadow.bias= -0.0006;sun.shadow.normalBias=0.02;
+sun.shadow.bias= -0.0005;sun.shadow.normalBias=0.025;
 }
+var rimHex=ctx.time==='night'?'#B8D6FF':ctx.time==='dusk'?'#FFD296':'#FFE4B5';
+var rimInt=ctx.time==='night'?0.42:ctx.time==='dusk'?0.38:0.26;
+var rim=new THREE.DirectionalLight(lin(rimHex),rimInt);
+rim.name='rim';
+rim.castShadow=false;
+var rimDir=sp.clone().normalize();
+rim.position.set(-rimDir.x*75,Math.max(22,rimDir.y*48),-rimDir.z*75);
+rim.target.position.copy(target);
 var amb=new THREE.AmbientLight(lin(st.amb[0]),st.amb[1]);
 amb.name='ambient';
-grp.add(hemi,sun,sun.target,amb);
-ctx.lights={sun:sun,hemi:hemi,ambient:amb};
+grp.add(hemi,sun,sun.target,rim,rim.target,amb);
+ctx.lights={sun:sun,hemi:hemi,ambient:amb,rim:rim};
 
 
 ctx.myBackground=lin(st.fog[0]).clone();
@@ -3238,6 +3263,12 @@ sun.position.set(tp.x+_ck.dir.x*100,tp.y+_ck.dir.y*100,tp.z+_ck.dir.z*100);
 sun.updateMatrix();sun.updateMatrixWorld(true);
 Lg.hemi.groundColor.copy(A.hemiGround).lerp(B.hemiGround,t);
 Lg.ambient.color.copy(A.ambCol).lerp(B.ambCol,t).lerp(N.ambCol,lk);
+if(Lg.rim){
+var rimNight=clamp(nightW+lamps*0.55,0,1);
+Lg.rim.color.copy(lin('#FFD296')).lerp(lin('#B8D6FF'),rimNight);
+Lg.rim.intensity=0.26+0.14*clamp(A.wu+(B.wu-A.wu)*t,0,1)+0.16*rimNight;
+Lg.rim.position.set(-_ck.dir.x*75,Math.max(22,_ck.dir.y*48),-_ck.dir.z*75);
+}
 }
 
 var wd=A.wd+(B.wd-A.wd)*t,wu=A.wu+(B.wu-A.wu)*t,wn=nightW,s=wd+wu+wn||1;
@@ -3299,6 +3330,7 @@ L.hemi.color.copy(B.hemiCol).lerp(O.hemi,0.75*o);
 L.hemi.intensity=B.hemiI*(1+0.08*o);
 }else L.hemi.intensity=B.hemiI*(1+0.06*o);
 L.ambient.intensity=B.ambI+0.06*o;
+if(L.rim)L.rim.intensity*=clamp(1-0.45*o,0.35,1);
 }
 if(ctx.clouds){
 if(X.cloudBase)ctx.clouds.material.color.copy(X.cloudBase);else ctx.clouds.material.color.setRGB(1,1,1);
@@ -6080,6 +6112,8 @@ L.attr.needsUpdate=true;
 L.k=k;
 }
 if(ctx.glowUni&&ctx.glowUni.uLamp)ctx.glowUni.uLamp.value=k;
+if(ctx.beamUni&&ctx.beamUni.uLamp)ctx.beamUni.uLamp.value=k;
+if(ctx.floodBeams)ctx.floodBeams.visible=k>0.02;
 }
 function finalizeDecks(ctx){
 var grp=ctx.group;
@@ -6099,6 +6133,56 @@ var grp=ctx.group;
 var gm=ctx.detail.glow?ctx.G.build(ctx.glowUni={uGlow:{value:1},uTime:{value:0}}):null;
 if(gm){ctx.geom(gm.geometry);ctx.mat(gm.material);grp.add(gm);ctx.glowMesh=gm;}
 if(ctx.glowUni&&ctx.glowUni.uLamp)ctx.glowUni.uLamp.value=ctx.time==='day'?0:1;
+var beamSrc=(ctx.floodsAll&&ctx.floodsAll.length)?ctx.floodsAll:ctx.floods;
+if(beamSrc&&beamSrc.length&&ctx.detail.glow&&ctx.detail.tier!=='low'&&ctx.detail.tier!=='potato'){
+var beamGrp=new THREE.Group();beamGrp.name='flood-beams';
+var beamUni=ctx.beamUni={uLamp:{value:ctx.time==='day'?0:1},uTime:{value:0},uColor:{value:lin(ctx.time==='night'?'#DCE8FF':'#FFE8BE').clone()}};
+var beamMat=ctx.mat(new THREE.ShaderMaterial({
+uniforms:beamUni,
+vertexShader:[
+'varying vec2 vUv; varying vec3 vNormal; varying vec3 vViewPos;',
+'void main(){',
+'  vUv = uv;',
+'  vNormal = normalize(normalMatrix * normal);',
+'  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+'  vViewPos = -mv.xyz;',
+'  gl_Position = projectionMatrix * mv;',
+'}'].join('\n'),
+fragmentShader:[
+'uniform float uLamp; uniform float uTime; uniform vec3 uColor;',
+'varying vec2 vUv; varying vec3 vNormal; varying vec3 vViewPos;',
+'void main(){',
+'  float edge = pow(abs(dot(normalize(vNormal), normalize(vViewPos))), 1.75);',
+'  float vert = smoothstep(0.0, 0.25, vUv.y) * smoothstep(1.0, 0.14, vUv.y);',
+'  float topFade = smoothstep(1.0, 0.72, vUv.y);',
+'  float shimmer = 0.92 + 0.08 * sin(uTime * 1.4 + vUv.x * 12.566);',
+'  float a = edge * vert * (0.28 + 0.72 * topFade) * uLamp * shimmer * 0.075;',
+'  if (a < 0.002) discard;',
+'  gl_FragColor = vec4(uColor * a, 1.0);',
+'}'].join('\n'),
+transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,toneMapped:false
+}));
+var _bUp=new THREE.Vector3(0,-1,0),_bDir=new THREE.Vector3(),_bSrc=new THREE.Vector3(),_bDst=new THREE.Vector3(0,2,0),_bQ=new THREE.Quaternion();
+for(var bi=0;bi<beamSrc.length;bi++){
+var ft=beamSrc[bi];
+_bSrc.set(ft.x,ft.h+1.2,ft.z);
+_bDir.copy(_bDst).sub(_bSrc);
+var blen=_bDir.length()*0.82;
+if(blen<10)continue;
+var bGeo=ctx.geom(new THREE.ConeGeometry(Math.min(20,blen*0.32),blen,14,1,true));
+bGeo.translate(0,-blen*0.5,0);
+var bm=new THREE.Mesh(bGeo,beamMat);
+bm.position.copy(_bSrc);
+_bQ.setFromUnitVectors(_bUp,_bDir.normalize());
+bm.quaternion.copy(_bQ);
+bm.renderOrder=4;
+bm.matrixAutoUpdate=false;bm.updateMatrix();
+beamGrp.add(bm);
+}
+beamGrp.visible=ctx.time!=='day';
+ctx.floodBeams=beamGrp;
+grp.add(beamGrp);
+}
 if(ctx.bigScreen){
 var b=ctx.bigScreen,smat=ctx.mat(new THREE.MeshBasicMaterial({toneMapped:false}));
 var sgeo=ctx.geom(new THREE.PlaneGeometry(b.w,b.h)),suv=sgeo.attributes.uv;
@@ -6622,7 +6706,7 @@ return SBD.meshes[0].visible;
 
 var WT={overcast:0,rain:0,dew:0,wet:0},WX={o:0,rain:0,dew:0,wet:0,pwet:0},wxBusy=false,umb=0;
 var CV={on:false,t:0,moving:false,idle:0,P:{},hid:false,posed:false};
-var WV={on:false,k:0,a:0,speed:0.34,near:null};
+var WV={on:false,k:0,a:0,speed:0.34,near:null,autoT:0};
 var EV={cur:null,full:false,stage:null,pyroT:0,flashT:0};
 
 function rmNow(){try{return!!(TC.UI&&TC.UI.fx&&TC.UI.fx.reduced&&TC.UI.fx.reduced());}catch(e){return false;}}
@@ -6703,7 +6787,7 @@ if(all&&W.t>W.dur+W.hold){m.visible=false;W.list.length=0;}
 }
 function waveStep(dt){
 var wu=ctx.waveUni,N=WV.near;
-
+if(WV.autoT>0){WV.autoT-=dt;if(WV.autoT<=0){WV.autoT=0;WV.on=false;}}
 WV.k=approach(WV.k,WV.on?1:0,dt*(N?1.6:0.6));
 if(N)WV.a=N.a;
 else if(WV.k>0&& !WV.held)WV.a=(WV.a+WV.speed*dt)%TAU;
@@ -7065,15 +7149,19 @@ ctx.flagMesh.visible=flagWave>0.01||umb>0.01;
 }
 if(ctx.balconyMesh)ctx.balconyMesh.visible=balconyOn&&celebT>0&& !balconyHeld;
 if(ctx.deckUni){ctx.deckUni.uTime.value=t;ctx.deckUni.uBounce.value=Math.max(celeb*share,excite*0.25);}
-if(ctx.glowUni){ctx.glowUni.uTime.value=t;ctx.glowUni.uGlow.value=1+0.25*celeb+0.4*WX.rain;}
+if(ctx.glowUni){ctx.glowUni.uTime.value=t;ctx.glowUni.uGlow.value=1.12+0.34*celeb+0.42*WX.rain+0.1*excite;}
+if(ctx.beamUni)ctx.beamUni.uTime.value=t;
 if(ctx.starUni)ctx.starUni.uTime.value=t;
 if(ctx.waterUnis)for(var wi=0;wi<ctx.waterUnis.length;wi++)ctx.waterUnis[wi].uTime.value=t;
 for(var ai=0;ai<ctx.anims.length;ai++)ctx.anims[ai](t,dt);
 if(ctx.clouds)ctx.clouds.rotation.y=t*0.0025;
 var bu=ctx.boardUni;
 if(bu){
+if(bu.uTime)bu.uTime.value=t;
 if(st.led){var sh=Math.floor(t/7);if(sh!==lastShift){lastShift=sh;bu.uShift.value=sh*2;}}
-bu.uFlash.value=(celebT>0.6&&celebKind&&st.led)?(rmNow()?1:Math.floor((celebDur-celebT)*3.2)%2===0?1:0):0;
+var fl=celebT>0.45&&celebKind&&st.led;
+bu.uFlash.value=fl?(rmNow()?0.85:(0.58+0.42*Math.sin((celebDur-celebT)*9.5))):0;
+if(bu.uFlashKind)bu.uFlashKind.value=fl?(celebKind==='wicket'?3:celebKind==='six'||celebKind==='win'?2:1):0;
 }
 if(ctx.screen){
 ctx.screen.tick();
@@ -7144,8 +7232,11 @@ celebKind=kind;
 celebDur=ov&&opts&&opts.dur>0?clamp(+opts.dur,1.5,20):c.dur;celebT=celebDur;
 celebShare=ov?0.3+0.7*lvl:c.share;
 celebStand=ov?0.55+0.45*lvl:0;
-celebFlags=kind==='six'||kind==='win'||(ov&&lvl>=0.35);
+celebFlags=kind==='four'||kind==='six'||kind==='wicket'||kind==='win'||(ov&&lvl>=0.35);
 balconyOn=ov&&lvl>=0.3;
+if((kind==='six'||kind==='win')&&ctx.waveUni&&!WV.near&&!rmNow()){
+WV.on=true;WV.autoT=kind==='win'?7.2:4.6;WV.speed=kind==='win'?0.48:0.38;
+}
 if(ctx.boardUni)ctx.boardUni.uFlashIdx.value=c.cell;
 var cap=ov?(opts&&typeof opts.screen==='string'&&opts.screen?opts.screen:null):c.screen;
 if(ctx.screen&&cap!==null){

@@ -71,18 +71,18 @@ minScreenFrac:0.0105,
 maxBoost:2.2,
 maxBoostFar:4.5,
 boostNear:12,boostFar:45,
-haloScale:3.5,
-haloOpacity:0.34,
-haloBoost:0.35,
+haloScale:3.9,
+haloOpacity:0.42,
+haloBoost:0.42,
 
 
 rim:[0.86,0.72,0.6],rimZone:[1.25,1.08,0.5],rimPow:2.4,
 outlineScale:2.44,
 outlineOpacity:0.78,
 shadowRadius:0.1,
-trailTime:0.07,
-trailSegs:12,
-trailSpeedLo:13,trailSpeedHi:28,
+trailTime:0.09,
+trailSegs:16,
+trailSpeedLo:12,trailSpeedHi:26,
 teleportSpeed:90
 };
 
@@ -1712,7 +1712,7 @@ state.balls.push(this);
 var TRAIL_STYLES={
 
 
-default:{id:0,span:BALL.trailTime,width:0.8,alpha:0.62,add:0.12,lo:BALL.trailSpeedLo,hi:BALL.trailSpeedHi,sparks:0,far:0,halo:'halo',haloK:1},
+default:{id:0,span:BALL.trailTime,width:0.95,alpha:0.72,add:0.22,lo:BALL.trailSpeedLo,hi:BALL.trailSpeedHi,sparks:0,far:0,halo:'halo',haloK:1.08},
 color:{id:1,span:0.11,width:1.25,alpha:0.95,add:0.3,lo:6,hi:16,sparks:0,far:1,halo:null,haloK:1.15},
 
 flame:{id:2,span:0.16,width:2.1,alpha:1.0,add:0.28,lo:3.5,hi:11,sparks:1,far:1,halo:'fireHalo',haloK:1.35},
@@ -1951,6 +1951,20 @@ var st=this._style;
 var want=this._trailOn?U.smoothstep(st.lo,st.hi,this.speed):0;
 this._trailI=U.damp(this._trailI,want,18,dt);
 if(st.sparks>0&&this._trailI>0.2&&dt>0)this._shedSparks(dt);
+if(this._trailOn&&this.speed>37&&dt>0&&state.inited&&state.glow&&state.quality!=='low'){
+this._spdAcc=(this._spdAcc||0)+Math.min(1.6,(this.speed-35)*0.12)*dt*28;
+var _sn=0;
+while(this._spdAcc>=1&&_sn<3){
+this._spdAcc-=1;_sn++;
+var _ss=spec(),_bk=rnd(0.01,0.045);
+_ss.x=p.x-v.x*_bk+rnd(-0.025,0.025);_ss.y=p.y-v.y*_bk+rnd(-0.025,0.025);_ss.z=p.z-v.z*_bk+rnd(-0.025,0.025);
+_ss.vx=-v.x*0.08+rnd(-0.4,0.4);_ss.vy=-v.y*0.08+rnd(-0.2,0.35);_ss.vz=-v.z*0.08+rnd(-0.4,0.4);
+setCol(_ss,COL.white,COL.spark,0.7);
+_ss.life=rnd(0.07,0.14);_ss.size0=rnd(0.032,0.055)*Math.max(1,scale*0.75);_ss.size1=0.008;
+_ss.alpha=0.58;_ss.fadeStart=0.25;_ss.shape=SH_STREAK;_ss.add=0.75;_ss.drag=3.0;
+if(state.glow.emit(_ss)<0){this._spdAcc=0;break;}
+}
+}
 if(this._trailI<0.01||this._hCount<2){this.trail.visible=false;return;}
 this.trail.visible=true;
 var N=BALL.trailSegs,P=this._tPos,D=this._tDir,i,o;
@@ -2303,34 +2317,35 @@ state.solid.emit(s);
 
 function dustAt(x,y,z,fx,fz){
 var s,i;
-var n=state.quality==='low'?5:8;
+var n=state.quality==='low'?6:11;
 for(i=0;i<n;i++){
 s=spec();
-var a=rnd(0,6.283),h=rnd(0.5,1.6);
-s.x=x+rnd(-0.08,0.08);s.y=y+rnd(0,0.06);s.z=z+rnd(-0.08,0.08);
-s.vx=Math.cos(a)*h+fx*rnd(1.2,2.8);s.vz=Math.sin(a)*h+fz*rnd(1.2,2.8);
-s.vy=rnd(0.35,1.0);
+var a=rnd(0,6.283),h=rnd(0.55,1.85);
+s.x=x+rnd(-0.09,0.09);s.y=y+rnd(0,0.07);s.z=z+rnd(-0.09,0.09);
+s.vx=Math.cos(a)*h+fx*rnd(1.3,3.1);s.vz=Math.sin(a)*h+fz*rnd(1.3,3.1);
+s.vy=rnd(0.4,1.25);
 setCol(s,COL.tan,COL.tanDark,0.95);
 
-s.life=rnd(0.55,0.9);
-s.size0=rnd(0.1,0.16);s.size1=rnd(0.4,0.6);
-s.alpha=rnd(0.38,0.52);s.fadeIn=0.05;s.fadeStart=0.22;
-s.grav= -0.02;s.drag=3.0;
-s.shape=SH_PUFF;s.add=0;s.angle=rnd(0,6.28);s.spin=rnd(-0.8,0.8);
+s.life=rnd(0.58,0.98);
+s.size0=rnd(0.11,0.19);s.size1=rnd(0.46,0.72);
+s.alpha=rnd(0.42,0.58);s.fadeIn=0.05;s.fadeStart=0.2;
+s.grav= -0.025;s.drag=2.8;
+s.shape=SH_PUFF;s.add=0;s.angle=rnd(0,6.28);s.spin=rnd(-0.9,0.9);
 state.solid.emit(s);
 }
-var g=state.quality==='low'?5:9;
+var g=state.quality==='low'?6:12;
 for(i=0;i<g;i++){
 s=spec();
-var b=rnd(0,6.283),hh=rnd(0.4,1.4);
+var b=rnd(0,6.283),hh=rnd(0.5,1.7);
 s.x=x;s.y=y;s.z=z;
-s.vx=Math.cos(b)*hh+fx*rnd(1,3);s.vz=Math.sin(b)*hh+fz*rnd(1,3);s.vy=rnd(1.2,2.8);
-setCol(s,COL.tanDark,null);
-s.life=rnd(0.45,0.8);
-s.size0=rnd(0.025,0.04);
-s.alpha=1;s.fadeStart=0.7;
-s.grav=1;s.drag=0.8;
-s.shape=SH_RECT;s.add=0;s.width=0.6;s.angle=rnd(0,6.28);s.spin=rnd(-8,8);
+s.vx=Math.cos(b)*hh+fx*rnd(1.1,3.2);s.vz=Math.sin(b)*hh+fz*rnd(1.1,3.2);s.vy=rnd(1.4,3.2);
+var isBlade=(i%3===0);
+setCol(s,isBlade?COL.grassDeep:COL.tanDark,null);
+s.life=rnd(0.48,0.88);
+s.size0=isBlade?rnd(0.032,0.055):rnd(0.025,0.042);
+s.alpha=1;s.fadeStart=0.72;
+s.grav=1;s.drag=0.75;
+s.shape=SH_RECT;s.add=0;s.width=isBlade?0.34:0.6;s.angle=rnd(0,6.28);s.spin=rnd(-10,10);
 s.flags=F_GROUND;s.bounce=0.2;
 state.solid.emit(s);
 }
@@ -2695,8 +2710,8 @@ if(state.glow.emit(s)<0)return;
 s=spec();
 s.x=Math.sin(angleRad)*R;s.y=0.45;s.z=Math.cos(angleRad)*R;
 setCol(s,COL.white,COL.cream,0.5);
-s.life=0.32;s.size0=1.1*k;s.size1=2.6*k;s.alpha=0.85;s.fadeStart=0.1;
-s.shape=SH_GLOW;s.add=0.8;
+s.life=0.38;s.size0=1.35*k;s.size1=3.2*k;s.alpha=0.92;s.fadeStart=0.1;
+s.shape=SH_GLOW;s.add=0.92;
 state.glow.emit(s);
 try{FX.dust({x:Math.sin(angleRad)*(R-0.6),y:0.05,z:Math.cos(angleRad)*(R-0.6)},null);}catch(e){}
 }

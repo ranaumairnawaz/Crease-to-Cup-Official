@@ -402,7 +402,14 @@ try{if(TC.Game.pause)TC.Game.pause();}catch(e){}
 },false);
 
 
-canvas.addEventListener('webglcontextrestored',function(){whenShown(function(){flushThen(function(){location.reload();});});},false);
+canvas.addEventListener('webglcontextrestored',function(){
+try{
+if(document.querySelector('.rcpe-ov,.rcxi-wrap,.rc-studio-ov,.rcct-ov,.rctm-ov')){
+wake();scheduleResize();return;
+}
+}catch(e){}
+whenShown(function(){flushThen(function(){location.reload();});});
+},false);
 
 scene=new THREE.Scene();
 camera=new THREE.PerspectiveCamera(50,412/915,0.1,1000);

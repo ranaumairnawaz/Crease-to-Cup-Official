@@ -543,7 +543,8 @@ function openHub(tourId,opts){
           var playB=h('button','rcct-btn rcct-btn--go rcct-btn--sm',{type:'button'},'PLAY');
           playB.addEventListener('click',function(){
             var launch=function(xiMap){
-              closeOverlay();
+              closeOverlay(true);
+              try{if(TC.SquadXI&&typeof TC.SquadXI.close==='function')TC.SquadXI.close(true);}catch(e){}
               var started=CT.playFixture(tour,f.id,function(){
                 openHub(tour.id,{tab:'fixtures',onBack:opts.onBack});
               },xiMap||null);
