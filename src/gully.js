@@ -386,7 +386,7 @@ return out.slice(0,TUNE.wickets);
 G.sample=function(){
 return{result:{won:true,tied:false,runs:46,need:45,wickets:2,wicketsLeft:1,ballsLeft:5,margin:1,text:'Chased 45 with 5 balls to spare.'},
 rec:{tags:[{t:'FIRST WIN IN THE LANE',k:'lime'},{t:'2 THROUGH THE GATE',k:'amber'}],hook:'Win the next one for 2 in a row.',mission:'',
-share:{text:'CREASE TO CAP GULLY\nYOUR STREET 46/2 CHASING 45\nWon it.',title:'Crease to Cap'}},
+share:{text:'MATCHDAY CRICKET GULLY\nYOUR STREET 46/2 CHASING 45\nWon it.',title:'Matchday Cricket'}},
 records:{played:3,won:1,top:1,wall:2},tally:{gate:2,wall:1,tip:1,retired:1},chips:['1','\u2022','6','2','W','2','2','6'],
 card:[{name:'PATTLE',runs:22,balls:14,out:false,ret:true},{name:'GROVE',runs:9,balls:8,out:true,ret:false},
 {name:'MINTY',runs:17,balls:9,out:true,ret:false},{name:'DUNKLEY',runs:6,balls:1,out:false,ret:false}],
@@ -573,7 +573,7 @@ if(d.invite&&TC.GullyInvite&&typeof TC.GullyInvite.result==='function'){try{inv=
 if(inv&&inv.wall)rec.tags.unshift({t:'NEW ON THE WALL',k:'lime'});
 var chips=MDs()&&MDs().overChips?MDs().overChips(st):[];
 var card=G.batCard(st);
-var share=GLUE.recShare(['CREASE TO CAP GULLY · '+(meta?String(meta.name).toUpperCase():'THE LANE'),
+var share=GLUE.recShare(['MATCHDAY CRICKET GULLY · '+(meta?String(meta.name).toUpperCase():'THE LANE'),
 d.side.me+' '+r.runs+'/'+r.wickets+' CHASING '+r.need,r.won?'Won it. '+((d.d.gate|0)?'Through the gate '+(d.d.gate===1?'once.':d.d.gate+' times.'):'Kept it on the ground.'):(d.d.wall|0)?'Lost a ball over the wall. Your turn.':'Lost it. Your turn.']);
 GLUE.ui('show','gully_result',{result:r,rec:{tags:rec.tags,hook:rec.hook,mission:mission||'',share:share},records:rec.rec,tally:clone(d.d),
 chips:chips,card:card,ground:meta?meta.name:'',venue:d.venue,side:d.side,made:d.made,invite:inv,difficultyId:run.setup.difficultyId});
@@ -622,7 +622,7 @@ h('b','num',{text:b.runs+(b.out?'':'*')+' ('+b.balls+')'})]);
 if(moments.length)body.push(h('div','md-gully-rules',{role:'group','aria-label':'House rules this round'},[h('h4','md-board-h',{text:'HOUSE RULES THIS ROUND'}),
 K.statGrid(moments)]));
 body.push(K.statGrid([{k:'WON',v:(R.won|0)+' OF '+(R.played|0)},{k:'BEST RUN',v:R.top>0?String(R.top):'\u2013',hot:R.top>=3},{k:'BALLS FETCHED',v:R.wall|0}]));
-body.push(K.shareCardEl('CREASE TO CAP GULLY',(d.side.me+' '+r.runs+'/'+r.wickets),d.ground?String(d.ground).toUpperCase():''));
+body.push(K.shareCardEl('MATCHDAY CRICKET GULLY',(d.side.me+' '+r.runs+'/'+r.wickets),d.ground?String(d.ground).toUpperCase():''));
 
 var again=d.invite?{label:'TO THE CAREER',fn:function(){m.menu();}}:{label:'AGAIN',fn:function(){m.again();}};
 return K.panel('GULLY',function(){m.menu();},body,K.resultFoot(again,[K.recShareBtn(d.rec),K.hlBtn()]),

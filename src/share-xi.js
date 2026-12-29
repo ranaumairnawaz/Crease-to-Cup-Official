@@ -232,7 +232,7 @@ names++;
 var words=parts.join('|').replace(/\|+$/,''),body=encode32(utf8(words))+check(words);
 var code=PREFIX+VERSION+'-'+grouped(body);
 var who=v.name;
-var text='My Crease to Cap XI: '+who+'.\nPaste this into Crease to Cap: PLAY NOW, QUICK MATCH, YOUR XI.\n'+code;
+var text='My Matchday Cricket XI: '+who+'.\nPaste this into Matchday Cricket: PLAY NOW, QUICK MATCH, YOUR XI.\n'+code;
 var Sh=TC.Share;
 if(Sh&&typeof Sh.withLink==='function')text=Sh.withLink(text,'xi');
 return{code:code,text:text,names:names,kit: !!ownKit,side: !!(parts[1]||parts[2]),skipped:skipped,id:v.id};
@@ -413,7 +413,7 @@ function onKey(ev){if(ev.key==='Escape'&&isOpen()){ev.stopPropagation();close();
 var WHY={
 empty:'Paste the whole message your friend sent. The code starts TONKXI1.',
 none:'There is no XI code in that. It starts TONKXI1.',
-version:'That code is from a newer Crease to Cap. Update the game, then try it again.',
+version:'That code is from a newer Matchday Cricket. Update the game, then try it again.',
 check:'That code is not complete. Copy the whole message again.',
 format:'That code is not complete. Copy the whole message again.',
 side:'That side is not in this version of the game.'
@@ -495,7 +495,7 @@ foot.innerHTML='';
 var sh=btn('btn-primary btn-block','SHARE IT',function(){
 var m2=make(v.id),S=TC.Share;
 if(!m2)return;
-var p=S&&typeof S.message==='function'?S.message(m2.text,'Crease to Cap','xi'):null;
+var p=S&&typeof S.message==='function'?S.message(m2.text,'Matchday Cricket','xi'):null;
 if(p&&typeof p.then==='function')p.then(function(how){
 if(how==='copied')flash('Copied. Paste it into a message.');
 else if(how==='failed'){UI.showCode=true;render(true);flash('No share sheet here. Hold the code to copy it.');}

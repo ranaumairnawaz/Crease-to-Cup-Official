@@ -433,33 +433,41 @@ function playMatch(tour,matchId,onDone,xiOverride){
   });
   fm.human={side:side,bat:true,bowl:true,mode:'both'};
   var finish=function(doneFm){
+    var finishedM=null;
     try{
       var i1=doneFm&&doneFm.innings&&doneFm.innings[0];
       var i2=doneFm&&doneFm.innings&&doneFm.innings[1];
-      if(i1&&i2&&doneFm.result){
+      if(i1&&(i2||doneFm.result)){
         var aFirst=i1.battingSide==='A';
-        var aInn=aFirst?i1:i2,bInn=aFirst?i2:i1;
-        var winner=doneFm.result.winner==='A'?tour.touringTeam:(doneFm.result.winner==='B'?tour.hostTeam:null);
+        var aInn=aFirst?i1:(i2||null),bInn=aFirst?(i2||null):i1;
+        var aRuns=aInn?(aInn.runs|0):0,bRuns=bInn?(bInn.runs|0):0;
+        var rawW=doneFm.result&&doneFm.result.winner;
+        var winner=rawW==='A'?tour.touringTeam:(rawW==='B'?tour.hostTeam:(aRuns>bRuns?tour.touringTeam:(bRuns>aRuns?tour.hostTeam:null)));
         var cardA=extractCard(aInn,tour.touringTeam),cardB=extractCard(bInn,tour.hostTeam);
         recordMatchResult(tour,matchId,{
-          aRuns:aInn.runs|0,aWkts:aInn.wickets|0,aBalls:aInn.balls|0,
-          bRuns:bInn.runs|0,bWkts:bInn.wickets|0,bBalls:bInn.balls|0,
+          aRuns:aRuns,aWkts:aInn?(aInn.wickets|0):0,aBalls:aInn?(aInn.balls|0):0,
+          bRuns:bRuns,bWkts:bInn?(bInn.wickets|0):0,bBalls:bInn?(bInn.balls|0):0,
           winner:winner,drawn:!winner&&m.format==='TEST',
-          summary:doneFm.result.text||(winner?teamMeta(winner).short+' won':'Match tied'),
+          summary:(doneFm.result&&doneFm.result.text)||(winner?teamMeta(winner).short+' won':'Match tied'),
           card:{innA:cardA,innB:cardB},
           milestones:estimateMilestonesFromCard(cardA).concat(estimateMilestonesFromCard(cardB))
         });
+        finishedM=tour.schedule.find(function(x){return x.id===matchId;})||m;
       }
     }catch(e){}
-    if(typeof onDone==='function')onDone(tour);
+    if(typeof onDone==='function')onDone(tour,finishedM,doneFm||null);
   };
   return!!G.playManagerMatch({
     fm:fm,side:side,venue:m.venue||tB.stadium||null,bowlers:true,
     labels:{quit:'BACK',restart:'SIM TO END',quitAgain:'TAP AGAIN TO EXIT'},
     onEnd:finish,
     onHandBack:function(xFm,o){
-      if(o&&o.simToEnd)simulateMatch(tour,matchId);
-      if(typeof onDone==='function')onDone(tour);
+      var mOut=null;
+      if(o&&o.simToEnd){
+        simulateMatch(tour,matchId);
+        mOut=tour.schedule.find(function(x){return x.id===matchId;})||m;
+      }
+      if(typeof onDone==='function')onDone(tour,mOut,xFm||null);
     }
   });
 }

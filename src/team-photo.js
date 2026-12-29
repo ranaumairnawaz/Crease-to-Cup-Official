@@ -61,7 +61,7 @@ var grad=g.createLinearGradient(0,0,0,H);
 grad.addColorStop(0,shade(base,0.55));grad.addColorStop(1,shade(base,0.38));
 g.fillStyle=grad;g.fillRect(0,0,W,H);
 
-var words=[info.title||'CHAMPIONS','CREASE TO CAP'],cw=210,ch=64;
+var words=[info.title||'CHAMPIONS','MATCHDAY CRICKET'],cw=210,ch=64;
 g.textAlign='center';g.textBaseline='middle';
 for(var row=0,y=Math.round(H*SET.band)+34;y<H-10;row++,y+=ch){
 for(var col=0,x=cw/2+(row%2?cw/2:0)-cw;x<W+cw;col++,x+=cw){

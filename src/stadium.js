@@ -1503,7 +1503,7 @@ var p=BOARD_PALETTES[(i+(st.paletteShift||0))%BOARD_PALETTES.length];
 list.push({text:String(all[i%n]).toUpperCase(),bg:p[0],fg:p[1],ac:p[2],deco:i%4});
 }
 list[CELL.CHEER]={text:'WELL PLAYED!',bg:'#14264A',fg:'#F4ECD8',ac:'#C8F03C',deco:5};
-list[CELL.TONK]={text:'CREASE TO CAP',bg:'#C8F03C',fg:'#0E1210',ac:'#B81E2A',deco:4};
+list[CELL.TONK]={text:'MATCHDAY CRICKET',bg:'#C8F03C',fg:'#0E1210',ac:'#B81E2A',deco:4};
 list[CELL.FOUR]={text:'FOUR!',bg:'#14264A',fg:'#C8F03C',ac:'#FFFFFF',deco:5};
 list[CELL.SIX]={text:'SIX!',bg:'#0E1210',fg:'#FF4FA3',ac:'#C8F03C',deco:5};
 list[CELL.OUT]={text:'OUT!',bg:'#B81E2A',fg:'#FFFFFF',ac:'#0E1210',deco:5};
@@ -1511,7 +1511,7 @@ var nc=st.nameCell||{};
 list[CELL.VENUE]={text:String(nc.text||venue.name).toUpperCase(),bg:nc.bg||'#14264A',fg:nc.fg||'#F4ECD8',ac:nc.ac||'#C8F03C',deco:6};
 var ex=st.signCells||[];
 [CELL.EXTRA1,CELL.EXTRA2].forEach(function(c,k){
-var e=ex[k]||{text:'CREASE TO CAP',bg:'#C8F03C',fg:'#0E1210',ac:'#B81E2A'};
+var e=ex[k]||{text:'MATCHDAY CRICKET',bg:'#C8F03C',fg:'#0E1210',ac:'#B81E2A'};
 list[c]={text:String(e.text).toUpperCase(),bg:e.bg,fg:e.fg,ac:e.ac||e.fg,deco:e.deco===undefined?6:e.deco};
 });
 return{cells:list,count:n};
@@ -4112,10 +4112,10 @@ var BD_W=STAGE.w+0.6,BD_WIDE=0.94,BD_SAFE=0.86;
 
 
 
-var BD_LAYOUT={vh:200,words:[9,92],rep:101,pitch:104,tiles:['CREASE TO CAP','BIG BAT BANK']};
+var BD_LAYOUT={vh:200,words:[9,92],rep:101,pitch:104,tiles:['MATCHDAY CRICKET','BIG BAT BANK']};
 function tableLayout(){
 var T=STAND_TABLE,k=512/T.bw,rep=T.bh*k;
-return{vh:(T.h+T.by+T.bh)*k,words:[8,rep-9],rep:rep,pitch:100,board:true,tiles:['CREASE TO CAP','CREASE COLA']};
+return{vh:(T.h+T.by+T.bh)*k,words:[8,rep-9],rep:rep,pitch:100,board:true,tiles:['MATCHDAY CRICKET','CREASE COLA']};
 }
 function clubLayout(){
 var S=CLUB_SET,k=512/S.bw;
@@ -4277,7 +4277,7 @@ for(var i=0;i<lines.length;i++)g.fillText(lines[i],256,y+wP*CAP+i*wP*(CAP+0.22))
 
 var REPEAT={MIN:3,ROW:0.5,ROWS:2};
 function drawRepeat(g,def,L,view,vx0,top){
-var c=def.cols,words=L.tiles&&L.tiles.length?L.tiles:['CREASE TO CAP'],want=L.pitch||100;
+var c=def.cols,words=L.tiles&&L.tiles.length?L.tiles:['MATCHDAY CRICKET'],want=L.pitch||100;
 var n=Math.max(REPEAT.MIN,Math.round(view/want));
 if(n%2===0)n=view/(n-1)<=want*1.3?n-1:n+1;
 var pitch=view/n,rowH=Math.max(18,Math.min(pitch*REPEAT.ROW,(L.vh-top-4)/REPEAT.ROWS)),mid=(n-1)/2;
@@ -6958,7 +6958,7 @@ if(Bd&&Bd.base)Bd.base.forEach(function(c,i){
 if(!c)return;
 if(c.own===undefined)c.own=c.text;
 if(i===CELL.VENUE)c.text=nm.toUpperCase();
-else if(i<MAX_SPONSORS||i===CELL.EXTRA1||i===CELL.EXTRA2)c.text=away&&c.own.indexOf(own)>=0?(i<MAX_SPONSORS?String(spare[i%spare.length]).toUpperCase():'CREASE TO CAP'):c.own;
+else if(i<MAX_SPONSORS||i===CELL.EXTRA1||i===CELL.EXTRA2)c.text=away&&c.own.indexOf(own)>=0?(i<MAX_SPONSORS?String(spare[i%spare.length]).toUpperCase():'MATCHDAY CRICKET'):c.own;
 });
 groundBanners();
 if(Bd)Bd.redraw();

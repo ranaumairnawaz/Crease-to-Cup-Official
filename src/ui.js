@@ -1427,7 +1427,9 @@ capCalls:d.capCalls==='all'||d.capCalls==='key'||d.capCalls==='none'?d.capCalls:
 batControls:d.batControls==='advanced'||d.batControls==='swipe'?d.batControls:'normal',
 running:d.running==='manual'?'manual':'auto',
 
-camera:d.camera==='tv'?'tv':'classic'
+camera:d.camera==='tv'?'tv':'classic',
+commentary:d.commentary!==false,
+commentaryVolume:isNum(d.commentaryVolume)?d.commentaryVolume:0.9
 };
 }
 function mergeSettings(src){
@@ -1436,7 +1438,7 @@ var keys=['difficulty','venue','team','opponent','overs','sound','haptics','qual
 'volume','crowdVolume','loftMode','controlSize','aimStick','controlOpacity','swapSides','leftHanded','fixedSides','hapticsStrength','assist',
 'skipIntros','shortCelebrations','simSpeed','tvReplays','ultraSlow','ceremony','musicVolume','cbTiming','largeText',
 'noHolds','highContrast','bigButtons','running',
-'toss','bcGraphics','clips','fieldAlerts','capCalls','batControls','camera'];
+'toss','bcGraphics','clips','fieldAlerts','capCalls','batControls','camera','commentary','commentaryVolume'];
 for(var i=0;i<keys.length;i++)if(hasOwn.call(src,keys[i])&&src[keys[i]]!==undefined)S.settings[keys[i]]=src[keys[i]];
 
 }
@@ -6255,39 +6257,17 @@ var LOGO_T='translate(340 118) rotate(-5) skewX(-7)';
 
 function logoSVG(cls,opts){
 opts=opts||{};
-var use=function(attrs,dy){
-return'<use xlink:href="#tcl-word"'+(dy?' y="'+dy+'"':'')+' '+attrs+'/>';
-};
-var word=
-'<g transform="'+LOGO_T+'">'+
-
-'<g filter="url(#tcl-soft)" opacity=".42">'+use('fill="#07101F" stroke="#07101F" stroke-width="30" stroke-linejoin="round"',24)+'</g>'+
-use('fill="#0E1210" stroke="#0E1210" stroke-width="27" stroke-linejoin="round"',13)+
-use('fill="#0E1210" stroke="#0E1210" stroke-width="27" stroke-linejoin="round"',6)+
-use('fill="#0E1210" stroke="#0E1210" stroke-width="27" stroke-linejoin="round"')+
-
-use('fill="#5E8A10" stroke="#5E8A10" stroke-width="10" stroke-linejoin="round"',9)+
-use('fill="#0E1210" stroke="#0E1210" stroke-width="14" stroke-linejoin="round"')+
-use('fill="url(#tcl-face)" stroke="url(#tcl-face)" stroke-width="9" stroke-linejoin="round"')+
-'<g clip-path="url(#tcl-clip)"><rect x="-320" y="-86" width="640" height="78" fill="url(#tcl-gloss)"/></g>'+
-'</g>';
-
-
-var ribbon=
-'<g transform="translate(340 262) rotate(-3) skewX(-10)">'+
-'<path d="M-236 -18H-176V36H-236L-218 9Z" fill="#6E0E17" stroke="#0E1210" stroke-width="6" stroke-linejoin="round" transform="translate(0 10)"/>'+
-'<path d="M236 -18H176V36H236L218 9Z" fill="#6E0E17" stroke="#0E1210" stroke-width="6" stroke-linejoin="round" transform="translate(0 10)"/>'+
-'<rect x="-200" y="-32" width="400" height="66" rx="6" fill="#0E1210" transform="translate(0 9)"/>'+
-'<rect x="-200" y="-32" width="400" height="66" rx="6" fill="url(#tcl-rib)" stroke="#0E1210" stroke-width="6" stroke-linejoin="round"/>'+
-'<rect x="-192" y="-26" width="384" height="10" rx="4" fill="#FFFFFF" opacity=".16"/>'+
-'<path d="M-184 -21H184M-184 23H184" stroke="#F4ECD8" stroke-opacity=".6" stroke-width="2.4" stroke-dasharray="8 7" stroke-linecap="round"/>'+
-'<text x="0" y="20" text-anchor="middle" class="logo-cricket logo-cricket--sh" textLength="240" lengthAdjust="spacingAndGlyphs">TO CAP</text>'+
-'<text x="0" y="16" text-anchor="middle" class="logo-cricket" textLength="240" lengthAdjust="spacingAndGlyphs">TO CAP</text>'+
-'</g>';
-var svg='<svg class="logo '+(cls||'')+'" viewBox="0 0 680 318" role="img" aria-label="Crease to Cap" focusable="false">'+word+ribbon+'</svg>';
-if(!opts.shine)return svg;
-return svg+'<svg class="logo logo-shine" viewBox="0 0 680 318" aria-hidden="true" focusable="false">'+
-'<g transform="'+LOGO_T+'"><g clip-path="url(#tcl-clip)"><rect class="logo-shine-bar" x="-420" y="-110" width="110" height="220" fill="url(#tcl-shine)" transform="skewX(-22)"/></g></g></svg>';
+var svg='<svg class="logo mdc-logo '+(cls||'')+'" viewBox="0 0 680 280" role="img" aria-label="Matchday Cricket" focusable="false">'+
+'<defs>'+
+'<linearGradient id="mdc-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF7EC"/><stop offset="1" stop-color="#2CE0D4"/></linearGradient>'+
+'<linearGradient id="mdc-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8142"/><stop offset="1" stop-color="#F25C19"/></linearGradient>'+
+'</defs>'+
+'<g transform="translate(340 132) skewX(-8)">'+
+'<text x="0" y="-12" text-anchor="middle" font-family="Barlow Condensed, Impact, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="122" letter-spacing="4" fill="#FFFFFF" stroke="#08121E" stroke-width="10" paint-order="stroke">MATCHDAY</text>'+
+'<rect x="-250" y="6" width="500" height="8" rx="4" fill="url(#mdc-orange)"/>'+
+'<text x="0" y="96" text-anchor="middle" font-family="Barlow Condensed, Impact, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="94" letter-spacing="14" fill="url(#mdc-teal)" stroke="#08121E" stroke-width="8" paint-order="stroke">CRICKET</text>'+
+'</g></svg>';
+return svg;
 }
 
 
@@ -6295,17 +6275,18 @@ function buildLoading(d){
 E.ldText=h('div','ld-text rc-ld-text');
 E.ldFill=h('span','ld-fill rc-ld-fill');
 E.ldBar=h('div','ld-bar rc-ld-bar',{role:'progressbar','aria-valuemin':'0','aria-valuemax':'100'},E.ldFill);
-var el=h('div','rc-ld-screen',{role:'dialog','aria-label':'Loading'},[
-h('img','rc-ld-bg',{src:'/src/assets/images/rc_loading_splash_1797706930027.jpg',alt:'','aria-hidden':'true'}),
+var el=h('div','rc-ld-screen',{role:'dialog','aria-label':'Loading Matchday Cricket'},[
+h('img','rc-ld-bg',{src:'./src/assets/images/rc_loading_splash_1797706930027.jpg',alt:'','aria-hidden':'true'}),
 h('div','rc-ld-scrim',{'aria-hidden':'true'}),
 h('div','rc-ld-content',null,[
-h('div','rc-ld-brand-wrap',null,[
-h('div','rc-ld-swoosh',{'aria-hidden':'true'}),
+h('div','rc-ld-brand-wrap mdc-ld-lockup',null,[
+h('img','rc-ld-badge',{src:'./src/assets/images/matchday_cricket_icon_1798579510810.jpg',alt:'Matchday Cricket emblem',width:'112',height:'112'}),
 h('div','rc-ld-wordmark',null,[
-h('span','rc-ld-w1',{text:'CREASE'}),
-h('span','rc-ld-w2',{text:'TO CAP'})
+h('span','rc-ld-w1',{text:'MATCHDAY'}),
+h('span','rc-ld-bar-accent',{'aria-hidden':'true'}),
+h('span','rc-ld-w2',{text:'CRICKET'})
 ]),
-h('div','rc-ld-tag',{text:d&&d.cut?'NEXT INNINGS':'MATCHDAY CRICKET'})
+h('div','rc-ld-tag',{text:d&&d.cut?'NEXT INNINGS':'PLAY EVERY BALL'})
 ])
 ]),
 h('div','rc-ld-foot',null,[
@@ -6625,16 +6606,16 @@ return el;
 }
 
 var BENTO_IMG={
-qp:'/src/assets/images/bento_quick_play_1797631226256.jpg',
-career:'/src/assets/images/bento_career_player_1797631227392.jpg',
-mgr:'/src/assets/images/bento_manager_trophy_1797631226450.jpg',
-women:'/src/assets/images/bento_womens_cricket_1797631227549.jpg',
-daily:'/src/assets/images/bento_daily_challenge_1797631226707.jpg',
-loading:'/src/assets/images/rc_loading_splash_1797706930027.jpg',
-stadium:'/src/assets/images/rc_stadium_backdrop_1797706930744.jpg',
-heroBatter:'/src/assets/images/rc_hero_batter_1797706932312.jpg',
-trophy:'/src/assets/images/rc_trophy_hero_1797706932179.jpg',
-pnp:'/src/assets/images/bento_pass_and_play_1797711668592.jpg'
+qp:'./src/assets/images/bento_quick_play_1797631226256.jpg',
+career:'./src/assets/images/bento_career_player_1797631227392.jpg',
+mgr:'./src/assets/images/bento_manager_trophy_1797631226450.jpg',
+women:'./src/assets/images/bento_womens_cricket_1797631227549.jpg',
+daily:'./src/assets/images/bento_daily_challenge_1797631226707.jpg',
+loading:'./src/assets/images/rc_loading_splash_1797706930027.jpg',
+stadium:'./src/assets/images/rc_stadium_backdrop_1797706930744.jpg',
+heroBatter:'./src/assets/images/rc_hero_batter_1797706932312.jpg',
+trophy:'./src/assets/images/rc_trophy_hero_1797706932179.jpg',
+pnp:'./src/assets/images/bento_pass_and_play_1797711668592.jpg'
 };
 function bentoBalance(){
 try{if(TC.Coins&&typeof TC.Coins.balance==='function')return Math.max(0,TC.Coins.balance()|0);}catch(e){}
@@ -6816,7 +6797,7 @@ var tmActive=tmList.find(function(t){return t.status!=='complete';})||tmList[0]|
 var tmKicker=tmActive?(tmActive.status==='complete'?'COMPLETED':'RESUME TOUR'):'MULTI-FORMAT';
 var tmSub=tmActive?(upper(tmActive.name)):'T20 \u00b7 ODI \u00b7 TEST SCHEDULE';
 var tourMakerCard=btn('rc-card rc-card--poster rc-card--tourmaker'+(tmActive&&tmActive.status!=='complete'?' is-live':''),[
-bentoCardImg('/src/assets/images/rc_stadium_backdrop_1797706930744.jpg','Stadium lights for a multi-format bilateral tour','rc-poster-bg'),
+bentoCardImg('./src/assets/images/rc_stadium_backdrop_1797706930744.jpg','Stadium lights for a multi-format bilateral tour','rc-poster-bg'),
 h('span','rc-poster-scrim',{'aria-hidden':'true'}),
 h('span','rc-poster-top',null,[h('span','rc-poster-k',{text:tmKicker})]),
 h('span','rc-poster-bot',null,[
@@ -6862,8 +6843,9 @@ btn('rc-util-link','SETTINGS',function(ev){afterPaint(ev,'settings',function(){i
 // Single clean header bar: brand mark left, compact shortcuts right (no user header)
 var topBar=h('header','rc-top rc-top--clean',null,[
 h('div','rc-brand',null,[
-h('span','rc-brand-a',{text:'CREASE '}),
-h('span','rc-brand-b',{text:'TO CAP'})
+h('img','rc-brand-badge',{src:'./src/assets/images/matchday_cricket_icon_1798579510810.jpg',alt:'',width:'32',height:'32'}),
+h('span','rc-brand-a',{text:'MATCHDAY '}),
+h('span','rc-brand-b',{text:'CRICKET'})
 ]),
 utilNav
 ]);
@@ -6887,7 +6869,7 @@ afterPaint(ev,'settings',function(){if(S.screen==='title')openScreen('settings',
 ])
 ]);
 
-var el=h('div','bento-shell rc-shell rc-home-shell',{role:'dialog','aria-label':'Crease to Cap'},[
+var el=h('div','bento-shell rc-shell rc-home-shell',{role:'dialog','aria-label':'Matchday Cricket'},[
 h('div','rc-bg',{'aria-hidden':'true'}),
 topBar,
 h('main','rc-stage',null,[bentoMain()]),
@@ -7692,21 +7674,29 @@ wrap.__input=input;
 return wrap;
 }
 
-var volMaster=null,volCrowd=null,volMusic=null,volBox=null;
+var volMaster=null,volCrowd=null,volMusic=null,volComm=null,volBox=null;
 function makeVols(){
 volMaster=volumeRow('level','MASTER VOLUME',null,'volume','setVolume',function(){sfx('bat_good',{intensity:0.8});});
 volCrowd=volumeRow('crowd','CROWD','The murmur, the cheers, the groans.','crowdVolume','setCrowdVolume',
 function(){sfx('crowd_cheer',{intensity:0.45});});
 
-volMusic=volumeRow('music','MUSIC','The menu theme. Whistled by a man with nowhere to be.','musicVolume','setMusicVolume',function(){});
-volBox=h('div','vols',null,[volMaster,volCrowd,volMusic]);
+volMusic=volumeRow('music','MUSIC','Matchday Cricket anthem theme song.','musicVolume','setMusicVolume',function(){});
+volComm=volumeRow('sound','COMMENTARY VOLUME','Match commentary clips.','commentaryVolume','setCommentaryVolume',function(){
+try{if(TC.CommentaryAudio&&typeof TC.CommentaryAudio.setVolume==='function'){TC.CommentaryAudio.setVolume(S.settings.commentaryVolume);TC.CommentaryAudio.play('six_huge',{force:true});}}catch(e){}
+});
+var commInp=volComm.__input;
+commInp.addEventListener('input',function(){
+try{if(TC.CommentaryAudio&&typeof TC.CommentaryAudio.setVolume==='function')TC.CommentaryAudio.setVolume(Math.round(Number(commInp.value))/100);}catch(e){}
+});
+volBox=h('div','vols',null,[volMaster,volCrowd,volMusic,volComm]);
 syncVols(st.sound!==false);
 return volBox;
 }
 function syncVols(on){
 if(!volBox)return;
 toggle(volBox,'is-muted',!on);
-[volMaster,volCrowd,volMusic].forEach(function(w){w.__input.disabled= !on;});
+[volMaster,volCrowd,volMusic,volComm].forEach(function(w){if(w&&w.__input)w.__input.disabled= !on;});
+if(volComm&&volComm.__input&&S.settings.commentary===false)volComm.__input.disabled=true;
 }
 
 
@@ -8232,8 +8222,9 @@ window.addEventListener('focus',again,false);
 return section('Reminders',[r],'sec--reminders');
 }
 function creditsRow(){
-var r=row('star','CREDITS','Made by Josue Celliers. Licences and thanks.',
-btn('btn-secondary btn-sm set-go',[h('span',null,{text:'VIEW'}),icon('next')],function(){openScreen('credits',null,'settings');},{label:'Credits'}));
+var ct=TC.CONTACT||{name:'Rana Umair Nawaz',location:'Lahore, Pakistan',email:'ranaumairnawaz@gmail.com',whatsapp:'+923164851631'};
+var r=row('star','ABOUT & CONTACT',ct.name+' · '+ct.location+' · Credits & licences.',
+btn('btn-secondary btn-sm set-go',[h('span',null,{text:'VIEW'}),icon('next')],function(){openScreen('credits',null,'settings');},{label:'About and Contact'}));
 
 
 try{var A=TC.Analytics;if(A&&typeof A.teamHold==='function')A.teamHold(r.querySelector('.set-txt'),function(t){toast(t);});}catch(e){}
@@ -8260,7 +8251,7 @@ var RESETS=[
 keys:['loftMode','controlSize','aimStick','controlOpacity','swapSides','leftHanded','fixedSides','haptics','hapticsStrength','inputOffsetMs']},
 {id:'game',label:'GAME',sub:null,
 keys:['pace','skipIntros','shortCelebrations','simSpeed','camera','tvReplays','ultraSlow','ceremony','toss','bcGraphics','clips','fieldAlerts','capCalls','quality','fps']},
-{id:'sound',label:'SOUND',sub:null,keys:['sound','volume','crowdVolume','musicVolume']},
+{id:'sound',label:'SOUND',sub:null,keys:['sound','volume','crowdVolume','musicVolume','commentary','commentaryVolume']},
 {id:'a11y',label:'COMFORT',sub:null,keys:['cbTiming','largeText','noHolds','highContrast','bigButtons']},
 {id:'quick',label:'PLAY NOW SETUP',sub:null,keys:['team','opponent','venue','overs','difficulty']}
 ];
@@ -8375,9 +8366,11 @@ switchBtn(st.clips!==false,'Clip it',function(v){pushSettings({clips:v});})):nul
 section('Graphics',[row('gfx','QUALITY',null,null),qSeg,qNote,
 row('pace','FRAME RATE','30 fps runs cooler and saves battery. 60 is smoother.',null),fpsSeg])
 ];},
-sound:function(){return[
+sound:function(){
+return[
 section('Audio',[
-row('sound','SOUND','Bat noises, crowd, the horn. '+silentNote(),switchBtn(st.sound!==false,'Sound',function(v){pushSettings({sound:v});syncVols(v);})),
+row('sound','SOUND','Bat noises, turf bounce, stumps, and crowd. '+silentNote(),switchBtn(st.sound!==false,'Sound',function(v){pushSettings({sound:v});syncVols(v);})),
+row('sound','COMMENTARY','Custom matchday commentary clips for boundaries, wickets, and key moments.',switchBtn(st.commentary!==false,'Commentary',function(v){pushSettings({commentary:v});syncVols(S.settings.sound!==false);})),
 makeVols()
 ]),
 soundTestSec()
@@ -8441,7 +8434,11 @@ resetSecMake(),
 errSecMake(),
 
 TC.Lab&&TC.Lab.on&&typeof TC.Lab.section==='function'?TC.Lab.section({section:section,row:row,btn:btn,icon:icon,h:h,switchBtn:switchBtn,toast:toast,inMatch:inMatch}):null,
-section('About',[creditsRow()])
+section('About',[
+creditsRow(),
+TC.BugReport&&typeof TC.BugReport.open==='function'?row('help','REPORT A PROBLEM','Email '+(TC.CONTACT?TC.CONTACT.email:'ranaumairnawaz@gmail.com')+' with feedback or bugs.',
+btn('btn-secondary btn-sm set-go',[h('span',null,{text:'REPORT'}),icon('next')],function(){TC.BugReport.open('settings');},{label:'Report a problem'})):null
+])
 ];}
 };
 var tabNow=openT?'controls':panes[S.setTab]?S.setTab:'controls';
@@ -8489,7 +8486,7 @@ head.appendChild(headBadge);
 var sidebar=h('aside','set-tabbar rc-set-tabbar',null,[
 tabs,
 h('div','rc-set-railfoot',{'aria-hidden':'true'},[
-h('span','rc-set-railbrand',{text:'CREASE TO CAP'})
+h('span','rc-set-railbrand',{text:'MATCHDAY CRICKET'})
 ])
 ]);
 var el=h('div','rc-set-screen',{role:'dialog','aria-label':'Settings'},[
@@ -8571,37 +8568,73 @@ if(c&&c.el&& !c.el.parentNode)removeEl(c.el);
 
 
 function buildCredits(){
+var ct=TC.CONTACT||{name:'Rana Umair Nawaz',email:'ranaumairnawaz@gmail.com',location:'Lahore, Pakistan',whatsapp:'+923164851631',whatsappUrl:'https://wa.me/923164851631'};
+function copyText(val,msg){
+var ok=function(){toast(msg);};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(ok,ok);}
+else{try{var ta=document.createElement('textarea');ta.value=val;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();}catch(e){toast(val);}}
+}
 function item(k,title,lines){
 return h('div','cr-item',null,[
 h('span','cr-k',{text:k}),
 h('b','cr-t',{text:title})
 ].concat(lines.map(function(l){return h('p','cr-p',{text:l});})));
 }
+var contactCard=h('div','cr-item mdc-contact-card',null,[
+h('span','cr-k',{text:'DEVELOPER & CONTACT'}),
+h('b','cr-t',{text:ct.name}),
+h('p','cr-p',{text:'Location: '+ct.location}),
+h('div','mdc-contact-grid',null,[
+h('div','mdc-contact-row',null,[
+h('div','mdc-contact-meta',null,[
+h('span','mdc-contact-lbl',{text:'EMAIL'}),
+h('span','mdc-contact-val',{text:ct.email})
+]),
+h('div','mdc-contact-acts',null,[
+h('a','btn btn-secondary btn-sm mdc-contact-link',{href:'mailto:'+ct.email+'?subject='+encodeURIComponent('Matchday Cricket Inquiry')},[h('span','btn-label',{text:'EMAIL'})]),
+btn('btn-ghost btn-sm','COPY',function(){copyText(ct.email,'Email copied');},{label:'Copy email'})
+])
+]),
+h('div','mdc-contact-row',null,[
+h('div','mdc-contact-meta',null,[
+h('span','mdc-contact-lbl',{text:'WHATSAPP'}),
+h('span','mdc-contact-val num',{text:ct.whatsapp})
+]),
+h('div','mdc-contact-acts',null,[
+h('a','btn btn-secondary btn-sm mdc-contact-link mdc-contact-link--wa',{href:ct.whatsappUrl,target:'_blank',rel:'noopener noreferrer'},[h('span','btn-label',{text:'CHAT'})]),
+btn('btn-ghost btn-sm','COPY',function(){copyText(ct.whatsapp,'WhatsApp number copied');},{label:'Copy WhatsApp number'})
+])
+])
+]),
+TC.BugReport&&typeof TC.BugReport.open==='function'?h('div','mdc-contact-report',null,[
+btn('btn-primary btn-sm','REPORT A PROBLEM',function(){TC.BugReport.open('about');},{label:'Report a problem'})
+]):null
+]);
 var body=h('div','panel-body cr-body tx-stagger',null,[
-h('div','cr-top',null,[h('div','cr-logo',{html:logoSVG('cr-logo-svg')}),h('p','cr-lede',{text:'Made with a straight face.'})]),
-
-item('THE GAME','Made by Josue Celliers',['© 2026 Josue Celliers.']),
-
+h('div','cr-top mdc-about-hero',null,[
+h('img','mdc-about-badge',{src:'./src/assets/images/matchday_cricket_icon_1798579510810.jpg',alt:'Matchday Cricket logo',width:'84',height:'84'}),
+h('div','cr-logo',{html:logoSVG('cr-logo-svg')}),
+h('p','cr-lede',{text:'Version '+(TC.VERSION||'1.0.4')+' · Play Every Ball.'})
+]),
+contactCard,
+item('THE GAME','Matchday Cricket',['Developed & maintained by '+ct.name+' · '+ct.location+'.','Realistic 3D cricket featuring custom tournaments, multi-format tours, careers, and live Pass & Play.']),
 item('CRICKET DATA','Cricsheet (cricsheet.org)',[
 'Ball-by-ball records of international, franchise-league and domestic cricket, under the Open Data Commons Attribution License (ODC-BY 1.0): opendatacommons.org/licenses/by/1-0/',
-
-
-'All player names are parodies. Crease to Cap is not affiliated with or endorsed by any player, team, board or league.'
+'Matchday Cricket is an independent fan cricket game and is not affiliated with or endorsed by any player, team, board or league.'
 ]),
-item('3D ENGINE','three.js',['MIT License. © 2010\u20132021 three.js authors.']),
-item('LETTERING','Barlow · Barlow Condensed · Lilita One',['Jeremy Tribby; Juan Montoreano.','SIL Open Font License 1.1.']),
-
-item('SOUND','Music, UI sounds and the crowd',[
-'Menu theme played with the GeneralUser GS sound bank by S. Christian Collins.',
+item('3D ENGINE','three.js',['MIT License. © 2010–2021 three.js authors.']),
+item('LETTERING','Barlow · Barlow Condensed · Lilita One',['Jeremy Tribby; Juan Montoreano.','SIL Open Font License 1.1.']),
+item('SOUND','Music, commentary, UI sounds and the crowd',[
+'Matchday Cricket anthem theme song and custom matchday commentary pack.',
 'UI sounds: Kenney (kenney.nl), CC0.',
 'Crowd and ground recordings (CC0, freesound.org): OroborosNZ; rupertcole; nickmaysoundmusic; szelestamas; burghrecords; thaighaudio; kyles; itmightgetloud.'
 ]),
-h('p','cr-thanks',{text:'Thank you for playing.'})
+h('p','cr-thanks',{text:'Thank you for playing Matchday Cricket.'})
 ]);
-return h('div',null,{role:'dialog','aria-label':'Credits'},h('div','panel',null,[
-panelHeader('CREDITS',function(){goBack();}),
+return h('div',null,{role:'dialog','aria-label':'About Matchday Cricket'},h('div','panel',null,[
+panelHeader('ABOUT & CONTACT',function(){goBack();}),
 body,
-h('div','panel-foot',null,btn('btn-primary btn-block','LOVELY',function(){goBack();}))
+h('div','panel-foot',null,btn('btn-primary btn-block','DONE',function(){goBack();}))
 ]));
 }
 

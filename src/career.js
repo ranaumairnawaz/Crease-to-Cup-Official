@@ -643,7 +643,7 @@ function importCode(str){
 if(typeof str!=='string'|| !str.trim())throw codeError('empty','Paste a save code first.');
 var s=str.replace(/\s+/g,'');
 var parts=s.split('.');
-if(parts.length!==3||parts[0]!==CODE_PREFIX)throw codeError('format',"That isn't a Crease to Cap save code.");
+if(parts.length!==3||parts[0]!==CODE_PREFIX)throw codeError('format',"That isn't a Matchday Cricket save code.");
 var json;
 try{json=utf8Decode(b64Decode(parts[1]));}catch(e){throw codeError('format','That save code is damaged: it could not be decoded.');}
 if(checksum(json)!==parts[2].toLowerCase())throw codeError('checksum','That save code was changed or mistyped.');

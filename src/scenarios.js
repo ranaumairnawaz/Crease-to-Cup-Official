@@ -1107,7 +1107,7 @@ else if(g==='score')what='Added '+num(out.runs,0)+' off '+balls(num(out.balls,0)
 else if(g==='defend'||g==='limit')what='Conceded '+num(out.conceded,0)+' off '+balls(num(out.balls,0))+(out.took?', '+out.took+(out.took===1?' wicket':' wickets'):'');
 }
 var w=week(date),feat=SC.isFeatured(scn.id,date);
-return shareLink('CREASE TO CAP · SCENARIO\n'+scn.title+' '+st+'\n'+(what?what+'. ':'')+(v&&v.line?v.line:'')+
+return shareLink('MATCHDAY CRICKET · SCENARIO\n'+scn.title+' '+st+'\n'+(what?what+'. ':'')+(v&&v.line?v.line:'')+
 (feat?'\nThis week\'s scenarios (week '+w.week+'). Your turn.':''),'scenario');
 };
 
@@ -1411,7 +1411,7 @@ shareText:function(o){
 o=o||{};
 var dn=o.day,st='',i,lines=[],hist=SC.daily.history(o.date,7),row=[],any=0;
 for(i=0;i<3;i++)st+=i<(o.v?o.v.stars|0:0)?'\u2605':'\u2606';
-lines.push('Crease to Cap Daily Challenge, '+dailyLabel(dn));
+lines.push('Matchday Cricket Daily Challenge, '+dailyLabel(dn));
 lines.push(st+'  '+(o.out?measureOf(o.scn,o.out):''));
 hist.forEach(function(x){row.push(x.e?String(x.e.s)+'\u2605':'-');if(x.e&& !x.today)any++;});
 if(any)lines.push('Last 7 days: '+row.join(' '));
@@ -1601,7 +1601,7 @@ if(x.why==='empty')return'Type in the code a friend sent you.';
 if(x.why==='length')return'A code has 8 letters and numbers. That one has '+(x.n|0)+'.';
 if(x.why==='char')return'There is no '+(x.ch==='0'?'zero':x.ch==='1'?'one':x.ch)+' in our codes. Check it and try again.';
 if(x.why==='check')return'That code does not add up. A letter or a number is wrong.';
-if(x.why==='newer')return'That code comes from a newer Crease to Cap. Update the game to play it.';
+if(x.why==='newer')return'That code comes from a newer Matchday Cricket. Update the game to play it.';
 if(x.why==='future')return'That code is for a day that has not happened yet.';
 return'That code does not add up. Check it and try again.';
 },
@@ -1635,7 +1635,7 @@ else mine=num(out.took,0)+' for '+num(out.conceded,0)+' off the last over';
 for(i=0;i<3;i++)st+=i<(o.v?o.v.stars:0)?'\u2605':'\u2606';
 what=(o.scn.daily>=0?'THE DAILY CHALLENGE, '+dailyLabel(o.scn.daily)+': ':'')+o.scn.title+' '+st;
 }
-return shareLink('Beat my '+mine+' in Crease to Cap: code '+cFormat(o.code)+'\n'+what+'\nIn Play Now: ENTER A CODE.','challenge');
+return shareLink('Beat my '+mine+' in Matchday Cricket: code '+cFormat(o.code)+'\n'+what+'\nIn Play Now: ENTER A CODE.','challenge');
 }
 };
 

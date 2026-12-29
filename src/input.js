@@ -855,7 +855,7 @@ canShareFile:bridgeHas('shareFile'),
 
 share:function(o){
 o=o||{};
-var text=String(o.text||''),title=String(o.title||'Crease to Cap'),P=root.Promise;
+var text=String(o.text||''),title=String(o.title||'Matchday Cricket'),P=root.Promise;
 if(!P)return null;
 if(bridgeHas('shareText')){
 var ok=false;

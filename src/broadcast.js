@@ -1052,7 +1052,7 @@ if(pr2&&pr2.then)pr2.then(fin,function(){fin('failed');});else fin(pr2);
 });
 var done=press(h('button','cl-done',{type:'button',text:'DONE'}),function(){try{if(typeof o.onClose==='function')o.onClose();}catch(e){report(e,'clip.close');}});
 append(el,[h('div','cl-kick',null,h('span',null,{text:o.video?'YOUR CLIP':'YOUR PICTURE'})),
-h('div','cl-card',null,[media,h('div','cl-side',null,[h('b','cl-title',{text:upper(o.title||'CREASE TO CAP')}),o.line?h('span','cl-line',{text:upper(o.line)}):null,share,done,note])])]);
+h('div','cl-card',null,[media,h('div','cl-side',null,[h('b','cl-title',{text:upper(o.title||'MATCHDAY CRICKET')}),o.line?h('span','cl-line',{text:upper(o.line)}):null,share,done,note])])]);
 return el;
 };
 
@@ -1408,7 +1408,7 @@ if(file&&nav().canShare&&nav().share){
 var ok=false;
 try{ok=nav().canShare({files:[file]});}catch(e2){ok=false;}
 if(ok){
-return nav().share({files:[file],title:'Crease to Cap',text:text||''}).then(function(){return'shared';},function(err){
+return nav().share({files:[file],title:'Matchday Cricket',text:text||''}).then(function(){return'shared';},function(err){
 return err&&err.name==='AbortError'?'cancelled':download(blob,name);
 });
 }
@@ -1455,7 +1455,7 @@ clear:function(){log=[];seen={};try{window.localStorage.removeItem(KEY);}catch(e
 report:function(){
 var L=load(),lines=[],d=null;
 try{d=TC.Main&&TC.Main.adaptiveState?TC.Main.adaptiveState():null;}catch(e){d=null;}
-lines.push('Crease to Cap error log');
+lines.push('Matchday Cricket error log');
 lines.push('Version: '+(TC.VERSION||'?')+(TC.Native&&TC.Native.appVersion?' (app '+TC.Native.appVersion+')':''));
 lines.push('Device: '+(nav().userAgent||'?'));
 lines.push('Screen: '+(window.screen?window.screen.width+'x'+window.screen.height:'?')+' @'+(window.devicePixelRatio||1));

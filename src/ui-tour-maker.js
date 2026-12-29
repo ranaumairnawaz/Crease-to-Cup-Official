@@ -1,5 +1,5 @@
 /* Multi-Format Tour Maker UI (TC.TourMakerUI)
- * Full-screen mobile-landscape responsive UI matching Crease to Cap.
+ * Full-screen mobile-landscape responsive UI matching Matchday Cricket.
  * Uses persistent DOM nodes with targeted in-place updates so tapping teams,
  * Play As toggles, steppers, overs chips, and schedule controls is instant
  * and never destroys the clicked element or freezes touch capture.
@@ -860,7 +860,10 @@ function openHub(tourId,opts){
               var launch=function(xiData){
                 closeOverlay(true);
                 try{if(TC.SquadXI&&typeof TC.SquadXI.close==='function')TC.SquadXI.close(true);}catch(e){}
-                var ok=TM.playMatch(tour,m.id,function(){openHub(tour.id,opts);},xiData||null);
+                try{if(TC.ModesUI&&typeof TC.ModesUI.hideAll==='function')TC.ModesUI.hideAll();}catch(e2){}
+                var ok=TM.playMatch(tour,m.id,function(updatedTour,finishedM){
+                  openHub(tour.id,{onBack:opts.onBack,showResultMatch:finishedM||null});
+                },xiData||null);
                 if(!ok){toast('Could not launch match. Try simulating.');openHub(tour.id,opts);}
               };
               if(TC.SquadXI&&typeof TC.SquadXI.openMatchXI==='function'){
@@ -908,6 +911,70 @@ function openHub(tourId,opts){
 
   paint();
   mountOverlay(shell);
+  if(opts.showResultMatch&&opts.showResultMatch.res){
+    var fmRes=opts.showResultMatch,curTour=TM.get(tourId);
+    if(curTour){
+      var am=metaFrom(metaMap,curTour.touringTeam),bm=metaFrom(metaMap,curTour.hostTeam);
+      var wonId=fmRes.res.winner||null,wonMeta=wonId?metaFrom(metaMap,wonId):null;
+      var isWin=wonId&&wonId===curTour.userTeam;
+      var isLoss=wonId&&wonId!==curTour.userTeam;
+      var tone=isWin?'won':(isLoss?'lost':'tie');
+      var potm=null,bestPts= -1;
+      if(fmRes.res.card){
+        [fmRes.res.card.innA,fmRes.res.card.innB].forEach(function(inn){
+          if(!inn)return;
+          var mp={};
+          (inn.batters||[]).forEach(function(b){if(!b||!b.name)return;var e=mp[b.name]||(mp[b.name]={name:b.name,runs:0,balls:0,wkts:0,bRuns:0,pts:0});e.runs+=b.runs|0;e.balls+=b.balls|0;e.pts+=(b.runs|0)+(b.sixes|0)*2;});
+          (inn.bowlers||[]).forEach(function(w){if(!w||!w.name)return;var e=mp[w.name]||(mp[w.name]={name:w.name,runs:0,balls:0,wkts:0,bRuns:0,pts:0});e.wkts+=w.wickets|0;e.bRuns+=w.runs|0;e.pts+=(w.wickets|0)*24;});
+          Object.keys(mp).forEach(function(k){if(mp[k].pts>bestPts){bestPts=mp[k].pts;potm=mp[k];}});
+        });
+      }
+      var ov=h('div','rcct-sc-ov',{role:'dialog','aria-modal':'true','aria-label':'Match Summary'});
+      var closeSum=function(){if(ov.parentNode)ov.parentNode.removeChild(ov);};
+      var scBtn=fmRes.res.card?h('button','rcct-btn rcct-btn--ghost',{type:'button'},'VIEW FULL SCORECARD'):null;
+      if(scBtn)scBtn.addEventListener('click',function(){
+        sfx('ui_tap');closeSum();
+        showScorecardModal(shell,fmRes.label+' \u00B7 '+am.short+' vs '+bm.short,fmRes.res.card.innA,fmRes.res.card.innB,fmRes.res,metaMap);
+      });
+      var contBtn=h('button','rcct-btn rcct-btn--go',{type:'button'},'CONTINUE');
+      contBtn.addEventListener('click',function(){sfx('ui_tap');closeSum();});
+      var pLine=potm?[potm.runs>0?potm.runs+' ('+potm.balls+')':'',potm.wkts>0?potm.wkts+'/'+potm.bRuns:''].filter(Boolean).join(' · '):'';
+      ov.appendChild(h('div','rcct-sc-card rcct-res-modal',null,[
+        h('div','md-res-banner rc-res-hero md-res-banner--'+tone,null,[
+          h('span','rc-res-eyebrow',{text:String(curTour.name||'TOUR').toUpperCase()+' · '+fmRes.label}),
+          h('b',null,{text:wonMeta?String(wonMeta.name).toUpperCase()+' WIN':(fmRes.res.drawn?'MATCH DRAWN':'MATCH TIED')}),
+          h('span',null,{text:fmRes.res.summary||''})
+        ]),
+        h('div','md-rounds rc-post-versus',null,[
+          h('div','md-round rc-post-side'+(wonId===curTour.touringTeam?' is-win':''),null,[
+            badgeFor(curTour.touringTeam,36,metaMap),
+            h('span','md-round-k',{text:am.short}),
+            h('b','md-round-v num',{text:(fmRes.res.aRuns|0)+'/'+(fmRes.res.aWkts|0)}),
+            h('span','md-round-l num',{text:TM.fmtOv(fmRes.res.aBalls|0)+' OV'})
+          ]),
+          h('div','rc-post-vs',{text:'VS'}),
+          h('div','md-round rc-post-side'+(wonId===curTour.hostTeam?' is-win':''),null,[
+            badgeFor(curTour.hostTeam,36,metaMap),
+            h('span','md-round-k',{text:bm.short}),
+            h('b','md-round-v num',{text:(fmRes.res.bRuns|0)+'/'+(fmRes.res.bWkts|0)}),
+            h('span','md-round-l num',{text:TM.fmtOv(fmRes.res.bBalls|0)+' OV'})
+          ])
+        ]),
+        potm?h('div','rc-motm-card',null,[
+          h('div','rc-motm-info',null,[
+            h('span','rc-motm-k',{text:'PLAYER OF THE MATCH'}),
+            h('b','rc-motm-name',{text:String(potm.name).toUpperCase()}),
+            pLine?h('span','rc-motm-line num',{text:pLine}):null
+          ])
+        ]):null,
+        h('div','rcct-foot-btns',null,[scBtn,contBtn].filter(Boolean))
+      ]));
+      ov.addEventListener('click',function(ev){if(ev.target===ov)closeSum();});
+      shell.appendChild(ov);
+      void ov.offsetWidth;
+      ov.classList.add('is-in');
+    }
+  }
 }
 
 TC.TourMakerUI={

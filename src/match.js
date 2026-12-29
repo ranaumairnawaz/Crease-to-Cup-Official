@@ -1884,8 +1884,8 @@ var avg=ss.sixes?Math.round(ss.totalDist/ss.sixes):0;
 var lines=[nWord(ss.sixes,'six','sixes')+(ss.longest?' · longest '+ss.longest+' m':''),'Best streak '+ss.bestStreak+(ss.fours?' · '+nWord(ss.fours,'four')+' ('+(ss.fours===1?'it does':'they do')+' not count)':'')];
 return{score:ss.score,sixes:ss.sixes,fours:ss.fours,monsters:ss.monsters|0,longest:ss.longest,avgDist:avg,bestStreak:ss.bestStreak,balls:ss.balls,
 medal:medal,cuts:cut,next:nx,
-share:{title:'CREASE TO CAP SIX SMASH · '+ss.score+' PTS',lines:lines,
-text:'Crease to Cap Six Smash: '+nWord(ss.score,'pt','pts')+', '+nWord(ss.sixes,'six','sixes')+', longest '+ss.longest+' m'+(medal?' ('+medal.toUpperCase()+')':'')+'. Beat that.'}};
+share:{title:'MATCHDAY CRICKET SIX SMASH · '+ss.score+' PTS',lines:lines,
+text:'Matchday Cricket Six Smash: '+nWord(ss.score,'pt','pts')+', '+nWord(ss.sixes,'six','sixes')+', longest '+ss.longest+' m'+(medal?' ('+medal.toUpperCase()+')':'')+'. Beat that.'}};
 }
 };
 function weighted(rng,w){

@@ -4,11 +4,11 @@
 
   // High-res generated tournament crest images (with inline SVG fallbacks)
   var TOURN_IMG = {
-    odiwc2027: '/src/assets/images/emblem_odi_wc_2027_1797711668900.jpg',
-    t20wc2028: '/src/assets/images/emblem_t20_wc_2028_1797711669210.jpg',
-    ipl: '/src/assets/images/emblem_ipl_2026_1797711669648.jpg',
-    psl: '/src/assets/images/emblem_psl_2026_1797711671340.jpg',
-    hundred: '/src/assets/images/emblem_the_hundred_1797711671170.jpg'
+    odiwc2027: './src/assets/images/emblem_odi_wc_2027_1797711668900.jpg',
+    t20wc2028: './src/assets/images/emblem_t20_wc_2028_1797711669210.jpg',
+    ipl: './src/assets/images/emblem_ipl_2026_1797711669648.jpg',
+    psl: './src/assets/images/emblem_psl_2026_1797711671340.jpg',
+    hundred: './src/assets/images/emblem_the_hundred_1797711671170.jpg'
   };
 
   var _uid = 0;
@@ -355,7 +355,7 @@
     GCM: { p: '#18753F', s: '#0F4425', r: '#F2EFE4', sh: 'arch', m: 'crescent', t: 'GCM' }
   };
 
-  // Alias normalizer for every ID format used across Crease to Cap
+  // Alias normalizer for every ID format used across Matchday Cricket
   var ALIAS = {
     SA: 'RSA', ZAF: 'RSA',
     SL: 'SRI', LKA: 'SRI',

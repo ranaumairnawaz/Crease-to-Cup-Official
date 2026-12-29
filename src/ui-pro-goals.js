@@ -275,7 +275,7 @@ ctx.beginPath();ctx.arc(fx,fy,fr+8,0,Math.PI*2);ctx.lineWidth=5;ctx.strokeStyle=
 
 ctx.textAlign='left';
 ctx.fillStyle='#CFC6B0';ctx.font='800 32px "Barlow Condensed", "Arial Narrow", sans-serif';
-ctx.fillText('CREASE TO CAP · PRO CAREER',80,100);
+ctx.fillText('MATCHDAY CRICKET · PRO CAREER',80,100);
 ctx.fillStyle='#C8F03C';
 fit(ctx,card.kind==='season'?'SEASON '+card.season:card.retired?'THE CAREER':'THE CAREER SO FAR',CW-520,96,'400 {s}px "Lilita One", "Arial Black", sans-serif');
 ctx.fillText(card.kind==='season'?'SEASON '+card.season:card.retired?'THE CAREER':'THE CAREER SO FAR',80,200);
@@ -324,7 +324,7 @@ return cv;
 }
 function shareText(card){var Gs=G();return Gs?Gs.shareText(card):'';}
 function share(card,cv){
-var Sh=TC.Share,text=shareText(card),words=function(){var SU=TC.ProStoriesUI;if(SU&&typeof SU.share==='function')SU.share(text);else if(Sh&&Sh.message)Sh.message(text,'Crease to Cap');};
+var Sh=TC.Share,text=shareText(card),words=function(){var SU=TC.ProStoriesUI;if(SU&&typeof SU.share==='function')SU.share(text);else if(Sh&&Sh.message)Sh.message(text,'Matchday Cricket');};
 if(!Sh||typeof Sh.file!=='function'|| !cv||typeof cv.toBlob!=='function'){words();return;}
 try{
 cv.toBlob(function(blob){

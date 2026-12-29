@@ -138,10 +138,33 @@ setTimeout(syncMuteBtn,20);
 }
 },false);
 
+function mountTapHint(){
+if(!doc.body||doc.getElementById('ctc-tap-hint'))return;
+if(!(root.matchMedia&&root.matchMedia('(pointer: fine)').matches))return;
+var hint=doc.createElement('div');
+hint.id='ctc-tap-hint';
+hint.className='ctc-tap-straight-hint';
+hint.setAttribute('aria-hidden','true');
+hint.textContent='W / ↑ STRAIGHT · A / ← LEG · D / → OFF · S / ↓ BLOCK';
+doc.body.appendChild(hint);
+setInterval(function(){
+try{
+var G=root.TC&&root.TC.Game;
+var UI=root.TC&&root.TC.UI;
+var scr=UI&&typeof UI.currentScreen==='function'?UI.currentScreen():'';
+var st=G&&typeof G.getState==='function'?G.getState():'';
+var batCtl=G&&typeof G.getSettings==='function'?(G.getSettings()||{}).batControls:'normal';
+var inMatch=!!st&&st!=='title'&&st!=='loading'&&st!=='menu'&&st!=='result'&&st!=='INNINGS_END';
+var show=scr==='none'&&inMatch&&(batCtl==='normal'||!batCtl)&&!doc.documentElement.classList.contains('rc-studio-open');
+hint.classList.toggle('is-on',!!show);
+}catch(e){}
+},400);
+}
+
 if(doc.readyState==='loading'){
-doc.addEventListener('DOMContentLoaded',mountBar);
+doc.addEventListener('DOMContentLoaded',function(){mountBar();mountTapHint();});
 }else{
-mountBar();
+mountBar();mountTapHint();
 }
 
 if('serviceWorker'in navigator){

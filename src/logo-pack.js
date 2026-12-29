@@ -42,7 +42,7 @@ var TC=root.TC=root.TC||{};
 var KIND='tonk-logos',VERSION=1,DB_NAME='tonk-logos',DB_V=1,STORE='img',FLAG='tonk.logos.v1',SEEN='tonk.logos.seen.v1';
 var LIMITS={file:20*1024*1024,images:600,px:256,srcPx:4096,image:8*1024*1024,unzipped:64*1024*1024,
 manifest:512*1024,entries:2000,packName:32,author:24};
-var LINE='This pack is your own file. Crease to Cap does not provide, host or check packs.';
+var LINE='This pack is your own file. Matchday Cricket does not provide, host or check packs.';
 var IMG_RE= /^[A-Za-z0-9 _.()+&,'-]{1,96}\.(png|jpe?g|webp)$/i;
 
 function isObj(o){return!!o&&typeof o==='object'&& !Array.isArray(o);}
@@ -688,7 +688,7 @@ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mk);
 });
 }
 var README=[
-'CREASE TO CAP LOGO PACK TEMPLATE',
+'MATCHDAY CRICKET LOGO PACK TEMPLATE',
 '',
 'Every side in the game is listed in manifest.json, with the game\'s own name and its crest in images/.',
 'To make a pack: put your own picture in images/ in place of a crest, with the same file name',

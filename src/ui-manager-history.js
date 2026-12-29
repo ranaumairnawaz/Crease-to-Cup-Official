@@ -250,7 +250,7 @@ ctx.fillStyle=kit.accent||'#E2B23A';ctx.fillRect(30,0,10,CH);
 ctx.strokeStyle='#0E1210';ctx.lineWidth=10;ctx.strokeRect(5,5,CW-10,CH-10);
 
 ctx.fillStyle='#CFC6B0';ctx.font='800 30px "Barlow Condensed", "Arial Narrow", sans-serif';ctx.textAlign='left';
-ctx.fillText('CREASE TO CAP · MANAGER CAREER',90,92);
+ctx.fillText('MATCHDAY CRICKET · MANAGER CAREER',90,92);
 ctx.fillStyle='#C8F03C';ctx.font='400 78px "Lilita One", "Arial Black", sans-serif';
 ctx.fillText('SEASON '+st.season,90,180);
 if(cimg&&cimg.flag){ctx.save();ctx.fillStyle='#0E1210';ctx.fillRect(CW-300,70,210,140);ctx.drawImage(cimg.flag,CW-294,76,198,128);ctx.restore();}
@@ -310,7 +310,7 @@ var S=TC.Share,t=bits.join(' ');
 return S&&typeof S.withLink==='function'?S.withLink(t,'season'):t;
 }
 function share(st,cv){
-var Sh=TC.Share,text=shareText(st),words=function(){var SU=TC.ProStoriesUI;if(SU&&typeof SU.share==='function')SU.share(text);else if(Sh&&Sh.message)Sh.message(text,'Crease to Cap');};
+var Sh=TC.Share,text=shareText(st),words=function(){var SU=TC.ProStoriesUI;if(SU&&typeof SU.share==='function')SU.share(text);else if(Sh&&Sh.message)Sh.message(text,'Matchday Cricket');};
 if(!Sh||typeof Sh.file!=='function'|| !cv||typeof cv.toBlob!=='function'){words();return;}
 try{
 cv.toBlob(function(blob){

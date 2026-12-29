@@ -149,7 +149,7 @@ line:m===1?'One match in seven days. A careful start.':'Seven days of cricket. Y
 };
 }
 function shareText(c){
-var t='My first week of Crease to Cap: '+c.nums.map(function(x){return x.v+' '+x.k.toLowerCase();}).join(', ')+'.'+
+var t='My first week of Matchday Cricket: '+c.nums.map(function(x){return x.v+' '+x.k.toLowerCase();}).join(', ')+'.'+
 (c.six?' Longest six: '+c.six.toLowerCase().replace(' m',' metres')+'.':'')+(c.moment?' Best: '+c.moment.t.toLowerCase()+'.':'');
 var Sh=TC.Share;
 return Sh&&fn(Sh,'withLink')?Sh.withLink(t,'week'):t;
@@ -293,12 +293,12 @@ ctx.strokeStyle='#0E1210';ctx.lineWidth=10;ctx.strokeRect(5,5,CW-10,CH-10);
 if(crest){var cw=250,chh=Math.round(cw*(crest.height&&crest.width?crest.height/crest.width:1.15));ctx.drawImage(crest,CW-80-cw,70,cw,chh);}
 ctx.textAlign='left';
 ctx.fillStyle='#CFC6B0';ctx.font=BAR.replace('{s}',32);
-ctx.fillText('CREASE TO CAP · '+c.days+' DAYS PLAYED',80,110,CW-460);
+ctx.fillText('MATCHDAY CRICKET · '+c.days+' DAYS PLAYED',80,110,CW-460);
 ctx.fillStyle='#C8F03C';
 fit(ctx,'YOUR FIRST',CW-470,112,LIL,60);ctx.fillText('YOUR FIRST',80,230);
 fit(ctx,'WEEK',CW-470,112,LIL,60);ctx.fillText('WEEK',80,340);
 
-var sideName=c.side?String(c.side.name).toUpperCase():'CREASE TO CAP';
+var sideName=c.side?String(c.side.name).toUpperCase():'MATCHDAY CRICKET';
 ctx.fillStyle='#F4ECD8';
 fit(ctx,sideName,CW-160,64,LIL,34);ctx.fillText(sideName,80,450);
 slab(ctx,80,478,c.label,'#C8F03C');
@@ -353,7 +353,7 @@ function isOpen(){return!!(UI.el&&UI.el.parentNode);}
 function close(){var el=UI.el;UI.el=null;if(el&&el.parentNode)el.parentNode.removeChild(el);}
 function share(){
 var c=UI.c,cv=UI.cv,Sh=TC.Share,text=shareText(c);
-var words=function(){if(Sh&&fn(Sh,'message'))Sh.message(text,'Crease to Cap','week');};
+var words=function(){if(Sh&&fn(Sh,'message'))Sh.message(text,'Matchday Cricket','week');};
 if(!Sh|| !fn(Sh,'file')|| !cv|| !fn(cv,'toBlob')){words();return;}
 try{
 cv.toBlob(function(blob){

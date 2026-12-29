@@ -16,7 +16,14 @@ var TC=root.TC=root.TC||{};
 
 function rc(key,d){var R=TC.Remote;return R&&typeof R.get==='function'?R.get(key,d):d;}
 TC.VERSION='1.0.4';
-TC.NAME='Crease to Cap';
+TC.NAME='Matchday Cricket';
+TC.CONTACT={
+  name:'Rana Umair Nawaz',
+  email:'ranaumairnawaz@gmail.com',
+  location:'Lahore, Pakistan',
+  whatsapp:'+923164851631',
+  whatsappUrl:'https://wa.me/923164851631'
+};
 
 
 var PITCH={

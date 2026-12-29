@@ -1477,7 +1477,7 @@ function share(text){
 if(TC.Share&&typeof TC.Share.withLink==='function')text=TC.Share.withLink(text,'story');
 if(K.hasHandler('onShare')){K.call('onShare',text);return;}
 try{
-if(navigator.share){navigator.share({title:'Crease to Cap',text:text}).catch(function(){});return;}
+if(navigator.share){navigator.share({title:'Matchday Cricket',text:text}).catch(function(){});return;}
 }catch(e){}
 try{
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){K.toast({title:'COPIED',text:'Paste it anywhere.',icon:'share'});});return;}

@@ -394,13 +394,13 @@ var n=what==='hub'?(key==='tour8'?4:key==='ko'?1:2):what==='result'?2: -1;
 var r=S.debugMake({setup:DBG[key],seed:11,n:n,win:what==='end'&&how==='out'?0:what==='end'||key==='ko'||key==='tour8'?1:0.6}),mk=r.mk,v=S.view(mk);
 if(what==='hub'){MU.show('mk_hub',{view:v,next:r.m,play:function(){}});return true;}
 if(what==='result'){
-MU.show('mk_result',{rec:{tags:r.last&&r.last.won?[{t:'WON',k:'lime'}]:[],hook:r.m?'Next: '+S.labelWords(r.m.label)+' against '+r.m.opp.name+'.':'',mission:'',share:{text:'CREASE TO CAP',title:'Crease to Cap'}},
+MU.show('mk_result',{rec:{tags:r.last&&r.last.won?[{t:'WON',k:'lime'}]:[],hook:r.m?'Next: '+S.labelWords(r.m.label)+' against '+r.m.opp.name+'.':'',mission:'',share:{text:'MATCHDAY CRICKET',title:'Matchday Cricket'}},
 result:r.last,match:{label:S.fixtureLabel(mk,mk.fixtures.filter(function(f){return f.id===r.last.fixture;})[0])},view:v,innings:r.last.mine,go:function(){}});
 return true;
 }
 var sum=S.finish(mk,{dry:true});
 MU.show('mk_end',{summary:sum,view:sum.view,champion:mk.champion===mk.team,title:upper(mk.name),kind:mk.kind,
-frame:{tags:mk.champion===mk.team?[{t:mk.kind==='series'?'FIRST SERIES WON':'FIRST TITLE',k:'lime'}]:[],hook:'',mission:'',share:{text:'CREASE TO CAP',title:'Crease to Cap'}}});
+frame:{tags:mk.champion===mk.team?[{t:mk.kind==='series'?'FIRST SERIES WON':'FIRST TITLE',k:'lime'}]:[],hook:'',mission:'',share:{text:'MATCHDAY CRICKET',title:'Matchday Cricket'}}});
 return true;
 };
 })(window.TC=window.TC||{});

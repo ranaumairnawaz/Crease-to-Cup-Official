@@ -2702,11 +2702,11 @@ var rb=Math.max(0.153*w,hx+thighR+0.007),rw=Math.min(rb,0.162*w-0.018);
 var zf=function(y){return lerp(0.7,0.9,U.smoothstep(-0.1,-0.04,y));};
 if(coatCol&&coat!==true)zf=function(){return 0.68;};
 b.add(latheC([[0,-0.132,tr],[rb*0.6,-0.146,tr],[rb*0.99,-0.162,tr],[rb+0.003,-0.13,tr],[rb+0.003,-0.085,tr],
-[rw,-0.05,tr],[rw,-0.05,belt],[rw-0.001,-0.026,belt],[rw-0.001,-0.026,tr],
-[0.12*w,0.0,tr],[0.09*w,0.028,tr],[0.055*w,0.052,tr],[0.02,0.066,tr],[0,0.07,tr]],segP,zf),null);
+[rw,-0.05,tr],[rw,-0.05,belt],[rw-0.001,-0.022,belt],[rw-0.001,-0.022,tr],
+[0.144*w,0.015,tr],[0.138*w,0.052,tr],[0.125*w,0.078,tr],[0.07*w,0.092,tr],[0,0.096,tr]],segP,zf),null);
 if(!far&&(coat===true||!coat)){
-b.add(box(0.038,0.022,0.012),'#C8CDD4',{p:[0,-0.038,rw*zf(-0.038)+0.002],weld:true});
-b.add(box(0.022,0.014,0.014),shade(belt,0.75),{p:[0,-0.038,rw*zf(-0.038)+0.003],weld:true});
+b.add(box(0.036,0.020,0.010),'#C8CDD4',{p:[0,-0.036,rw*zf(-0.036)+0.001],weld:true});
+b.add(box(0.020,0.012,0.012),shade(belt,0.75),{p:[0,-0.036,rw*zf(-0.036)+0.002],weld:true});
 }
 if(check){
 

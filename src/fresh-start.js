@@ -280,7 +280,7 @@ var t=testerRec(),M=TC.Main&&TC.Main.savesScreen;
 if(!t||t.seen|| !M||typeof M.show!=='function'){finish();return false;}
 var seen=function(){t.seen=true;try{ls().setItem(TESTER,JSON.stringify(t));}catch(e){}};
 M.show({kicker:'VERSION 1.0.0',title:'THANK YOU FOR TESTING',
-body:['You played Crease to Cap before it came out. Thank you.',
+body:['You played Matchday Cricket before it came out. Thank you.',
 'Version 1.0.0 starts everyone from the beginning, so your test careers, coins and records are gone.',
 'Anything you paid for is still yours.',
 'Your title screen now says EARLY TESTER.'],

@@ -54,7 +54,7 @@ var KEY='tonk.roster.v1',PREV='tonk.roster.prev.v1',KIND='tonk-names',VERSION=1,
 var CODE_PREFIX='TONKNAMES1',OLD_PREFIX='TONKROSTER1';
 var LIMITS={file:600000,players:6000,teams:600,name:24,short:16,team:28,teamShort:16,code:4,adj:20,
 packName:32,author:24,codeMax:24000,from:5};
-var NOTE='A Crease to Cap name pack. In the game: Settings, MORE, NAMES, OPEN A PACK.';
+var NOTE='A Matchday Cricket name pack. In the game: Settings, MORE, NAMES, OPEN A PACK.';
 
 function isObj(o){return!!o&&typeof o==='object'&& !Array.isArray(o);}
 function has(o,k){return Object.prototype.hasOwnProperty.call(o,k);}

@@ -457,7 +457,7 @@ dn=Math.floor(dn);
 var S=store(),e=S.days[String(dn)];
 if(!e|| !e.d)return'';
 var rf=G.place(dn)==='roof';
-var lines=['Crease to Cap: '+(rf?'The Rooftop':'The Back Garden')+' No. '+G.number(dn)+', '+G.label(dn)];
+var lines=['Matchday Cricket: '+(rf?'The Rooftop':'The Back Garden')+' No. '+G.number(dn)+', '+G.label(dn)];
 lines.push(e.s+' pts · '+e.h+' of '+(e.o||TUNE.targets)+' targets'+(e.l?' · '+e.l+(rf?(e.l===1?' out':' outs')+' over the parapet':(e.l===1?' ball':' balls')+' over the fence'):''));
 if(e.b)lines.push(G.ballLine(e.b));
 var hist=G.history(date||dateOfDay(dn),7),row=[],any=0;
@@ -486,7 +486,7 @@ var rf=G.place(G.OPENED)==='roof',lay=rf?G.roofLayout(G.ROOF_FROM):G.layout(G.OP
 R.score=lay.targets[0].pts+lay.targets[2].pts;R.hits=2;R.got[lay.targets[0].id]=1;R.got[lay.targets[2].id]=1;R.balls=12;R.lost=1;R.log='\u2022\u2022+\u2022x\u2022\u2022+\u2022\u2022\u2022\u2022'.split('');
 var card=G.finish(R);
 return{card:card,counted:true,label:G.label(lay.day),number:G.number(lay.day),place:rf?'roof':'garden',
-rec:{tags:[{t:rf?'FIRST DAY ON THE ROOF':'FIRST DAY IN THE GARDEN',k:'lime'}],hook:rf?'The back garden tomorrow.':'A new garden tomorrow.',mission:'',share:{text:'Crease to Cap: The Back Garden No. 1',title:'Crease to Cap'}},
+rec:{tags:[{t:rf?'FIRST DAY ON THE ROOF':'FIRST DAY IN THE GARDEN',k:'lime'}],hook:rf?'The back garden tomorrow.':'A new garden tomorrow.',mission:'',share:{text:'Matchday Cricket: The Back Garden No. 1',title:'Matchday Cricket'}},
 history:G.history(dateOfDay(lay.day),7),best:null,entry:null};
 };
 
@@ -747,7 +747,7 @@ var share=d.counted?G.shareText(d.dn):'';
 GLUE.ui('show','garden_result',{card:card,counted: !!d.counted,label:G.label(d.dn),number:G.number(d.dn),entry:G.entry(d.dn),best:T.best,place:d.place,
 history:G.history(dateOfDay(d.dn),7),
 home:d.home?{title:d.home.title,line:d.home.line||''}:null,
-rec:{tags:tags,hook:d.home?(d.home.line||'Back to the career next.'):hook,mission:mission||'',share:share?{text:share,title:'Crease to Cap'}:null}});
+rec:{tags:tags,hook:d.home?(d.home.line||'Back to the career next.'):hook,mission:mission||'',share:share?{text:share,title:'Matchday Cricket'}:null}});
 return true;
 },
 leave:function(){

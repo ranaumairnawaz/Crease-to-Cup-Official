@@ -1582,7 +1582,7 @@ if(CARD===c)cardState('done','failed');
 function again(){
 var c=CARD;
 if(!c|| !c.blob)return P().resolve(null);
-var text='Crease to Cap bug report '+(TC.VERSION||'')+(c.note?': '+c.note:'');
+var text='Matchday Cricket bug report '+(TC.VERSION||'')+(c.note?': '+c.note:'');
 return shareFile(c.blob,c.name,text).then(function(how){
 
 if(how==='downloaded'&&TC.Native&&TC.Native.available)how='nosheet';
@@ -1618,12 +1618,41 @@ file.hidden=true;
 var sendB=button('btn-primary btn-block','SEND',function(){send();},null);
 sendB.setAttribute('data-primary','');
 var cancelB=button('btn-ghost btn-block','CANCEL',function(){if(CARD&&CARD.state==='done')again();else close();},null);
+var devEmail=(TC.CONTACT&&TC.CONTACT.email)||'ranaumairnawaz@gmail.com';
+var emailMsg=el('p','bug-support',null,[
+  el('span',null,{text:'Support email: '}),
+  el('b',null,{text:devEmail})
+]);
+var mailNote=el('span','bug-mail-status',{'aria-live':'polite'});
+var mailBtn=button('btn-secondary btn-block','EMAIL REPORT',function(){
+  var noteVal=clip(input.value,NOTE_MAX);
+  var subj='Matchday Cricket Bug Report '+(TC.VERSION||'');
+  var body='Hi Rana Umair Nawaz,\n\n'+(noteVal?('Issue: '+noteVal+'\n\n'):'Describe what happened:\n\n')+'App Version: '+(TC.VERSION||'')+'\nScreen: '+(from||'in-game')+'\n';
+  var a=DOC.createElement('a');
+  a.href='mailto:'+devEmail+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  a.style.display='none';
+  DOC.body.appendChild(a);
+  a.click();
+  DOC.body.removeChild(a);
+  mailNote.textContent='Opening mail app for '+devEmail;
+},'Email bug report to '+devEmail);
+var copyBtn=button('btn-ghost btn-block','COPY EMAIL',function(){
+  var ok=function(){mailNote.textContent='Copied: '+devEmail;try{if(TC.UI&&TC.UI.toast)TC.UI.toast('Email copied');}catch(e){}};
+  if(root.navigator&&root.navigator.clipboard&&root.navigator.clipboard.writeText){
+    root.navigator.clipboard.writeText(devEmail).then(ok,function(){mailNote.textContent=devEmail;});
+  }else{
+    try{
+      var ta=DOC.createElement('textarea');ta.value=devEmail;ta.style.position='fixed';ta.style.opacity='0';
+      DOC.body.appendChild(ta);ta.select();DOC.execCommand('copy');DOC.body.removeChild(ta);ok();
+    }catch(e){mailNote.textContent=devEmail;}
+  }
+},'Copy support email');
 var card=el('div','rpm-card bug-card',{role:'dialog','aria-modal':'true','aria-labelledby':'tc-bug-t'},[
 el('div','rpm-head',null,[
 el('span','rpm-eb',null,[el('span',null,{text:'BUG REPORT'})]),
 el('h2','rpm-title',{id:'tc-bug-t',text:'REPORT A PROBLEM'})
 ]),
-el('div','rpm-body',null,[input,file,what,el('div','rpm-btns',null,[sendB,cancelB])])
+el('div','rpm-body',null,[input,file,what,emailMsg,mailNote,el('div','rpm-btns',null,[sendB,mailBtn,copyBtn,cancelB])])
 ]);
 var box=el('div','tc-modal tc-bug',{'data-noskip':''},[el('div','tc-modal-scrim'),card]);
 host.appendChild(box);

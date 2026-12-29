@@ -5152,7 +5152,7 @@ openModal(content,{cls:'pui-modal-card--edit',label:'Rename '+v.name});
 }
 
 
-var PACK_WHY={format:'That isn\'t a Crease to Cap name pack.',kind:'That isn\'t a Crease to Cap name pack.',check:'That code was changed or mistyped.',
+var PACK_WHY={format:'That isn\'t a Matchday Cricket name pack.',kind:'That isn\'t a Matchday Cricket name pack.',check:'That code was changed or mistyped.',
 version:'That pack is from a newer version of the game. Update the game first.',empty:'That file is empty.',too_big:'That file is too big to be a name pack.',
 read:'The file could not be read. Try again.',none:'This device has no way to pick a file here.'};
 function packWho(m){
@@ -5177,7 +5177,7 @@ return function(){
 keepMeta();
 if(none){say('No names to share yet. Rename a player or side first.','warn');return;}
 var f=NP.makeFile({name:nameIn.value,author:byIn.value});
-var p= !SB?Promise.resolve('failed'):how==='save'?SB.saveText(f.name,f.text,''):SB.shareText(f.name,f.text,'My Crease to Cap names: '+f.count.players+' '+plw(f.count.players,'player')+', '+f.count.teams+' '+plw(f.count.teams,'side')+'. Open it in the game: Settings, MORE, NAMES.');
+var p= !SB?Promise.resolve('failed'):how==='save'?SB.saveText(f.name,f.text,''):SB.shareText(f.name,f.text,'My Matchday Cricket names: '+f.count.players+' '+plw(f.count.players,'player')+', '+f.count.teams+' '+plw(f.count.teams,'side')+'. Open it in the game: Settings, MORE, NAMES.');
 p.then(function(r){
 if(r==='saved')say('Saved: '+f.name+'.','ok');
 else if(r==='downloaded')say('Saved to your downloads: '+f.name+'.','ok');
@@ -5296,7 +5296,7 @@ msg
 function lpApi(){var L=TC.LogoPack;return L&&typeof L.readPack==='function'?L:null;}
 var LOGO_WHY={empty:'That file is empty.',too_big:'That file is too big. A logo pack is 20 MB at most.',
 format:'That isn\'t a logo pack. A pack is a .tonkpack or .zip file.',manifest:'That file has no manifest.json the game can read.',
-kind:'That isn\'t a Crease to Cap logo pack.',version:'That pack is from a newer version of the game. Update the game first.',
+kind:'That isn\'t a Matchday Cricket logo pack.',version:'That pack is from a newer version of the game. Update the game first.',
 encrypted:'That zip has a password. Use one without.',too_many:'That zip holds too many files.',read:'The file could not be read. Try again.',
 none:'This device has no way to pick a file here.',store:'The logos could not be kept on this phone. Try again.',
 svg:'SVG pictures are not taken. Use a PNG, JPG or WEBP.',bad:'That picture could not be read. Use a PNG, JPG or WEBP.',key:'That side is not in this version of the game.'};

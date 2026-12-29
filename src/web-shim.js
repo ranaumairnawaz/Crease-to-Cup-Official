@@ -9,7 +9,7 @@ var blob=new Blob([String(text||'')],{type:'application/json'});
 var url=URL.createObjectURL(blob);
 var a=document.createElement('a');
 a.href=url;
-a.download=name||'crease-to-cap-backup.json';
+a.download=name||'matchday-cricket-backup.json';
 a.style.display='none';
 (document.body||document.documentElement).appendChild(a);
 a.click();

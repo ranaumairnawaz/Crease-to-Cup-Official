@@ -459,18 +459,33 @@ function fmtOv(balls){
 
 function teamStrength(tm){
   if(!tm||!Array.isArray(tm.players)||!tm.players.length)return 68;
-  var sum=0;
-  tm.players.slice(0,11).forEach(function(p){
-    var bt=p.ratings&&p.ratings.bat?((p.ratings.bat.timing||55)+(p.ratings.bat.power||55)+(p.ratings.bat.placement||55))/3:60;
-    var bl=p.ratings&&p.ratings.bowl?((p.ratings.bowl.accuracy||45)+(p.ratings.bowl.pace||45)+(p.ratings.bowl.movement||45))/3:45;
+  var RD=TC.RealData,sum=0,cnt=Math.min(11,tm.players.length);
+  for(var i=0;i<cnt;i++){
+    var p=tm.players[i]||{},rt=p.ratings;
+    if((!rt||!rt.bat||!rt.bowl)&&RD&&typeof RD.player==='function'){
+      try{
+        var rp=RD.player(p.realId||p.id);
+        if(rp&&typeof RD.flatRatings==='function')rt=RD.flatRatings(rp);
+        else if(rp&&rp.ratings)rt=rp.ratings;
+      }catch(e){}
+    }
+    var bt=rt&&rt.bat?((rt.bat.timing||55)+(rt.bat.power||55)+(rt.bat.placement||55))/3:60;
+    var bl=rt&&rt.bowl?((rt.bowl.accuracy||45)+(rt.bowl.pace||45)+(rt.bowl.movement||45))/3:45;
     sum+=Math.max(bt,bl)*0.7+Math.min(bt,bl)*0.3;
-  });
-  return sum/Math.min(11,tm.players.length);
+  }
+  return cnt?sum/cnt:68;
 }
 
 function extractCardFromInn(inn,teamId){
   if(!inn)return{teamId:teamId,runs:0,wkts:0,balls:0,batters:[],bowlers:[]};
   var batters=(inn.batters||[]).filter(function(b){return b&&((b.balls|0)>0||b.out||(b.runs|0)>0);}).map(function(b){
+    var isOut=!!b.out;
+    var how='not out';
+    if(isOut){
+      if(typeof b.out==='string')how=b.out;
+      else if(b.out&&typeof b.out==='object')how=b.out.how||b.out.kind||b.out.text||'out';
+      else how='out';
+    }
     return{
       name:String(b.name||b.short||'Batter'),
       short:String(b.short||b.name||'Batter'),
@@ -479,8 +494,8 @@ function extractCardFromInn(inn,teamId){
       balls:b.balls|0,
       fours:b.fours|0,
       sixes:b.sixes|0,
-      out:!!b.out,
-      how:b.out?(typeof b.out==='string'?b.out:(b.out.how||b.out.kind||'out')):'not out'
+      out:isOut,
+      how:how
     };
   });
   var bowlers=(inn.bowlers||[]).filter(function(w){return w&&((w.balls|0)>0||(w.wickets|0)>0);}).map(function(w){
@@ -728,27 +743,31 @@ function playFixture(tour,fxId,onDone,matchXiMap){
   });
   fm.human={side:side,bat:true,bowl:true,mode:'both'};
   var finish=function(doneFm){
+    var finishedFx=null;
     try{
       var i1=doneFm&&doneFm.innings&&doneFm.innings[0];
       var i2=doneFm&&doneFm.innings&&doneFm.innings[1];
-      if(i1&&i2&&doneFm.result){
+      if(i1&&(i2||doneFm.result)){
         var aFirst=i1.battingSide==='A';
-        var aInn=aFirst?i1:i2,bInn=aFirst?i2:i1;
-        var aRuns=aInn.runs|0,aWkts=aInn.wickets|0,aBalls=aInn.balls|0;
-        var bRuns=bInn.runs|0,bWkts=bInn.wickets|0,bBalls=bInn.balls|0;
-        var winner=doneFm.result.winner==='A'?f.a:(doneFm.result.winner==='B'?f.b:null);
+        var aInn=aFirst?i1:(i2||null),bInn=aFirst?(i2||null):i1;
+        var aRuns=aInn?(aInn.runs|0):0,aWkts=aInn?(aInn.wickets|0):0,aBalls=aInn?(aInn.balls|0):0;
+        var bRuns=bInn?(bInn.runs|0):0,bWkts=bInn?(bInn.wickets|0):0,bBalls=bInn?(bInn.balls|0):0;
+        var rawW=doneFm.result&&doneFm.result.winner;
+        var winner=rawW==='A'?f.a:(rawW==='B'?f.b:(aRuns>bRuns?f.a:(bRuns>aRuns?f.b:null)));
         var cardA=extractCardFromInn(aInn,f.a),cardB=extractCardFromInn(bInn,f.b);
+        var summary=(doneFm.result&&doneFm.result.text)||(winner?teamMeta(winner).short+' won':'Match tied');
         recordResult(tour,fxId,{
           aRuns:aRuns,aWkts:aWkts,aBalls:aBalls,
           bRuns:bRuns,bWkts:bWkts,bBalls:bBalls,
           winner:winner,
-          summary:doneFm.result.text||(winner?teamMeta(winner).short+' won':'Match tied'),
+          summary:summary,
           card:{innA:cardA,innB:cardB},
           milestones:estimateMilestonesFromCard(cardA).concat(estimateMilestonesFromCard(cardB))
         });
+        finishedFx=tour.fixtures.find(function(x){return x.id===fxId;})||f;
       }
     }catch(e){}
-    if(typeof onDone==='function')onDone(tour);
+    if(typeof onDone==='function')onDone(tour,finishedFx,doneFm||null);
   };
   return!!G.playManagerMatch({
     fm:fm,
@@ -758,8 +777,12 @@ function playFixture(tour,fxId,onDone,matchXiMap){
     labels:{quit:'BACK',restart:'SIM TO END',quitAgain:'TAP AGAIN TO EXIT'},
     onEnd:finish,
     onHandBack:function(xFm,o){
-      if(o&&o.simToEnd){simulateFixture(tour,fxId);}
-      if(typeof onDone==='function')onDone(tour);
+      var fxOut=null;
+      if(o&&o.simToEnd){
+        simulateFixture(tour,fxId);
+        fxOut=tour.fixtures.find(function(x){return x.id===fxId;})||f;
+      }
+      if(typeof onDone==='function')onDone(tour,fxOut,xFm||null);
     }
   });
 }
@@ -781,7 +804,7 @@ function computeStats(tour){
       (x.inn.batters||[]).forEach(function(b){
         if(!b||!b.name)return;
         var k=x.team+'::'+b.name.toLowerCase();
-        var e=batMap[k]||(batMap[k]={name:b.name,short:b.short||b.name,team:x.team,runs:0,balls:0,inns:0,outs:0,hs:0,fours:0,sixes:0,fifties:0,hundreds:0});
+        var e=batMap[k]||(batMap[k]={name:b.name,short:b.short||b.name,team:x.team,teamId:x.team,runs:0,balls:0,inns:0,outs:0,hs:0,fours:0,sixes:0,fifties:0,hundreds:0});
         e.runs+=b.runs|0;
         e.balls+=b.balls|0;
         e.inns++;
@@ -796,7 +819,7 @@ function computeStats(tour){
       (x.inn.bowlers||[]).forEach(function(w){
         if(!w||!w.name)return;
         var k=bowlTeam+'::'+w.name.toLowerCase();
-        var e=bwlMap[k]||(bwlMap[k]={name:w.name,short:w.short||w.name,team:bowlTeam,wickets:0,runs:0,balls:0,inns:0,bestW:0,bestR:999});
+        var e=bwlMap[k]||(bwlMap[k]={name:w.name,short:w.short||w.name,team:bowlTeam,teamId:bowlTeam,wickets:0,runs:0,balls:0,inns:0,bestW:0,bestR:999,best:'0/0'});
         e.wickets+=w.wickets|0;
         e.runs+=w.runs|0;
         e.balls+=w.balls|0;
@@ -813,7 +836,7 @@ function computeStats(tour){
     ms.forEach(function(m){
       if(!m||!(m.balls>0))return;
       var opp=m.team===f.a?f.b:f.a;
-      var item={name:m.name,short:m.short||m.name,team:m.team,opp:opp,runs:m.runs|0,balls:m.balls|0,fxLabel:f.label};
+      var item={name:m.name,short:m.short||m.name,team:m.team,teamId:m.team,opp:opp,oppId:opp,runs:m.runs|0,balls:m.balls|0,fxLabel:f.label};
       if(m.kind===100)f100.push(item);
       else if(m.kind===50)f50.push(item);
     });
@@ -829,6 +852,7 @@ function computeStats(tour){
     var e=bwlMap[k];
     e.econ=e.balls>0?Math.round((e.runs*60)/e.balls)/10:0;
     if(e.bestR===999)e.bestR=0;
+    e.best=e.bestW+'/'+e.bestR;
     return e;
   });
 

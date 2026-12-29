@@ -176,7 +176,7 @@ var Sh=TC.Share;
 if(!Sh||typeof Sh.file!=='function')return Promise.resolve('failed');
 var blob=null;
 try{blob=new Blob([m.text],{type:'application/json'});}catch(e){return Promise.resolve('failed');}
-return Sh.file(blob,m.name,'application/json','My Crease to Cap careers: '+names(m.sum)+'. Keep this file safe.');
+return Sh.file(blob,m.name,'application/json','My Matchday Cricket careers: '+names(m.sum)+'. Keep this file safe.');
 }
 
 function nativeSaver(){
@@ -272,7 +272,7 @@ inp.click();
 
 
 var WHY={
-format:'That file is not a Crease to Cap backup.',kind:'That file is not a Crease to Cap backup.',
+format:'That file is not a Matchday Cricket backup.',kind:'That file is not a Matchday Cricket backup.',
 version:'That backup is from a newer version of the game. Update the game first.',
 epoch:TC.FreshStart&&TC.FreshStart.WHY?TC.FreshStart.WHY.backup:'That backup is from a test version of the game. It can\'t be loaded.',
 check:'That backup is damaged. Try another copy of it.',empty:'That file is empty.',

@@ -1,4 +1,4 @@
-/* Crease to Cap — Verified Real-World Jersey Numbers & Back-Plate Helpers (TC.JerseyNumbers) */
+/* Matchday Cricket — Verified Real-World Jersey Numbers & Back-Plate Helpers (TC.JerseyNumbers) */
 (function(root){
 'use strict';
 var TC=root.TC=root.TC||{};

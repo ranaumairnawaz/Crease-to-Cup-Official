@@ -3,13 +3,15 @@
 <head>
   <script>window.TC_RELEASE=1;(function(){try{var l=window.location,q=l.search,qa=["debug","mgrUnlock","mgrShow","mgrCentre","mgrSeed","mgrWatch","mgrSim","mgrTac","mgrBowl","storeMock","pgsMock","women","perflab"];if(!q)return;var keep=q.slice(1).split("&").filter(function(kv){var k=kv.split("=")[0];try{k=decodeURIComponent(k)}catch(e){}return !!kv&&qa.indexOf(k)<0});var s=keep.length?"?"+keep.join("&"):"";if(s!==q&&window.history&&history.replaceState)history.replaceState(null,"",l.pathname+s+l.hash)}catch(e){}})();</script><!-- Money (1.4): a release build (tools/build.mjs; --qa leaves this out) -->
   <meta charset="utf-8">
-  <title>Crease to Cap</title>
+  <title>Matchday Cricket</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#14264A">
+  <meta name="theme-color" content="#08121E">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="screen-orientation" content="landscape">
-  <meta name="description" content="Crease to Cap: time your shots, build your career, and earn your national cap.">
+  <meta name="description" content="Matchday Cricket: realistic 3D cricket, custom tournaments, multi-format tours, careers, and live Pass & Play.">
+  <meta property="og:title" content="Matchday Cricket">
+  <meta property="og:description" content="Matchday Cricket: realistic 3D cricket, custom tournaments, multi-format tours, careers, and live Pass & Play.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
@@ -98,8 +100,8 @@
   <link rel="stylesheet" href="styles-partner.css"><!-- PARTNER-ORDERS (19 Nov): the sim strip's PARTNER chip and its orders -->
   <link rel="stylesheet" href="styles-update.css"><!-- IN-APP-UPDATE (4 Dec): the title's A NEW VERSION IS OUT / RESTART TO UPDATE chip -->
   <link rel="stylesheet" href="styles-perf.css"><!-- E4 (Update 1.3): low-end overrides under html.tier-lowend; keep it last -->
-  <link rel="stylesheet" href="styles-desktop.css">
-  <link rel="stylesheet" href="styles-rc.css?v=31">
+  <link rel="stylesheet" href="styles-desktop.css?v=2">
+  <link rel="stylesheet" href="styles-rc.css?v=37">
 </head>
 <body>
   <div id="app">
@@ -110,9 +112,9 @@
          hold the parse up, and the boot's logo never got to slam in before either, the main thread being busy); TC.UI.init
          replaces it with its own loading screen, which carries on from it. tests/boot-splash.test.mjs keeps it the same as
          ui.js draws it. -->
-    <div id="ui-root" class="tc-ui has-screen" data-screen="loading"><div class="tc-defs" aria-hidden="true"><svg width="0" height="0" focusable="false"><defs><linearGradient id="tcg-lime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEFF9A"></stop><stop offset=".45" stop-color="#C8F03C"></stop><stop offset="1" stop-color="#86B41A"></stop></linearGradient><linearGradient id="tcg-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCF2"></stop><stop offset=".6" stop-color="#F4ECD8"></stop><stop offset="1" stop-color="#D9CBA6"></stop></linearGradient><linearGradient id="tcg-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D23446"></stop><stop offset=".55" stop-color="#B81E2A"></stop><stop offset="1" stop-color="#8E1520"></stop></linearGradient><g id="tcl-word"><text x="0" y="54" text-anchor="middle" font-family="'Lilita One','Arial Black',Impact,sans-serif" font-size="146" letter-spacing="4">CREASE</text></g><clipPath id="tcl-clip"><text x="0" y="54" text-anchor="middle" font-family="'Lilita One','Arial Black',Impact,sans-serif" font-size="146" letter-spacing="4">CREASE</text></clipPath><linearGradient id="tcl-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2FFA8"></stop><stop offset=".38" stop-color="#D4F74A"></stop><stop offset=".72" stop-color="#BDE82E"></stop><stop offset="1" stop-color="#95C81C"></stop></linearGradient><linearGradient id="tcl-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"></stop><stop offset=".7" stop-color="#FFFFFF" stop-opacity=".12"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient><linearGradient id="tcl-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".85"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient><linearGradient id="tcl-rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4424F"></stop><stop offset=".5" stop-color="#C4232F"></stop><stop offset="1" stop-color="#951622"></stop></linearGradient><filter id="tcl-soft" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs></svg></div><div class="tc-screens"><div role="dialog" aria-label="Loading" class="tc-screen tc-screen--loading is-in is-cont rc-ld-screen" data-nav="fade"><img class="rc-ld-bg" src="/src/assets/images/rc_loading_splash_1797706930027.jpg" alt="" aria-hidden="true"><div class="rc-ld-scrim" aria-hidden="true"></div><div class="rc-ld-content"><div class="rc-ld-brand-wrap"><div class="rc-ld-swoosh" aria-hidden="true"></div><div class="rc-ld-wordmark"><span class="rc-ld-w1">CREASE</span><span class="rc-ld-w2">TO CAP</span></div><div class="rc-ld-tag">MATCHDAY CRICKET</div></div></div><div class="rc-ld-foot"><div class="ld-bar rc-ld-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span class="ld-fill rc-ld-fill"></span></div><div class="ld-text rc-ld-text" data-auto="1">Mowing the stripes…</div></div></div></div></div>
+    <div id="ui-root" class="tc-ui has-screen" data-screen="loading"><div class="tc-screens"><div role="dialog" aria-label="Loading Matchday Cricket" class="tc-screen tc-screen--loading is-in is-cont rc-ld-screen" data-nav="fade"><img class="rc-ld-bg" src="./src/assets/images/rc_loading_splash_1797706930027.jpg" alt="" aria-hidden="true"><div class="rc-ld-scrim" aria-hidden="true"></div><div class="rc-ld-content"><div class="rc-ld-brand-wrap mdc-ld-lockup"><img class="rc-ld-badge" src="./src/assets/images/matchday_cricket_icon_1798579510810.jpg" alt="Matchday Cricket emblem" width="112" height="112"><div class="rc-ld-wordmark"><span class="rc-ld-w1">MATCHDAY</span><span class="rc-ld-bar-accent" aria-hidden="true"></span><span class="rc-ld-w2">CRICKET</span></div><div class="rc-ld-tag">PLAY EVERY BALL</div></div></div><div class="rc-ld-foot"><div class="ld-bar rc-ld-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span class="ld-fill rc-ld-fill"></span></div><div class="ld-text rc-ld-text" data-auto="1">Mowing the stripes…</div></div></div></div></div>
   </div>
-  <div class="rc-rotate-guard" aria-live="polite"><div class="rc-rotate-card"><div class="rc-rotate-ic" aria-hidden="true"></div><div class="rc-rotate-title">LANDSCAPE REQUIRED</div><p class="rc-rotate-sub">Rotate your device sideways to play Crease to Cap.</p></div></div>
+  <div class="rc-rotate-guard" aria-live="polite"><div class="rc-rotate-card"><div class="rc-rotate-ic" aria-hidden="true"></div><div class="rc-rotate-title">LANDSCAPE REQUIRED</div><p class="rc-rotate-sub">Rotate your device sideways to play Matchday Cricket.</p></div></div>
 
   <!-- Engine (UMD build, global THREE). tools/build.mjs swaps this CDN tag (and the Google Fonts link above) for
        vendor/three.min.js and vendor/fonts/fonts.css when they exist, so the APK / PWA / single file run fully offline. -->
@@ -122,7 +124,7 @@
        orchestration (game, then the career flow that hooks into it) → main (boot). -->
   <script src="src/web-shim.js"></script><!-- WEB SHIM: browser TonkNative bridge for standalone web play -->
   <script src="src/remote-config.js"></script><!-- REMOTE CONFIG (6 Nov): TC.Remote, the app's tuning values, read once at boot (before core.js: it reads them) -->
-  <script src="src/core.js?v=2"></script>
+  <script src="src/core.js?v=3"></script>
   <script src="src/fresh-start.js"></script><!-- FRESH-START (27 Nov): TC.FreshStart, the one-time clean slate at 1.0.0 (every save wiped, purchases kept), before any script reads a key -->
   <script src="src/lang.js"></script><!-- HINDI-GAME (27 Nov): TC.Lang, the game in Hindi (Settings > LANGUAGE): the words swapped on their way to the screen; English picked = nothing loads -->
   <script src="src/region.js"></script><!-- INDIA-A (28 Nov): TC.Region, the phone's region (IN, PK, BD, LK, AF) for a NEW install's defaults: the Pro's nation, Quick Play's sides and ground, faces and crowds by country, the one-time ENGLISH / हिन्दी card -->
@@ -136,7 +138,7 @@
   <script src="src/data.js"></script>
   <script src="src/umpires.js"></script><!-- UMPIRES (18 Nov): TC.Umpires, each match's two umpires by region and level (women mostly in a women's match), their kit (pure) -->
   <script src="src/crowd-voices.js"></script><!-- AE-WORKER (20 Nov): TC.CrowdVoices, the crowd's voice model; src/audio.js runs it in a Web Worker made from this same file -->
-  <script src="src/audio.js?v=2"></script>
+  <script src="src/audio.js?v=5"></script>
   <script src="src/input.js"></script>
   <script src="src/skip-tap.js"></script><!-- SKIP-ALL (16 Nov): TC.SkipTap, one rule for tap to skip: a single tap anywhere on a skippable moment skips it at once -->
   <script src="src/store.js"></script><!-- MONEY (1.4): TC.Store, match tickets, entitlements, adverts, purchases -->
@@ -162,8 +164,9 @@
   <script src="src/manual-run.js"></script><!-- MANUAL RUNNING (11 Dec): TC.ManualRun, the rule of his own calls (pure) -->
   <script src="src/match.js?v=3"></script>
   <script src="src/commentary.js"></script>
+  <script src="src/commentary-audio.js?v=1"></script>
   <script src="src/impact-rule.js"></script><!-- IMPACT (30 Nov): TC.ImpactRule, the TPL's impact player and the Big Biff League's designated batter and fielder (pure) -->
-  <script src="src/sim.js"></script>
+  <script src="src/sim.js?v=2"></script>
   <script src="src/rare-moments.js"></script><!-- RARE-MOMENTS (19 Nov): TC.Rare, the day's umpire's habit, the front-foot check, the odd dismissals (pure) -->
   <script src="src/small-rules.js"></script><!-- SMALL-RULES (20 Nov): TC.SmallRules, five penalty runs (the helmet, a fake throw) and the home crowd edge (pure) -->
   <script src="src/rain.js"></script><!-- RAIN-WB (19 Nov): TC.Rain, rain in a Pro T20 / ODI: the plan, our own resource table, the revised target, PAR (pure) -->
@@ -181,8 +184,8 @@
   <script src="src/home-folk.js"></script><!-- INDIA-C (28 Nov): TC.HomeFolk, the people at home look like the player (skin, lane kids, names by nation) (pure) -->
   <script src="src/kits.js?v=3"></script><!-- KITS (1.4): TC.Kits, every side's kit design and change kit (dresses the data above), the match clash rule -->
   <script src="src/jersey-numbers.js?v=1"></script><!-- JERSEY-NUMBERS: TC.JerseyNumbers, verified men's/women's/iconic shirt numbers, collision-free auto assignment & contrast ink solver -->
-  <script src="src/qp-studio.js?v=7"></script><!-- V15: Quick Play Custom Kit Studio & Standalone Fantasy Draft -->
-  <script src="src/real-data.js"></script>
+  <script src="src/qp-studio.js?v=10"></script><!-- V15: Quick Play Custom Kit Studio & Standalone Fantasy Draft -->
+  <script src="src/real-data.js?v=2"></script>
   <script src="src/real-data-w.js"></script><!-- (2026-10-25) THE WOMEN'S WORLD: two JSON strings, parsed only for a woman's career (TC.RealData.women) -->
   <script src="src/name-pack.js"></script><!-- NAME-PACK (16 Nov): TC.NamePack, any player and side renamed in every mode, shared as a file (Settings, MORE, NAMES) -->
   <script src="src/logo-pack.js"></script><!-- LOGO-PACK (27 Nov): TC.LogoPack, the player's own team logos from one file, kept on this phone (Settings, MORE, NAMES, LOGOS) -->
@@ -234,8 +237,8 @@
   <script src="src/manager-legends.js"></script><!-- LEGENDS AND HISTORY: TC.ManagerLegends, the all-time XIs, the classic moments (pure) -->
   <script src="src/play-sides.js?v=2"></script><!-- MAKE-A-SERIES (19 Nov): TC.PlaySides, PLAY NOW's sides in sets (NATIONS, THE GREATS; a hook for more) -->
   <script src="src/rep-teams.js?v=1"></script><!-- REPRESENTATIVE / ALL-STAR TEAMS (World, Asia, Africa, Europe, Oceania, Americas XI) & regional pools -->
-  <script src="src/custom-tour.js?v=4"></script><!-- CUSTOM TOURNAMENT ENGINE (fixtures, NRR standings, playoffs/knockouts, AI scorecards, Top 5 stats) -->
-  <script src="src/tour-maker.js?v=4"></script><!-- MULTI-FORMAT TOUR MAKER ENGINE (mix T20, ODI & Test in one bilateral schedule) -->
+  <script src="src/custom-tour.js?v=5"></script><!-- CUSTOM TOURNAMENT ENGINE (fixtures, NRR standings, playoffs/knockouts, AI scorecards, Top 5 stats) -->
+  <script src="src/tour-maker.js?v=5"></script><!-- MULTI-FORMAT TOUR MAKER ENGINE (mix T20, ODI & Test in one bilateral schedule) -->
   <script src="src/manager-club.js"></script><!-- YOUR CLUB (1.4): TC.Manager.club, the editor, contract haggling, loans and injury cover, the planning card -->
   <script src="src/manager-retire.js"></script><!-- RETIRE-MGR (16 Nov): TC.ManagerRetire, TAKE A JOB AS A COACH: a retired Pro's world carried into a Manager career (pure) -->
   <script src="src/manager-charter.js"></script><!-- CONTENT-B2: TC.ManagerCharter, THE CLUB CHARTER (one rule for the club, scored, never enforced; pure) -->
@@ -260,11 +263,11 @@
   <script src="src/pro-heir.js"></script><!-- HEIR (15 Nov): TC.ProHeir, THE HEIR: Alfie, coached by him from 30 (pure) -->
   <script src="src/pro-family.js"></script><!-- FAMILY (16 Nov): TC.ProFamily, THE PEOPLE AT HOME: his mum or dad, his first coach, a mate, a partner at the big moments (pure) -->
   <script src="src/bat-brands.js"></script><!-- BATBRANDS (7 Nov): TC.BatBrands, the bat makers' logos (the 3D bat's sticker and the screens' chips; pure) -->
-  <script src="src/characters.js?v=8"></script>
+  <script src="src/characters.js?v=9"></script>
   <script src="src/shot-clips.js"></script><!-- POSE EDITOR (1.3.14): the owner's authored shots (tools/shot-import.mjs) over the game's clips -->
   <script src="src/lift-roles.js"></script><!-- LIFT-CELEB (22 Nov): who does what at the trophy lift, the game's own clips (TC.LiftRoles) -->
   <script src="src/lift-celeb.js"></script><!-- LIFT-CELEB (b, 22 Nov): new lift celebrations, clip data (TC.LiftCeleb); the owner's yes 23 Nov (LIFT-CELEB-B) -->
-  <script src="src/stadium.js?v=3"></script>
+  <script src="src/stadium.js?v=4"></script>
   <script src="src/venues.js"></script>
   <script src="src/venues-areas.js"></script><!-- THE AREAS (GROUNDS, 18 Nov): a school, a club and a stadium per area, sharing its view -->
   <script src="src/venues-iconic.js"></script><!-- THE ICONIC GROUNDS (ICONIC-GROUNDS, 22 Nov): two free parodies of the most famous grounds -->
@@ -295,7 +298,7 @@
   <script src="src/six-arc.js"></script><!-- MATCH-LOOK (15 Nov): the six replay's arc and metres, a TV stand's wide shot (TC.SixArc) -->
   <script src="src/camera.js?v=3"></script>
   <script src="src/duck-cam.js"></script><!-- DUCK-CAM (5 Dec): TC.DuckCam, the duck on a batter's 0 (the walk-off line, the OUT plate) -->
-  <script src="src/ui.js?v=8"></script>
+  <script src="src/ui.js?v=11"></script>
   <script src="src/hstrip.js"></script><!-- FE5-MISC (16 Nov): every sideways strip fades at the edge with more past it (TC.HStrip) -->
   <script src="src/high-contrast.js"></script><!-- COMFORT-3 (19 Nov): HIGH CONTRAST, html.tc-hc: full-strength words and edges, outlines on the ball, stumps and pitch ring (TC.HighContrast) -->
   <script src="src/comfort-size.js"></script><!-- COMFORT-3 (19 Nov): BIGGER BUTTONS (html.tc-big) and NO HOLDS' confirm card (html.tc-nohold) (TC.ComfortSize) -->
@@ -372,9 +375,9 @@
   <script src="src/catch-nets.js"></script><!-- CATCH-NETS (17 Nov): TC.CatchNets, catch practice beside the nets (a Nets drill) -->
   <script src="src/keeper-nets.js"></script><!-- BALL-AGE (19 Nov): TC.KeeperNets, THE KEEPER'S NETS (a Nets drill for the gloves) -->
   <script src="src/catch-lesson.js"></script><!-- CATCH-LESSON (5 Dec): TC.CatchLesson, the catching lesson after the batting tutorial and the guided first dive's flag -->
-  <script src="src/ui-modes.js?v=12"></script><!-- C-modes (Update 1.3): TC.ModesUI, the mode screens -->
-  <script src="src/ui-custom-tour.js?v=6"></script><!-- CUSTOM TOURNAMENT BUILDER & HUB UI -->
-  <script src="src/ui-tour-maker.js?v=4"></script><!-- MULTI-FORMAT TOUR MAKER UI -->
+  <script src="src/ui-modes.js?v=14"></script><!-- C-modes (Update 1.3): TC.ModesUI, the mode screens -->
+  <script src="src/ui-custom-tour.js?v=8"></script><!-- CUSTOM TOURNAMENT BUILDER & HUB UI -->
+  <script src="src/ui-tour-maker.js?v=6"></script><!-- MULTI-FORMAT TOUR MAKER UI -->
   <script src="src/ui-series.js"></script><!-- MAKE-A-SERIES (19 Nov): TC.SeriesUI, MAKE A SERIES' builder and screens on TC.ModesUI's layer -->
   <script src="src/broadcast.js"></script><!-- C-match (Update 1.3): the broadcast layer (DRS, the toss, cards, captaincy, photo mode, clips, the first five minutes) -->
   <script src="src/field-plot.js"></script><!-- THE FIELD PLOT (8 Nov): TC.FieldPlot, the one bird's-eye field map (the captain's editor, the scoreboard's FIELD tab, the field's flash) -->
@@ -384,7 +387,8 @@
   <script src="src/moments.js"></script><!-- MOMENTS (8 Nov): TC.Moments, the innings break's key moments and the near misses' thresholds (pure) -->
   <script src="src/name-card.js"></script><!-- NAME TAPS (15 Nov): TC.NameCard, a name a button that opens his card -->
   <script src="src/ui-board.js?v=3"></script><!-- LIVE SCOREBOARD (wave 2): TC.BoardUI, the scoreboard panel, the field's flash, the one-time hint -->
-  <script src="src/game.js?v=11"></script>
+  <script src="src/match-intro.js?v=2"></script>
+  <script src="src/game.js?v=15"></script>
   <script src="src/career-flow.js"></script>
   <script src="src/trophy-stage.js"></script><!-- SIM-TROPHY (22 Nov): TC.TrophyStage, the trophy on its stand in the menu world (Quick Play's stage path; the Pro Career's short title moment) -->
   <script src="src/team-photo.js?v=2"></script><!-- KEEPSAKES (22 Nov): TC.TeamPhoto, the team photo drawn from its record; the short moment after a title -->
@@ -396,11 +400,11 @@
   <script src="src/name-guard.js"></script><!-- WEEKLY-REAL (15 Nov): TC.NameGuard, real names (as hashes) kept out of words sent after launch -->
   <script src="src/scenario-weeks.js"></script><!-- WEEKLY-REAL (15 Nov): TC.ScenarioWeeks, THIS WEEK follows the real cricket calendar (built-in or Remote Config) -->
   <script src="src/first-chase.js"></script><!-- OWNER-CALLS-19 (19 Nov): TC.FirstChase, a new player's first Quick Chase asks about 10 an over -->
-  <script src="src/first-five.js"></script><!-- FIRST-FIVE (27 Nov): TC.FirstFive, the first chase's script: one control a ball, the NOW ring, the safe first over, the counters -->
+  <script src="src/first-five.js?v=2"></script><!-- FIRST-FIVE (27 Nov): TC.FirstFive, the first chase's script: one control a ball, the NOW ring, the safe first over, the counters -->
   <script src="src/timing-help.js"></script><!-- BATTING-BALANCE (10 Dec): TC.TimingHelp, EARLY (or LATE) twice running: one line under the chip says what to do -->
   <script src="src/learn-find.js"></script><!-- LEARN-FIND (5 Dec): TC.LearnFind, the title's LEARN TO BAT card: the video link (Remote Config how_to_bat_url) and its analytics -->
   <script src="src/practice-match.js"></script><!-- FTUE (12 Nov): TC.PracticeMatch, the free 5-over practice match after the first chase (the whole team) -->
-  <script src="src/modes.js?v=5"></script><!-- C-modes (Update 1.3): TC.Modes, the Quick Play mode flows -->
+  <script src="src/modes.js?v=7"></script><!-- C-modes (Update 1.3): TC.Modes, the Quick Play mode flows -->
   <script src="src/qp-match.js?v=3"></script><!-- QP-MATCH (30 Nov): TC.QPMatch, PLAY A MATCH (T10, T20, 50 overs, Test; any two sides) and its flow (after modes.js) -->
   <script src="src/match-keep.js"></script><!-- RENDERER-KILLS (12 Dec): TC.MatchKeep, the live match on disk at every dead ball; a match lost with the renderer comes straight back -->
   <script src="src/series.js"></script><!-- MAKE-A-SERIES (19 Nov): TC.Series, MAKE A SERIES / A TOURNAMENT on TC.Comp (after modes.js: its flow) -->
@@ -430,12 +434,12 @@
   <script src="src/save-backup.js"></script><!-- SAVES, 12 Nov: TC.SaveBackup, every career in one file (Settings: SAVE BACKUP) -->
   <script src="src/your-saves.js"></script><!-- YOUR-SAVES, 6 Dec: TC.YourSaves, every career and its older copies, with RESTORE (Settings: SAVE BACKUP) -->
   <script src="src/phone-audio.js"></script><!-- AE-SHELL, 20 Nov: TC.PhoneAudio, the game's sound holds for a phone call; the phone's audio output delay (after store.js: chains TC.Native._push) -->
-  <script src="src/bugreport.js"></script><!-- 1.3.14: TC.BugReport, REPORT A PROBLEM (the flight recorder and the bug file) -->
+  <script src="src/bugreport.js?v=2"></script><!-- 1.3.14: TC.BugReport, REPORT A PROBLEM (the flight recorder and the bug file) -->
   <script src="src/review.js"></script><!-- build item 11: TC.Review, when Google Play's own rating card may be asked for (Android; after analytics.js: its tap) -->
   <script src="src/referrer.js"></script><!-- REFERRER (17 Nov): TC.Referrer, a friend's code from Play's install referrer, opened after the first chase -->
   <script src="src/app-update.js"></script><!-- IN-APP-UPDATE (4 Dec): TC.AppUpdate, Google Play's In-App Updates (FLEXIBLE only): the title's update chip -->
   <script src="src/full-moment.js"></script><!-- FULL-GAME-MOMENT (11 Dec): TC.FullMoment, what the Full Game gives, said once after a first hundred, five-for or trophy (after review.js: its rules ask it) -->
   <script src="src/main.js?v=3"></script>
-  <script src="src/desktop-controls.js"></script>
+  <script src="src/desktop-controls.js?v=2"></script>
 </body>
 </html>

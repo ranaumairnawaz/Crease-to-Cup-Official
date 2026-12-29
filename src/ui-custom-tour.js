@@ -1,5 +1,5 @@
 /* Custom Tournament Creator & Hub UI (TC.CustomTourUI)
- * Full-screen responsive broadcast interface matching Crease to Cap.
+ * Full-screen responsive broadcast interface matching Matchday Cricket.
  * Supports:
  * - Creator: name, format (T10/T20/ODI/Custom Overs), structure (RR+Semis, RR+Playoffs, 2 Groups+KO, Pure KO),
  *   Single/Double round robin, mixed team picker (4-16 teams across All-Stars, Nations, Franchises),
@@ -44,10 +44,18 @@ function toast(msg){
 function closeOverlay(immediate){
   var old=_ov;
   _ov=null;
+  if(immediate){
+    try{
+      if(old&&old.parentNode)old.parentNode.removeChild(old);
+      var all=document.querySelectorAll('.rcct-ov,.rcct-sc-ov');
+      for(var i=0;i<all.length;i++){if(all[i]&&all[i].parentNode)all[i].parentNode.removeChild(all[i]);}
+    }catch(e){}
+    return;
+  }
   if(!old||!old.parentNode)return;
-  if(immediate){old.parentNode.removeChild(old);return;}
   old.classList.remove('is-in');
   old.classList.add('is-leaving');
+  old.style.pointerEvents='none';
   window.setTimeout(function(){
     if(old.parentNode)old.parentNode.removeChild(old);
   },220);
@@ -161,6 +169,11 @@ function openCreator(opts){
   }
 
   function paint(){
+    var prevFocus=document.activeElement;
+    var focusKind=prevFocus&&prevFocus.classList?(prevFocus.classList.contains('rcct-search')?'search':(prevFocus.classList.contains('rcct-input')?'name':null)):null;
+    var selStart=prevFocus&&typeof prevFocus.selectionStart==='number'?prevFocus.selectionStart:null;
+    var oldLeft=shell.querySelector('.rcct-col--cfg'),oldRight=shell.querySelector('.rcct-tgrid');
+    var scrollL=oldLeft?oldLeft.scrollTop:0,scrollR=oldRight?oldRight.scrollTop:0;
     shell.innerHTML='';
     var closeB=h('button','rcct-x',{type:'button','aria-label':'Close'},'\u2715');
     closeB.addEventListener('click',function(){
@@ -327,6 +340,14 @@ function openCreator(opts){
     shell.appendChild(head);
     shell.appendChild(body);
     shell.appendChild(foot);
+    var newLeft=shell.querySelector('.rcct-col--cfg'),newRight=shell.querySelector('.rcct-tgrid');
+    if(newLeft)newLeft.scrollTop=scrollL;
+    if(newRight)newRight.scrollTop=scrollR;
+    if(focusKind==='name'){
+      try{nameIn.focus();if(selStart!==null)nameIn.setSelectionRange(selStart,selStart);}catch(e){}
+    }else if(focusKind==='search'){
+      try{searchIn.focus();if(selStart!==null)searchIn.setSelectionRange(selStart,selStart);}catch(e){}
+    }
   }
 
   paint();
@@ -341,6 +362,7 @@ function openHub(tourId,opts){
   var tab=opts.tab||'fixtures';
   var confirmDel=false;
   var simming=false;
+  var _pendingResult=opts.showResultFx||null;
   var shell=h('div','rcct-shell');
 
   function paint(){
@@ -451,6 +473,90 @@ function openHub(tourId,opts){
       xB.addEventListener('click',closeSc);
       ov.addEventListener('click',function(ev){if(ev.target===ov)closeSc();});
       shell.appendChild(ov);
+      void ov.offsetWidth;
+      ov.classList.add('is-in');
+    }
+
+    function computePotm(card){
+      var best=null,bestPts= -1;
+      [card&&card.innA,card&&card.innB].forEach(function(inn){
+        if(!inn)return;
+        var map={};
+        (inn.batters||[]).forEach(function(b){
+          if(!b||!b.name)return;
+          var e=map[b.name]||(map[b.name]={name:b.name,team:inn.teamId,runs:0,balls:0,wkts:0,bRuns:0,pts:0});
+          e.runs+=b.runs|0;e.balls+=b.balls|0;e.pts+=(b.runs|0)+(b.sixes|0)*2;
+        });
+        (inn.bowlers||[]).forEach(function(w){
+          if(!w||!w.name)return;
+          var e=map[w.name]||(map[w.name]={name:w.name,team:null,runs:0,balls:0,wkts:0,bRuns:0,pts:0});
+          e.wkts+=w.wickets|0;e.bRuns+=w.runs|0;e.pts+=(w.wickets|0)*24;
+        });
+        Object.keys(map).forEach(function(k){
+          var e=map[k];
+          if(e.pts>bestPts){bestPts=e.pts;best=e;}
+        });
+      });
+      if(!best)return null;
+      var parts=[];
+      if(best.runs>0)parts.push(best.runs+' ('+best.balls+')');
+      if(best.wkts>0)parts.push(best.wkts+'/'+best.bRuns);
+      return{name:best.name,line:parts.join(' · ')};
+    }
+
+    function openResultSummaryModal(f){
+      if(!f||!f.res)return;
+      var old=shell.querySelector('.rcct-sc-ov');
+      if(old&&old.parentNode)old.parentNode.removeChild(old);
+      var am=f.a?CT.teamMeta(f.a):{name:'Team A',short:'A'};
+      var bm=f.b?CT.teamMeta(f.b):{name:'Team B',short:'B'};
+      var wonId=f.res.winner||null;
+      var wonMeta=wonId?CT.teamMeta(wonId):null;
+      var isUserWin=wonId&&userSet[wonId];
+      var isUserLoss=wonId&&!isUserWin&&(userSet[f.a]||userSet[f.b]);
+      var tone=isUserWin?'won':(isUserLoss?'lost':'tie');
+      var potm=f.res.card?computePotm(f.res.card):null;
+      var ov=h('div','rcct-sc-ov',{role:'dialog','aria-modal':'true','aria-label':'Match Summary'});
+      var closeSum=function(){if(ov.parentNode)ov.parentNode.removeChild(ov);};
+      var scBtn=f.res.card?h('button','rcct-btn rcct-btn--ghost',{type:'button'},'VIEW FULL SCORECARD'):null;
+      if(scBtn)scBtn.addEventListener('click',function(){sfx('ui_tap');closeSum();openScorecardModal(f);});
+      var contBtn=h('button','rcct-btn rcct-btn--go',{type:'button'},'CONTINUE');
+      contBtn.addEventListener('click',function(){sfx('ui_tap');closeSum();});
+      var card=h('div','rcct-sc-card rcct-res-modal',null,[
+        h('div','md-res-banner rc-res-hero md-res-banner--'+tone,null,[
+          h('span','rc-res-eyebrow',{text:String(tour.name).toUpperCase()+' · '+f.label}),
+          h('b',null,{text:wonMeta?String(wonMeta.name).toUpperCase()+' WIN':'MATCH TIED'}),
+          h('span',null,{text:f.res.summary||''})
+        ]),
+        h('div','md-rounds rc-post-versus',null,[
+          h('div','md-round rc-post-side'+(wonId===f.a?' is-win':''),null,[
+            badgeFor(f.a,36),
+            h('span','md-round-k',{text:am.short}),
+            h('b','md-round-v num',{text:(f.res.aRuns|0)+'/'+(f.res.aWkts|0)}),
+            h('span','md-round-l num',{text:CT.fmtOv(f.res.aBalls|0)+' OV'})
+          ]),
+          h('div','rc-post-vs',{text:'VS'}),
+          h('div','md-round rc-post-side'+(wonId===f.b?' is-win':''),null,[
+            badgeFor(f.b,36),
+            h('span','md-round-k',{text:bm.short}),
+            h('b','md-round-v num',{text:(f.res.bRuns|0)+'/'+(f.res.bWkts|0)}),
+            h('span','md-round-l num',{text:CT.fmtOv(f.res.bBalls|0)+' OV'})
+          ])
+        ]),
+        potm?h('div','rc-motm-card',null,[
+          h('div','rc-motm-info',null,[
+            h('span','rc-motm-k',{text:'PLAYER OF THE MATCH'}),
+            h('b','rc-motm-name',{text:String(potm.name).toUpperCase()}),
+            potm.line?h('span','rc-motm-line num',{text:potm.line}):null
+          ])
+        ]):null,
+        h('div','rcct-foot-btns',null,[scBtn,contBtn].filter(Boolean))
+      ]);
+      ov.appendChild(card);
+      ov.addEventListener('click',function(ev){if(ev.target===ov)closeSum();});
+      shell.appendChild(ov);
+      void ov.offsetWidth;
+      ov.classList.add('is-in');
     }
 
     /* Tabs */
@@ -545,8 +651,9 @@ function openHub(tourId,opts){
             var launch=function(xiMap){
               closeOverlay(true);
               try{if(TC.SquadXI&&typeof TC.SquadXI.close==='function')TC.SquadXI.close(true);}catch(e){}
-              var started=CT.playFixture(tour,f.id,function(){
-                openHub(tour.id,{tab:'fixtures',onBack:opts.onBack});
+              try{if(TC.ModesUI&&typeof TC.ModesUI.hideAll==='function')TC.ModesUI.hideAll();}catch(e2){}
+              var started=CT.playFixture(tour,f.id,function(updatedTour,finishedFx){
+                openHub(tour.id,{tab:'fixtures',onBack:opts.onBack,showResultFx:finishedFx||null});
               },xiMap||null);
               if(!started){toast('Could not launch match. Try simulating.');openHub(tour.id,{tab:'fixtures',onBack:opts.onBack});}
             };
@@ -794,6 +901,11 @@ function openHub(tourId,opts){
     shell.appendChild(head);
     shell.appendChild(bar);
     shell.appendChild(content);
+    if(_pendingResult&&_pendingResult.res){
+      var _fx=_pendingResult;
+      _pendingResult=null;
+      openResultSummaryModal(_fx);
+    }
   }
 
   paint();

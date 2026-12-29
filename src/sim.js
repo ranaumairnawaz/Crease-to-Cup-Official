@@ -1876,6 +1876,12 @@ s+=e.skill*1.2;
 if(e.balls>=12)s-=Math.max(0,e.runs*6/e.balls-par)*0.12;
 s+=e.wickets*0.25;
 s+=capBonus(fm,inn,e,phase)+matchupBonus(fm,inn,e,phase);
+if(overIdx<=1){
+var isFrontPace=e.type!=='spin'&& !(e.player&&e.player.partTime)&&/^(RF|RFM|LF|LFM|LMF|RMF|fast)/i.test(String(e.style||e.player&&e.player.style||''));
+if(isFrontPace)s+=4.2;
+else if(e.type!=='spin'&& !(e.player&&e.player.partTime))s+=2.2;
+else if(e.type==='spin')s-=2.8;
+}
 if(e.isPlayer)s+=whenBonus(fm,inn,e,overIdx);
 if(phase!=='death')s+=pitchPref(fm,inn,e,PITCH_PREF.white);
 if(e.isPlayer&&e.live){
@@ -2002,8 +2008,8 @@ var best= -1,bestS= -Infinity;
 for(var i=0;i<n;i++){
 if(i===prev&&n>1)continue;
 var e=bw[i],spin=e.type==='spin',stam=num(e.stam,0.5),s=e.skill*4;
-if(!spin)s+=ballOvers<15?e.newBall*2.4:ballOvers>50? -0.15:0;
-else s+=(ballOvers<8? -1.3:0.2)+wear*1.5;
+if(!spin)s+=ballOvers<15?e.newBall*2.4+(ballOvers<6&& !(e.player&&e.player.partTime)?2.2:0):ballOvers>50? -0.15:0;
+else s+=(ballOvers<8? -2.8:0.2)+wear*1.5;
 var cont=e.lastOver===overIdx-2&&e.lastOver>=from;
 var spellMax=spin?9+Math.round(10*stam):4+Math.round(4*stam);
 if(cont)s+=e.spell<spellMax?1.7: -3.2;

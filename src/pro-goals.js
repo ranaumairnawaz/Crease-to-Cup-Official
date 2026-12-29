@@ -716,7 +716,7 @@ function shareText(c){
 if(!c)return'';
 var bits=c.nums.slice(1).map(function(x){return x.v+' '+x.k.toLowerCase();}).join(', ');
 if(c.kind==='season')return shareLink(c.name+', season '+c.season+' (age '+c.age+'): '+bits+'. #CreaseToCap','season');
-return shareLink(c.name+' in Crease to Cap: '+c.seasons+' '+plural(c.seasons,'season')+', '+bits+(c.caps?', '+c.caps+' international '+plural(c.caps,'cap'):'')+'. #CreaseToCap','career');
+return shareLink(c.name+' in Matchday Cricket: '+c.seasons+' '+plural(c.seasons,'season')+', '+bits+(c.caps?', '+c.caps+' international '+plural(c.caps,'cap'):'')+'. #CreaseToCap','career');
 }
 
 TC.ProGoals={

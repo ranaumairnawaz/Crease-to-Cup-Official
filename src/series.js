@@ -702,7 +702,7 @@ if(sv&&sv.result==='won')tags.push({t:'SERIES WON '+sv.uw+'-'+sv.tw,k:'lime'});
 else if(sv&&sv.result==='drawn')tags.push({t:'SERIES DRAWN',k:'amber'});
 if(v.race&&v.race.status==='through')tags.push({t:'THROUGH',k:'lime'});
 var hook=nxM?'Next: '+labelWords(nxM.label)+' against '+nxM.opp.name+'.':'';
-var share=k?k.recShare(['CREASE TO CAP · '+upper(mk.name),upper(me.abbr)+' '+(r.mine?r.mine.runs+'/'+r.mine.wickets:'')+' v '+upper((sideOf(mk,r.opp)||{}).abbr||r.opp)+(r.theirs?' '+r.theirs.runs+'/'+r.theirs.wickets:''),r.text+'.']):null;
+var share=k?k.recShare(['MATCHDAY CRICKET · '+upper(mk.name),upper(me.abbr)+' '+(r.mine?r.mine.runs+'/'+r.mine.wickets:'')+' v '+upper((sideOf(mk,r.opp)||{}).abbr||r.opp)+(r.theirs?' '+r.theirs.runs+'/'+r.theirs.wickets:''),r.text+'.']):null;
 return{tags:tags,hook:hook,mission:mission||'',share:share};
 }
 function endRec(mk,sum){
@@ -713,7 +713,7 @@ else if(sum.pb&&sum.prevBest)tags.push({t:'YOUR BEST: '+upper(sum.finish),k:'lim
 }else if(sum.finish==='Series won')tags.push({t:sum.series>1?plural(sum.series,'SERIES')+' WON':'FIRST SERIES WON',k:'lime'});
 var me=sideOf(mk,mk.team);
 return{tags:tags,hook:mk.kind==='series'?'Another series: any two sides.':'Another tournament: a new draw.',mission:'',
-share:k?k.recShare(['CREASE TO CAP · '+upper(mk.name),upper(me.abbr)+': '+upper(sum.finish)+(sum.view.series?' '+sum.view.series.uw+'-'+sum.view.series.tw:'')+'.']):null};
+share:k?k.recShare(['MATCHDAY CRICKET · '+upper(mk.name),upper(me.abbr)+': '+upper(sum.finish)+(sum.view.series?' '+sum.view.series.uw+'-'+sum.view.series.tw:'')+'.']):null};
 }
 var FLOW={
 start:function(run,opts){

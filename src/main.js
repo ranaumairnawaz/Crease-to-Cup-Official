@@ -79,7 +79,7 @@ fontFamily:'"Barlow", "Arial Narrow", Arial, sans-serif'
 });
 box.innerHTML=
 '<div style="font-family:\'Lilita One\',\'Arial Black\',Impact,sans-serif;font-size:clamp(44px,14vw,72px);line-height:.9;color:#C8F03C;'+
-'text-shadow:0 4px 0 #0E1210,3px 0 0 #0E1210,-3px 0 0 #0E1210,0 -3px 0 #0E1210">CREASE TO CAP</div>'+
+'text-shadow:0 4px 0 #0E1210,3px 0 0 #0E1210,-3px 0 0 #0E1210,0 -3px 0 #0E1210">MATCHDAY CRICKET</div>'+
 '<div style="margin:10px 0 22px;font-family:\'Lilita One\',\'Arial Black\',Impact,sans-serif;font-size:20px;background:#B81E2A;'+
 'padding:4px 14px;border:2px solid #0E1210;transform:skewX(-12deg)">CRICKET</div>'+
 '<h1 style="margin:0 0 10px;font-size:22px;font-weight:700;max-width:26em">'+esc(title)+'</h1>'+
@@ -468,12 +468,12 @@ setTimeout(again,250);
 }).catch(function(e){
 pushError('Boot failed: '+(e&&e.message?e.message:e));
 if(window.console)console.error('[TC.main] boot failed',e);
-showFatal('Crease to Cap hit a snag while loading.','Close the game and open it again.',e&&e.message);
+showFatal('Matchday Cricket hit a snag while loading.','Close the game and open it again.',e&&e.message);
 });
 }catch(eI){
 if(window.console)console.error('[TC.main] boot crashed',eI);
 pushError('Boot crashed: '+(eI&&eI.message?eI.message:eI));
-showFatal('Crease to Cap crashed while starting.','Close the game and open it again.',eI&&eI.message);
+showFatal('Matchday Cricket crashed while starting.','Close the game and open it again.',eI&&eI.message);
 }
 };
 try{requestAnimationFrame(function(){setTimeout(initGame,0);});}catch(eR){}
@@ -540,7 +540,7 @@ function bootClose(){if(BOOT.layer&&BOOT.layer.parentNode)BOOT.layer.parentNode.
 function bootLogo(){
 var wrap=bootEl('div',{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',marginBottom:'14px'});
 var t=bootEl('span',{fontFamily:F_HEAD,fontSize:'30px',lineHeight:'1',color:LIME,
-textShadow:'0 3px 0 '+INK+',2px 0 0 '+INK+',-2px 0 0 '+INK+',0 -2px 0 '+INK},'CREASE TO CAP');
+textShadow:'0 3px 0 '+INK+',2px 0 0 '+INK+',-2px 0 0 '+INK+',0 -2px 0 '+INK},'MATCHDAY CRICKET');
 var c=bootEl('span',{fontFamily:F_HEAD,fontSize:'14px',background:'#B81E2A',padding:'2px 9px',border:'2px solid '+INK,
 transform:'skewX(-12deg)',color:CREAM},'CRICKET');
 wrap.appendChild(t);wrap.appendChild(c);
@@ -667,7 +667,7 @@ afterSaves(S,st,function(){
 try{go();}catch(e){
 if(window.console)console.error('[TC.main] boot crashed',e);
 pushError('Boot crashed: '+(e&&e.message?e.message:e));
-showFatal('Crease to Cap crashed while starting.','Close the game and open it again.',e&&e.message);
+showFatal('Matchday Cricket crashed while starting.','Close the game and open it again.',e&&e.message);
 }
 });
 }
@@ -2557,7 +2557,7 @@ function start(){
 try{boot();}catch(e){
 if(window.console)console.error('[TC.main] boot crashed',e);
 pushError('Boot crashed: '+(e&&e.message?e.message:e));
-showFatal('Crease to Cap crashed while starting.','Close the game and open it again.',e&&e.message);
+showFatal('Matchday Cricket crashed while starting.','Close the game and open it again.',e&&e.message);
 }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);

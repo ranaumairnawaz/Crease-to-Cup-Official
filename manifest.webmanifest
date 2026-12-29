@@ -1,13 +1,13 @@
 {
-  "name": "Crease to Cap",
-  "short_name": "Crease to Cap",
-  "description": "Crease to Cap: time your shots, build your career, and earn your national cap.",
+  "name": "Matchday Cricket",
+  "short_name": "Matchday Cricket",
+  "description": "Matchday Cricket: realistic 3D cricket, custom tournaments, multi-format tours, careers, and live Pass & Play.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "theme_color": "#14264A",
-  "background_color": "#0B1733",
+  "theme_color": "#08121E",
+  "background_color": "#08121E",
   "icons": [
     {
       "src": "assets/icons/icon-192.png",

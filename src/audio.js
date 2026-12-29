@@ -161,7 +161,7 @@ function crowdGain(v){return v<=0?0:Math.pow(clamp(v,0,1)/CROWD_REF,0.9);}
 
 var ctx=null,master=null,hpA=null,hpB=null,comp=null,clipper=null,gate=null,outVol=null;
 var limiter=null,outEnd=null;
-var sfxBus=null,crowdBus=null,ambBus=null,ambFocus=null,analyser=null,musicBus=null;
+var sfxBus=null,crowdBus=null,ambBus=null,ambFocus=null,analyser=null,musicBus=null,commentaryBus=null;
 var focusOn=false;
 var sceneOn=true,sceneGate=null;
 var momentGain=null;
@@ -341,12 +341,6 @@ var CROWD_SET=[
 ['claps2','claps',113,{claps:7,dur:3}],['shout2','shout',127,null],['groan1','groan',131,null],
 ['ooh1','ooh',137,null],
 
-['callYes','call_yes',139,{voice:'m'}],['callNo','call_no',149,{voice:'m'}],['callWait','call_wait',151,{voice:'m'}],
-['callTwo','call_two',157,{voice:'m'}],['callBowl','call_bowling',163,{voice:'m'}],
-
-
-['callYesW','call_yes',139,{voice:'f'}],['callNoW','call_no',149,{voice:'f'}],['callWaitW','call_wait',151,{voice:'f'}],
-['callTwoW','call_two',157,{voice:'f'}],['callBowlW','call_bowling',163,{voice:'f'}],
 ['appeal0W','appeal',193,{talkers:3,voice:'f'}],['appeal1W','appeal',197,{talkers:5,near:3,voice:'f'}],
 ['gasp0','gasp',167,null],
 ['chant0','chant',173,null],['anthem0','anthem',179,null],['wave0','wave',181,null],['chant1','chant',191,null],
@@ -681,65 +675,51 @@ var ACOUSTIC={echo:0.45};
 
 function batEcho(j,k,f0,P){
 var e=ACOUSTIC.echo*Math.max(0,(P-0.55)/0.45);
-if(e<0.04)return;
-var d1=0.11+0.07*ACOUSTIC.echo,d2=d1*2.1;
-j.tone({type:'sine',t:d1,f:f0*k,path:[[0.12,f0*0.96*k]],a:0.004,d:0.11,amp:0.13*e});
-j.noise({buf:'white',t:d1,a:0.002,d:0.08,amp:0.2*e,bp:f0*k,q:9,lp:2200});
-j.tone({type:'sine',t:d2,f:f0*k,path:[[0.1,f0*0.95*k]],a:0.006,d:0.12,amp:0.06*e});
-j.noise({buf:'white',t:d2,a:0.004,d:0.1,amp:0.09*e,bp:f0*k,q:7,lp:1600});
+if(e<0.05)return;
+var d1=0.13+0.06*ACOUSTIC.echo,d2=d1*2.05;
+j.noise({buf:'pink',t:d1,a:0.002,d:0.055,amp:0.18*e,bp:f0*k,q:3.2,lp:1800});
+j.noise({buf:'brown',t:d1,a:0.003,d:0.07,amp:0.12*e,lp:900});
+j.noise({buf:'pink',t:d2,a:0.004,d:0.075,amp:0.08*e,bp:f0*0.85*k,q:2.5,lp:1400});
 }
+/* Realistic dry English willow crack: sharp impulse + damped wood cavity resonance (no metallic bell rings) */
 SOUNDS.bat_perfect=function(j,o){
-var P=o.intensity,k=R(0.985,1.015)*(0.99+0.012*P),I=0.62+0.38*P;
-
-j.noise({buf:'white',a:0.0002,d:0.003,amp:0.3*I,hp:2400,lp:6500+4500*P});
-j.tone({type:'sine',t:0.0012,f:150*k,path:[[0.07,96*k]],a:0.003,d:0.05+0.025*P,amp:0.32*I});
-j.tone({type:'sine',f:522*k,path:[[0.16,498*k]],a:0.0025,hold:0.006+0.006*P,d:0.11+0.04*P,amp:0.52+0.08*P});
-j.tone({type:'sine',t:0.0007,f:781*k,path:[[0.09,768*k]],a:0.0025,d:0.08,amp:0.2});
-j.tone({type:'triangle',t:0.0004,f:1150*k,path:[[0.12,1108*k]],a:0.0022,hold:0.006,d:0.07+0.02*P,amp:0.28+0.06*P});
-j.tone({type:'sine',t:0.0011,f:2305*k,path:[[0.07,2240*k]],a:0.0018,d:0.06,amp:0.12+0.08*P});
-j.tone({type:'sine',t:0.0016,f:1735*k,a:0.0015,d:0.04,amp:0.07});
-j.noise({buf:'white',a:0.0008,d:0.05+0.02*P,amp:0.6+0.1*P,bp:524*k,q:14});
-j.noise({buf:'white',a:0.0005,d:0.03,amp:0.2+0.06*P,bp:1160*k,q:9});
-
-
-j.noise({buf:'white',a:0.0001,d:0.0012,amp:0.2*I,hp:3600});
-j.tone({type:'sine',t:0.0009,f:252*k,path:[[0.06,168*k]],a:0.002,d:0.055+0.03*P,amp:0.22*I});
-batEcho(j,k,520,P);
+var P=o.intensity,k=R(0.96,1.04),I=0.68+0.32*P;
+j.noise({buf:'white',a:0.00015,d:0.0022,amp:0.46*I,bp:2900*k,q:1.1});
+j.noise({buf:'white',a:0.0002,d:0.0045,amp:0.34*I,hp:1600,lp:7200+2800*P});
+j.noise({buf:'pink',a:0.0004,d:0.022+0.01*P,amp:0.78*I,bp:680*k,q:3.4});
+j.noise({buf:'pink',a:0.0006,d:0.032+0.012*P,amp:0.52*I,bp:1280*k,q:2.6});
+j.noise({buf:'brown',a:0.0008,d:0.038,amp:0.48*I,lp:480});
+j.tone({type:'sine',t:0.0006,f:185*k,path:[[0.028,112*k]],a:0.0008,d:0.028+0.012*P,amp:0.38*I});
+j.tone({type:'sine',t:0.0004,f:440*k,path:[[0.036,365*k]],a:0.0008,d:0.034+0.01*P,amp:0.24*I});
+j.tone({type:'triangle',t:0.0004,f:920*k,path:[[0.018,760*k]],a:0.0006,d:0.016,amp:0.12*I});
+batEcho(j,k,560,P);
 };
-
-
 
 SOUNDS.bat_good=function(j,o){
-var P=o.intensity,k=R(0.98,1.02),I=0.7+0.3*P;
-j.noise({buf:'white',a:0.0003,d:0.003,amp:0.38*I,hp:1600,lp:3600+1600*P});
-j.tone({type:'sine',f:136*k,path:[[0.06,90*k]],a:0.001,d:0.045+0.02*P,amp:0.4*I});
-j.tone({type:'sine',t:0.0006,f:300*k,path:[[0.05,214*k]],a:0.0015,d:0.04,amp:0.2*I});
-j.tone({type:'sine',f:478*k,path:[[0.09,462*k]],a:0.0015,d:0.06+0.02*P,amp:0.44+0.06*P});
-j.tone({type:'triangle',f:1010*k,path:[[0.06,985*k]],a:0.001,d:0.045,amp:0.17});
-j.tone({type:'sine',f:1520*k,a:0.001,d:0.025,amp:0.04});
-j.noise({buf:'white',a:0.001,d:0.032,amp:0.42,bp:490*k,q:5,lp:2200});
-batEcho(j,k,478,P*0.6);
+var P=o.intensity,k=R(0.95,1.05),I=0.72+0.28*P;
+j.noise({buf:'white',a:0.0002,d:0.0025,amp:0.38*I,bp:2400*k,q:1.2});
+j.noise({buf:'pink',a:0.0005,d:0.024,amp:0.68*I,bp:610*k,q:3.0});
+j.noise({buf:'pink',a:0.0006,d:0.026,amp:0.38*I,bp:1120*k,q:2.2});
+j.noise({buf:'brown',a:0.0009,d:0.036,amp:0.46*I,lp:460});
+j.tone({type:'sine',f:170*k,path:[[0.028,104*k]],a:0.0009,d:0.03+0.01*P,amp:0.36*I});
+j.tone({type:'sine',f:395*k,path:[[0.03,320*k]],a:0.0009,d:0.028,amp:0.2*I});
+batEcho(j,k,500,P*0.5);
 };
 
-
 SOUNDS.bat_ok=function(j,o){
-var P=o.intensity,k=R(0.95,1.03);
-j.noise({buf:'white',a:0.0004,d:0.004,amp:0.32,hp:1400,lp:5000});
-j.tone({type:'sine',f:410*k,path:[[0.07,376*k]],a:0.0015,d:0.06,amp:0.4+0.12*P});
-j.tone({type:'triangle',f:870*k,path:[[0.05,820*k]],a:0.001,d:0.03,amp:0.15});
-j.tone({type:'sine',f:164*k,path:[[0.05,112*k]],a:0.001,d:0.045,amp:0.3+0.12*P});
-for(var i=0;i<3;i++){
-j.noise({buf:'white',t:0.011+i*0.019,a:0.0006,d:0.012,amp:0.17-i*0.045,bp:640+150*i,q:4});
-}
-j.noise({buf:'brown',a:0.001,d:0.04,amp:0.3,lp:1200});
+var P=o.intensity,k=R(0.94,1.04);
+j.noise({buf:'white',a:0.0003,d:0.003,amp:0.28,bp:1900*k,q:1.4});
+j.noise({buf:'pink',a:0.0006,d:0.026,amp:0.54+0.12*P,bp:480*k,q:2.2});
+j.noise({buf:'brown',a:0.001,d:0.038,amp:0.48,lp:620});
+j.tone({type:'sine',f:162*k,path:[[0.028,106*k]],a:0.001,d:0.03,amp:0.3+0.08*P});
+j.noise({buf:'white',t:0.009,a:0.0004,d:0.008,amp:0.12,bp:820*k,q:3.0});
 };
 
 SOUNDS.bat_nick=function(j){
-var k=R(0.95,1.06);
-j.noise({buf:'white',a:0.0002,d:0.0025,amp:0.3,hp:4200});
-j.tone({type:'sine',f:3650*k,path:[[0.02,3400*k]],a:0.0004,d:0.022,amp:0.14});
-j.tone({type:'sine',f:2280*k,a:0.0005,d:0.016,amp:0.08});
-j.noise({buf:'white',a:0.0003,d:0.014,amp:0.16,bp:3900*k,q:7});
+var k=R(0.94,1.06);
+j.noise({buf:'white',a:0.00012,d:0.0018,amp:0.36,hp:3400,lp:8800});
+j.noise({buf:'white',a:0.0002,d:0.006,amp:0.24,bp:2950*k,q:2.4});
+j.noise({buf:'pink',a:0.0003,d:0.009,amp:0.14,bp:1450*k,q:2.0});
 };
 
 SOUNDS.bat_pad=function(j){
@@ -800,46 +780,38 @@ j.tone({type:'sine',t:land,f:190,path:[[0.05,140]],a:0.002,d:0.05,amp:pace?0.22:
 };
 
 SOUNDS.bat_edge=function(j,o){
-var k=R(0.96,1.04)*(o&&o.intensity<0.5?1.06:1);
-j.noise({buf:'white',a:0.0002,d:0.003,amp:0.35,hp:3200});
-j.tone({type:'sine',f:2950*k,path:[[0.04,2780*k]],a:0.0006,d:0.04,amp:0.2});
-j.tone({type:'triangle',f:1840*k,a:0.0008,d:0.03,amp:0.14});
-j.tone({type:'sine',f:4150*k,a:0.0005,d:0.02,amp:0.06});
-j.tone({type:'sine',f:690*k,a:0.001,d:0.018,amp:0.05});
-j.noise({buf:'white',a:0.0004,d:0.028,amp:0.3,bp:3300*k,q:5});
+var k=R(0.95,1.05)*(o&&o.intensity<0.5?1.05:1);
+j.noise({buf:'white',a:0.00015,d:0.002,amp:0.42,hp:2800,lp:8200});
+j.noise({buf:'white',a:0.0003,d:0.012,amp:0.34,bp:2650*k,q:2.8});
+j.noise({buf:'pink',a:0.0004,d:0.018,amp:0.22,bp:1320*k,q:2.2});
+j.tone({type:'sine',f:620*k,path:[[0.014,440*k]],a:0.0005,d:0.014,amp:0.1});
 };
-
-
 
 SOUNDS.bat_block=function(j,o){
-var k=R(0.97,1.03),I=o?0.75+0.25*o.intensity:1;
-j.noise({buf:'white',a:0.0005,d:0.004,amp:0.26*I,hp:1200,lp:3400});
-j.tone({type:'sine',f:190*k,path:[[0.06,118*k]],a:0.0015,d:0.055,amp:0.5*I});
-j.tone({type:'sine',f:360*k,path:[[0.04,300*k]],a:0.0015,d:0.035,amp:0.28});
-j.noise({buf:'pink',a:0.001,d:0.06,amp:0.32*I,lp:800,hp:160});
-j.noise({buf:'brown',a:0.001,d:0.045,amp:0.45,lp:1200});
-j.noise({buf:'white',a:0.0008,d:0.022,amp:0.26,bp:600*k,q:2.5});
+var k=R(0.96,1.04),I=o?0.75+0.25*o.intensity:1;
+j.noise({buf:'white',a:0.0003,d:0.0028,amp:0.22*I,hp:1100,lp:2800});
+j.tone({type:'sine',f:168*k,path:[[0.032,102*k]],a:0.001,d:0.036,amp:0.44*I});
+j.noise({buf:'pink',a:0.0008,d:0.036,amp:0.42*I,lp:760,hp:150});
+j.noise({buf:'brown',a:0.001,d:0.04,amp:0.44*I,lp:950});
+j.noise({buf:'white',a:0.0006,d:0.014,amp:0.2,bp:540*k,q:2.2});
 };
 SOUNDS.bounce=function(j,o){
-var k=R(0.94,1.06),I=0.6+0.4*o.intensity;
-j.tone({type:'sine',f:112*k,path:[[0.06,66*k]],a:0.001,d:0.075,amp:0.55*I});
-j.noise({buf:'brown',a:0.001,d:0.06,amp:0.55*I,lp:520});
-j.noise({buf:'white',a:0.0005,d:0.016,amp:0.2*I,bp:1300,q:1});
+var k=R(0.92,1.08),I=0.6+0.4*o.intensity;
+j.tone({type:'sine',f:104*k,path:[[0.038,62*k]],a:0.0008,d:0.046,amp:0.46*I});
+j.noise({buf:'brown',a:0.0008,d:0.042,amp:0.56*I,lp:460});
+j.noise({buf:'pink',a:0.0004,d:0.014,amp:0.24*I,bp:980*k,q:1.2});
 };
 SOUNDS.stumps=function(j,o){
-var I=0.75+0.25*o.intensity;
-j.tone({type:'sine',f:170,path:[[0.09,108]],a:0.001,d:0.1,amp:0.24*I});
-j.noise({buf:'white',a:0.0004,d:0.05,amp:0.55*I,bp:1450,q:3});
-j.noise({buf:'white',a:0.0002,d:0.004,amp:0.45*I,hp:2500});
-var n=6;
-for(var i=0;i<n;i++){
-var t=0.025+(i/n)*0.3+R(0,0.04),f=R(850,2600),fall=1-i/(n+2);
-j.noise({buf:'white',t:t,a:0.0004,d:R(0.025,0.055),amp:0.62*fall*I,bp:f,q:R(6,10)});
-j.tone({type:'sine',t:t,f:f*0.92,a:0.0008,d:R(0.04,0.07),amp:0.2*fall*I});
+var I=0.78+0.22*o.intensity;
+j.noise({buf:'white',a:0.00018,d:0.003,amp:0.52*I,hp:1800,lp:7800});
+j.tone({type:'sine',f:165,path:[[0.045,98]],a:0.0008,d:0.055,amp:0.26*I});
+j.noise({buf:'pink',a:0.0004,d:0.032,amp:0.65*I,bp:1220,q:2.6});
+/* Dry hardwood ash-stump & bails clatter (filtered noise bursts, no metallic ring) */
+for(var i=0;i<7;i++){
+var t=0.018+(i/7)*0.27+R(0,0.032),f=R(760,2150),fall=1-i/9;
+j.noise({buf:'white',t:t,a:0.00025,d:R(0.012,0.028),amp:0.58*fall*I,bp:f,q:R(4.5,7.5)});
+j.noise({buf:'pink',t:t,a:0.0004,d:R(0.018,0.034),amp:0.32*fall*I,bp:f*0.62,q:2.5});
 }
-j.tone({type:'sine',t:0.05,f:R(3100,3500),a:0.0005,d:0.03,amp:0.09});
-j.tone({type:'sine',t:0.13,f:R(3700,4300),a:0.0005,d:0.025,amp:0.07});
-j.tone({type:'sine',t:0.13,f:R(4700,5200),a:0.0005,d:0.02,amp:0.04});
 };
 SOUNDS.catch=function(j){
 var k=R(0.95,1.05);
@@ -987,101 +959,115 @@ if(b)j.sample({buffer:b,rate:R(0.86,0.92),a:up,hold:hold,d:1.0,amp:0.8*amp,dest:
 j.noise({buf:'clap',t:up*0.4,a:up*0.6,hold:hold,d:1.0,amp:0.1*P*(1.3-0.6*S),hp:1100,lp:5200});
 };
 SOUNDS.six_horn=function(j){
-var lp=j.filter('lowpass',2600,0.9),sh=j.shaper(lp),pre=j.gain(0.9,sh);
-var notes=[233.08,293.66,349.23];
-var blasts=[{t:0,hold:0.14},{t:0.3,hold:0.72}];
-for(var b=0;b<blasts.length;b++){
-for(var n=0;n<notes.length;n++){
-for(var s= -1;s<=1;s+=2){
-j.tone({type:'sawtooth',f:notes[n]*0.94,path:[[0.05,notes[n]]],t:blasts[b].t,a:0.02,
-hold:blasts[b].hold,d:0.12,amp:0.07,detune:s*R(6,10),dest:pre});
-}
-}
-}
+/* Realistic stadium crowd roar swell + warm low brass blast instead of buzzing cartoon synth horn */
+var b=j.crowdReady(['cheer1','cheer0']);
+if(b)j.sample({buffer:b,rate:R(0.95,1.03),a:0.04,hold:0.5,d:0.9,amp:0.62,lp:2800});
+j.noise({buf:'clap',a:0.12,hold:0.45,d:0.7,amp:0.32,hp:1000,lp:5200});
+var lp=j.filter('lowpass',1150,0.8);
+j.tone({type:'sawtooth',f:196,path:[[0.04,198]],t:0.02,a:0.045,hold:0.32,d:0.22,amp:0.06,dest:lp});
+j.tone({type:'sawtooth',f:293.66,t:0.02,a:0.05,hold:0.3,d:0.24,amp:0.045,dest:lp});
 };
 SOUNDS.fireworks=function(j,o){
 var n=o.intensity>0.75?4:3;
 for(var i=0;i<n;i++){
 var t=i*0.42+R(0,0.15),I=1-i*0.12;
-j.tone({type:'sine',t:t,f:R(72,88),path:[[0.3,38]],a:0.002,d:0.45,amp:0.5*I});
-j.noise({buf:'brown',t:t,a:0.002,d:0.5,amp:0.45*I,lp:340});
-j.noise({buf:'white',t:t,a:0.0005,d:0.02,amp:0.2*I,lp:1800});
-j.noise({buf:'crackle',t:t+0.12+R(0,0.08),a:0.02,hold:0.2,d:0.7,amp:0.4*I,hp:1800,rate:R(0.9,1.1)});
+j.tone({type:'sine',t:t,f:R(68,82),path:[[0.28,36]],a:0.002,d:0.42,amp:0.46*I});
+j.noise({buf:'brown',t:t,a:0.002,d:0.48,amp:0.48*I,lp:320});
+j.noise({buf:'white',t:t,a:0.0005,d:0.02,amp:0.18*I,lp:1600});
+j.noise({buf:'crackle',t:t+0.12+R(0,0.08),a:0.02,hold:0.2,d:0.65,amp:0.34*I,hp:1800,rate:R(0.9,1.1)});
 }
 };
-
 
 SOUNDS.wicket_sting=function(j){
-var o8=j.phone?2:1,fo=j.phone?1.6:1,ca=j.phone?1.8:1,lo=j.phone?0.6:1;
-j.tone({type:'sine',f:98,path:[[0.5,80]],a:0.002,d:0.6,amp:0.45*lo});
-j.noise({buf:'brown',a:0.001,d:0.25,amp:0.32,lp:300});
-var f1=j.filter('lowpass',2200*fo,1.2,undefined,[[0.25,600*fo]]);
-[164.81,196.0,246.94].forEach(function(f){
-j.tone({type:'sawtooth',f:f*o8,a:0.01,d:0.22,amp:0.06*ca,detune:R(-5,5),dest:f1});
+/* Restrained broadcast tension drum hit + subtle low chord */
+j.tone({type:'sine',f:92,path:[[0.26,56]],a:0.002,d:0.36,amp:0.46});
+j.noise({buf:'brown',a:0.001,d:0.22,amp:0.36,lp:280});
+var f1=j.filter('lowpass',780,0.8,undefined,[[0.45,320]]);
+[146.83,174.61,220.0].forEach(function(f){
+j.tone({type:'triangle',t:0.01,f:f,a:0.02,hold:0.14,d:0.46,amp:0.09,dest:f1});
 });
-var f2=j.filter('lowpass',1800*fo,1.2);
-f2.frequency.setValueAtTime(1800*fo*j.p,j.t0+0.2);
-f2.frequency.exponentialRampToValueAtTime(420*fo*j.p,j.t0+0.9);
-[130.81,155.56,196.0].forEach(function(f){
-j.tone({type:'sawtooth',t:0.2,f:f*o8,a:0.01,hold:0.15,d:0.55,amp:0.07*ca,detune:R(-5,5),dest:f2});
-});
-j.tone({type:'sine',t:0.2,f:65.4,a:0.004,d:0.6,amp:0.3*lo});
+j.noise({buf:'pink',t:0.01,a:0.08,hold:0.2,d:0.55,amp:0.16,bp:900,q:0.9});
 };
 SOUNDS.win=function(j){
-var arp=[523.25,659.25,783.99,1046.5];
-for(var i=0;i<arp.length;i++){
-var last=i===arp.length-1;
-j.tone({type:'triangle',t:i*0.1,f:arp[i],a:0.004,hold:last?0.2:0,d:last?0.6:0.25,amp:0.22});
-j.tone({type:'sine',t:i*0.1,f:arp[i]*2,a:0.002,d:0.12,amp:0.05});
-}
-[523.25,659.25,783.99].forEach(function(f){
-j.tone({type:'triangle',t:0.42,f:f,a:0.01,hold:0.3,d:0.6,amp:0.09});
-j.tone({type:'square',t:0.42,f:f/2,a:0.01,hold:0.25,d:0.45,amp:0.02});
+/* Warm stadium applause + dignified broadcast brass fifth (no cartoon arpeggio) */
+var b=j.crowdReady(['cheer0','cheer1']);
+if(b)j.sample({buffer:b,rate:R(0.96,1.02),a:0.08,hold:0.75,d:1.1,amp:0.65,lp:2900});
+j.noise({buf:'clap',a:0.15,hold:0.8,d:1.0,amp:0.34,hp:950,lp:5400});
+var lp=j.filter('lowpass',1400,0.7);
+[261.63,392.0,523.25].forEach(function(f,i){
+j.tone({type:'triangle',t:i*0.08,f:f,a:0.025,hold:0.36,d:0.78,amp:0.11-i*0.015,dest:lp});
 });
-j.tone({type:'sine',t:0.42,f:2093,a:0.02,hold:0.2,d:0.6,amp:0.04,vib:{rate:7,depth:18}});
 };
 SOUNDS.lose=function(j){
-var notes=[196.0,185.0,174.61,164.81];
-for(var i=0;i<notes.length;i++){
-var last=i===notes.length-1,t=i*0.38,len=last?0.95:0.3;
-var wah=j.filter('lowpass',420,4);
-wah.frequency.setValueAtTime(420*j.p,j.t0+t);
-wah.frequency.exponentialRampToValueAtTime(1400*j.p,j.t0+t+0.09);
-wah.frequency.exponentialRampToValueAtTime(520*j.p,j.t0+t+len);
-j.tone({type:'sawtooth',t:t,f:notes[i],path:last?[[0.5,notes[i]],[1.05,150]]:null,
-a:0.03,hold:len*0.6,d:len*0.5,amp:0.4,dest:wah,vib:last?{rate:5,depth:4.5}:null});
-}
+/* Restrained low crowd sigh + muted minor swell (no sad-trombone wah-wah!) */
+var g=j.crowdReady(['groan0','groan1','ooh0']);
+if(g)j.sample({buffer:g,rate:R(0.94,1.0),a:0.06,hold:0.45,d:0.9,amp:0.58,lp:1900});
+var lp=j.filter('lowpass',620,0.7);
+[164.81,196.0].forEach(function(f){
+j.tone({type:'triangle',t:0.04,f:f,a:0.06,hold:0.3,d:0.8,amp:0.09,dest:lp});
+});
 };
 SOUNDS.ui_tap=function(j){
-j.tone({type:'sine',f:1900,path:[[0.02,1300]],a:0.0008,d:0.03,amp:0.26});
-j.noise({buf:'white',a:0.0002,d:0.004,amp:0.22,hp:4000});
+/* Crisp, subtle tactile broadcast UI tick */
+j.noise({buf:'white',a:0.00015,d:0.0045,amp:0.24,bp:2600,q:2.2});
+j.noise({buf:'pink',a:0.0002,d:0.007,amp:0.16,bp:980,q:1.8});
 };
 SOUNDS.ui_back=function(j){
-j.tone({type:'sine',f:1000,path:[[0.04,640]],a:0.001,d:0.05,amp:0.28});
-j.noise({buf:'white',a:0.0002,d:0.004,amp:0.14,hp:3000});
+/* Softer low tactile tick */
+j.noise({buf:'white',a:0.0002,d:0.005,amp:0.16,bp:1550,q:2.0});
+j.noise({buf:'pink',a:0.0003,d:0.009,amp:0.18,bp:540,q:1.6});
 };
 
 
 
 
-function callVoice(j,id,o){
-if(o.voice==='f'){wantHer();id+='W';}
-var b=j.crowdReady([id]);
-if(!b)return false;
-j.sample({buffer:b,rate:R(0.97,1.04),a:0.004,d:0.12,amp:0.9});
-return true;
+/* Realistic on-field running & crease cues (replaces synthetic robotic sawtooth speech calls) */
+function turfSpike(j,t,vol,pitchK){
+var k=pitchK*R(0.92,1.08);
+j.noise({buf:'brown',t:t,a:0.002,d:0.055,amp:0.62*vol,lp:580*k,rate:k});
+j.noise({buf:'pink',t:t+0.004,a:0.001,d:0.028,amp:0.32*vol,bp:1350*k,q:1.6});
+j.noise({buf:'white',t:t+0.002,a:0.0008,d:0.018,amp:0.12*vol,bp:3200*k,q:2.0});
+j.tone({type:'sine',t:t,f:96*k,path:[[0.04,64*k]],a:0.002,d:0.045,amp:0.22*vol});
 }
-SOUNDS.call_yes=function(j,o){
-if(callVoice(j,'callYes',o))j.noise({buf:'white',t:0.25,a:0.02,hold:0.04,d:0.08,amp:0.16,hp:4200,lp:9000});
+function batCreaseTap(j,t,vol){
+var k=R(0.94,1.06);
+j.noise({buf:'pink',t:t,a:0.0005,d:0.018,amp:0.46*vol,bp:720*k,q:2.8});
+j.noise({buf:'white',t:t,a:0.0003,d:0.006,amp:0.2*vol,bp:2200*k,q:2.0});
+j.tone({type:'sine',t:t,f:175*k,path:[[0.022,108*k]],a:0.0008,d:0.024,amp:0.22*vol});
+}
+SOUNDS.call_yes=function(j){
+/* Quick explosive sprint push-off on turf + subtle bat-drive cadence */
+turfSpike(j,0,0.85,1.04);
+turfSpike(j,0.13,0.95,1.1);
+j.noise({buf:'pink',t:0.03,a:0.025,hold:0.05,d:0.09,amp:0.22,bp:880,q:1.4,bpPath:[[0.14,1320]]});
 };
-SOUNDS.call_no=function(j,o){
-if(callVoice(j,'callNo',o))j.tone({type:'sine',f:240,a:0.01,d:0.04,amp:0.08});
+SOUNDS.call_no=function(j){
+/* Firm turf plant/brake + solid bat grounded in crease ("stay!") */
+turfSpike(j,0,0.9,0.84);
+j.noise({buf:'pink',t:0.02,a:0.006,hold:0.04,d:0.11,amp:0.42,bp:620,q:1.1,bpPath:[[0.12,380]]});
+batCreaseTap(j,0.06,0.92);
 };
-SOUNDS.call_wait=function(j,o){
-if(callVoice(j,'callWait',o))j.noise({buf:'white',t:0.31,a:0.001,d:0.02,amp:0.2,bp:3200,q:2});
+SOUNDS.call_wait=function(j){
+/* Controlled spike shuffle / check stride on the pitch */
+turfSpike(j,0,0.68,0.96);
+j.noise({buf:'pink',t:0.07,a:0.012,d:0.08,amp:0.28,bp:980,q:1.3});
+turfSpike(j,0.18,0.52,0.92);
 };
-SOUNDS.call_two=function(j,o){callVoice(j,'callTwo',o);};
-SOUNDS.call_bowling=function(j,o){callVoice(j,'callBowl',o);};
+SOUNDS.call_two=function(j){
+/* Double-step urgent pivot at the crease calling back for the second */
+batCreaseTap(j,0,0.75);
+turfSpike(j,0.05,0.82,1.08);
+turfSpike(j,0.16,0.92,1.14);
+j.noise({buf:'pink',t:0.06,a:0.02,d:0.11,amp:0.24,bp:940,q:1.3,bpPath:[[0.16,1450]]});
+};
+SOUNDS.call_bowling=function(j){
+/* Authentic wicketkeeper glove clap + light leather scuff */
+for(var i=0;i<2;i++){
+var t=i*R(0.14,0.19),k=R(0.95,1.05);
+j.noise({buf:'pink',t:t,a:0.001,d:0.042,amp:0.52,lp:1180,hp:210});
+j.tone({type:'sine',t:t,f:310*k,path:[[0.036,228*k]],a:0.001,d:0.034,amp:0.22});
+}
+};
 
 
 SOUNDS.appeal=function(j,o){
@@ -1115,9 +1101,10 @@ j.tone({type:'sine',t:0.12,f:1568,a:0.002,d:0.1,amp:0.035});
 };
 
 SOUNDS.whistle_up=function(j){
-var f=R(2650,2850),lfo=j.lfo(28,90,0,0.6);
-j.tone({type:'sine',f:f,a:0.01,hold:0.32,d:0.08,amp:0.12,lfo:lfo});
-j.tone({type:'sine',f:f*2,a:0.01,hold:0.3,d:0.06,amp:0.02,lfo:lfo});
+/* Replaced shrill cartoon whistle with realistic short crowd applause lift */
+var b=j.crowdReady(['cheer0','ooh0']);
+if(b)j.sample({buffer:b,rate:1.0,a:0.04,hold:0.16,d:0.32,amp:0.26,lp:2200});
+j.noise({buf:'clap',a:0.03,hold:0.14,d:0.28,amp:0.18,hp:1000,lp:4600});
 };
 
 
@@ -1267,19 +1254,16 @@ j.tone({type:'sawtooth',t:t,f:f,path:[[d*0.3,f*1.12],[d,f*0.82]],a:0.012,hold:d*
 
 
 SOUNDS.coin_tick=function(j){
-var k=R(0.96,1.05);
-j.tone({type:'sine',f:2637*k,a:0.0006,d:0.05,amp:0.3});
-j.tone({type:'sine',f:3951*k,a:0.0005,d:0.028,amp:0.13});
-j.tone({type:'triangle',f:1318.5*k,a:0.0008,d:0.022,amp:0.08});
-j.noise({buf:'white',a:0.0002,d:0.003,amp:0.08,hp:5000});
+/* Subtle metallic tick instead of arcade coin chime */
+j.noise({buf:'white',a:0.00015,d:0.006,amp:0.2,bp:3200,q:4.5});
+j.tone({type:'sine',f:1680,a:0.0005,d:0.022,amp:0.08});
 };
 
 SOUNDS.star_pop=function(j){
-j.noise({buf:'white',a:0.0005,d:0.02,amp:0.3,bp:1800,q:1.2});
-j.tone({type:'sine',f:520,path:[[0.07,1560]],a:0.002,d:0.09,amp:0.4});
-j.tone({type:'triangle',t:0.05,f:1046.5,a:0.003,d:0.3,amp:0.12});
-j.tone({type:'sine',t:0.05,f:2093,a:0.002,d:0.35,amp:0.14});
-j.tone({type:'sine',t:0.05,f:3136,a:0.002,d:0.24,amp:0.07});
+/* Clean soft harmonic confirm chime instead of cartoon bubble pop */
+j.tone({type:'triangle',f:587.33,a:0.003,d:0.18,amp:0.14});
+j.tone({type:'sine',t:0.04,f:880,a:0.003,d:0.22,amp:0.12});
+j.noise({buf:'white',a:0.0002,d:0.004,amp:0.08,bp:2800,q:2.5});
 };
 
 SOUNDS.level_up=function(j){
@@ -1480,8 +1464,8 @@ bat_ok:{gain:1.88,cap:2},bat_nick:{gain:3.25,cap:2},bat_pad:{gain:2.6,cap:2},glo
 crowd_gasp:{gain:0.76,cap:1},crowd_chant:{gain:0.78,cap:1},crowd_anthem:{gain:0.75,cap:1},crowd_wave:{gain:0.76,cap:1},
 
 
-call_yes:{gain:0.72,cap:1},call_no:{gain:0.72,cap:1},call_wait:{gain:0.72,cap:1},call_two:{gain:0.72,cap:1},
-call_bowling:{gain:0.78,cap:1},glove_clap:{gain:2.2,cap:1},net_thwack:{gain:2.45,cap:2},replay_wipe:{gain:6.0,cap:1},
+call_yes:{gain:1.4,cap:1},call_no:{gain:1.45,cap:1},call_wait:{gain:1.25,cap:1},call_two:{gain:1.45,cap:1},
+call_bowling:{gain:1.35,cap:1},glove_clap:{gain:2.2,cap:1},net_thwack:{gain:2.45,cap:2},replay_wipe:{gain:6.0,cap:1},
 whistle_up:{gain:3.75,cap:1},
 
 ovation:{gain:0.88,cap:1},pa_chime:{gain:2.85,cap:1},card_sweep:{gain:2.15,cap:1},
@@ -1613,8 +1597,8 @@ try{sh.oversample=spk==='phone'?'none':'2x';}catch(e){}
 limOut.connect(pre);pre.connect(sh);sh.connect(end);
 }catch(e2){sh=null;limOut.connect(end);}
 end.connect(c.destination);
-var s=mkGain(c,1),cr=mkGain(c,1),am=mkGain(c,1),mu=mkGain(c,0);
-s.connect(m);cr.connect(m);mu.connect(m);
+var s=mkGain(c,1),cr=mkGain(c,1),am=mkGain(c,1),mu=mkGain(c,0),cm=mkGain(c,1);
+s.connect(m);cr.connect(m);mu.connect(m);cm.connect(m);
 
 
 
@@ -1623,7 +1607,7 @@ sg.connect(cr);mo.connect(sg);
 try{f=mkFilter(c,'lowpass',FOCUS_LP.open,0.5);am.connect(f);f.connect(mo);}
 catch(e3){f=null;am.connect(mo);}
 return{master:m,hpA:a,hpB:b,comp:k,lift:lift,gate:gt,vol:vol,lim:lim,limOut:limOut,clip:sh,out:end,
-sfx:s,crowd:cr,amb:am,ambFocus:f,music:mu,scene:sg,moment:mo};
+sfx:s,crowd:cr,amb:am,ambFocus:f,music:mu,commentary:cm,scene:sg,moment:mo};
 }
 
 
@@ -1759,7 +1743,7 @@ try{
 if(!g)g=buildGraph(ctx,speaker);
 master=g.master;hpA=g.hpA;hpB=g.hpB;comp=g.comp;clipper=g.clip;gate=g.gate;outVol=g.vol;
 limiter=g.lim;outEnd=g.out;
-sfxBus=g.sfx;crowdBus=g.crowd;ambBus=g.amb;ambFocus=g.ambFocus;musicBus=g.music;sceneGate=g.scene;momentGain=g.moment;
+sfxBus=g.sfx;crowdBus=g.crowd;ambBus=g.amb;ambFocus=g.ambFocus;musicBus=g.music;commentaryBus=g.commentary;sceneGate=g.scene;momentGain=g.moment;
 sceneGate.gain.value=sceneOn?1:0;
 master.gain.value=masterLevel();
 outVol.gain.value=volumeGain(volume);
@@ -1769,7 +1753,7 @@ for(var r in bankData)if(bankData.hasOwnProperty(r)&& +r!==ctx.sampleRate)delete
 }catch(e3){
 try{ctx.close();}catch(e4){}
 ctx=null;master=hpA=hpB=comp=clipper=gate=outVol=limiter=outEnd=null;
-sfxBus=crowdBus=ambBus=ambFocus=musicBus=sceneGate=momentGain=null;
+sfxBus=crowdBus=ambBus=ambFocus=musicBus=commentaryBus=sceneGate=momentGain=null;
 ctxFailed(e3&&e3.message);return null;
 }
 if(!warm.started)warmUp();
@@ -3176,7 +3160,7 @@ musicSoon=setTimeout(go,400);
 
 
 
-var MUSIC_FILE={file:'music/menu-theme',loopStart:0.1,loopEnd:19.3,TRIM:0.97};
+var MUSIC_FILE={file:'music/menu-theme',loopStart:0,loopEnd:0,TRIM:0.9};
 var musicNew={cache:null,failed:false};
 function musicNewWanted(){return styleOf('music')==='new'&& !musicNew.failed;}
 function musicNewBuf(){return musicNew.cache&&musicNew.cache.state==='ready'?musicNew.cache.buf:null;}
@@ -3221,9 +3205,9 @@ if(want&& !music.src&&buf&&canSchedule()){
 try{
 var s=ctx.createBufferSource(),g=mkGain(ctx,0);
 s.buffer=buf;s.loop=true;
-if(nu){s.loopStart=MUSIC_FILE.loopStart;s.loopEnd=MUSIC_FILE.loopEnd;}
+if(nu&&MUSIC_FILE.loopEnd>MUSIC_FILE.loopStart){s.loopStart=MUSIC_FILE.loopStart;s.loopEnd=MUSIC_FILE.loopEnd;}
 s.connect(g);g.connect(musicBus);
-startNode(s,t+0.02,nu?MUSIC_FILE.loopStart:undefined);
+startNode(s,t+0.02,nu&&MUSIC_FILE.loopStart>0?MUSIC_FILE.loopStart:undefined);
 g.gain.setValueAtTime(0,t);
 g.gain.setTargetAtTime(trim*volumeGain(music.level),t+0.05,0.6);
 music.src=s;music.gain=g;music.startedAt=t;music.srcNew=nu;
@@ -4058,6 +4042,66 @@ SILENT_NOTE:SILENT_NOTE,
 
 
 watchdog:function(){return{stalls:dog.stalls,rebuilds:dog.rebuilds,stalled:dog.stalled};},
+stopCommentary:function(){
+try{
+if(TC.Audio._commSrc){
+try{TC.Audio._commSrc.onended=null;TC.Audio._commSrc.stop();}catch(eS){}
+TC.Audio._commSrc=null;
+}
+}catch(e){}
+return true;
+},
+playCommentary:function(url,opts){
+if(muted|| !url|| !ctx|| !commentaryBus)return false;
+var o=opts||{},vol=clamp(typeof o.volume==='number'?o.volume:0.9,0,1);
+var cache=TC.Audio._commCache||(TC.Audio._commCache={});
+var token=(TC.Audio._commToken=(TC.Audio._commToken||0)+1);
+function startBuf(buf){
+if(!buf|| !ctx|| !commentaryBus||token!==TC.Audio._commToken||muted)return;
+try{
+if(TC.Audio._commSrc){
+try{TC.Audio._commSrc.onended=null;TC.Audio._commSrc.stop();}catch(eS){}
+TC.Audio._commSrc=null;
+}
+var s=ctx.createBufferSource();
+s.buffer=buf;
+var gn=mkGain(ctx,vol);
+s.connect(gn);gn.connect(commentaryBus);
+var dur=Math.max(0.4,Math.min(8,buf.duration||2.5));
+var t=ctx.currentTime;
+if(ambBus&&ambBus.gain)duckParam(ambBus.gain,t,[0.52,dur,0.65],liveDuck);
+if(crowdBus&&crowdBus.gain){
+try{
+var cg=crowdBus.gain;
+cg.cancelScheduledValues(t);
+cg.setValueAtTime(cg.value,t);
+cg.linearRampToValueAtTime(Math.min(cg.value,0.55),t+0.05);
+cg.setValueAtTime(Math.min(cg.value,0.55),t+dur);
+cg.setTargetAtTime(1,t+dur,0.22);
+}catch(eD){}
+}
+s.onended=function(){
+if(TC.Audio._commSrc===s)TC.Audio._commSrc=null;
+if(typeof o.onEnd==='function')try{o.onEnd();}catch(eE){}
+};
+TC.Audio._commSrc=s;
+if(typeof o.onDuration==='function')try{o.onDuration(dur);}catch(eDur){}
+s.start(t);
+}catch(ePlay){}
+}
+try{
+if(cache[url]){startBuf(cache[url]);return true;}
+fetchBytes(url,function(ab){
+if(!ab|| !ctx|| !commentaryBus)return;
+decodeBytes(ab,ctx.sampleRate,function(buf){
+if(!buf)return;
+cache[url]=buf;
+startBuf(buf);
+});
+});
+return true;
+}catch(e){return false;}
+},
 iosState:function(){
 var s=sessionApi(),el=silent.el,type=null;
 try{type=s?s.type:null;}catch(e){type=null;}

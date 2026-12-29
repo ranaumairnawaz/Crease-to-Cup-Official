@@ -1112,7 +1112,7 @@ var m=M(),cup=m.cupInProgress();
 var topBar=h('header','rc-top rc-top--sub',null,[
 h('div','rc-top-left',null,[
 tap(h('button','rc-back-pill',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'BACK'})]),function(){MU.back();},'ui_back'),
-h('div','rc-brand',null,[h('span','rc-brand-a',{text:'CREASE '}),h('span','rc-brand-b',{text:'TO CAP'})])
+h('div','rc-brand',null,[h('img','rc-brand-badge',{src:'./src/assets/images/matchday_cricket_icon_1798579510810.jpg',alt:'',width:'28',height:'28'}),h('span','rc-brand-a',{text:'MATCHDAY '}),h('span','rc-brand-b',{text:'CRICKET'})])
 ])
 ]);
 var banner=h('div','rc-skew-banner',null,[
@@ -1135,7 +1135,7 @@ track.appendChild(card);
 });
 var trophyPanel=h('aside','rc-tourn-hero',{'aria-hidden':'true'},[
 h('div','rc-tourn-hero-frame',null,[
-h('img','rc-tourn-hero-img',{src:'/src/assets/images/rc_trophy_hero_1797706932179.jpg',alt:'',loading:'eager',decoding:'async'}),
+h('img','rc-tourn-hero-img',{src:'./src/assets/images/rc_trophy_hero_1797706932179.jpg',alt:'',loading:'eager',decoding:'async'}),
 h('div','rc-tourn-hero-cap',null,[
 h('span','rc-tourn-hero-k',{text:'ALL CHAMPIONSHIPS'}),
 h('span','rc-tourn-hero-t',{text:'PLAY FOR THE CUP'})
@@ -1216,7 +1216,7 @@ try{if(TC.Scenarios){scnStarsCount=TC.Scenarios.totalStars();scnMax=TC.Scenarios
 var topBar=h('header','rc-top rc-top--sub',null,[
 h('div','rc-top-left',null,[
 tap(h('button','rc-back-pill',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'BACK'})]),function(){MU.back();},'ui_back'),
-h('div','rc-brand',null,[h('span','rc-brand-a',{text:'CREASE '}),h('span','rc-brand-b',{text:'TO CAP'})])
+h('div','rc-brand',null,[h('img','rc-brand-badge',{src:'./src/assets/images/matchday_cricket_icon_1798579510810.jpg',alt:'',width:'28',height:'28'}),h('span','rc-brand-a',{text:'MATCHDAY '}),h('span','rc-brand-b',{text:'CRICKET'})])
 ]),
 cup?tap(h('button','rc-resume-pill',{type:'button'},[h('span',null,{text:'RESUME: '+upper(cup.name)})]),function(){S.cupFrom='hub';m.cupResume();}):null
 ]);
@@ -1251,7 +1251,7 @@ badge:ctCount?ctCount+' CUSTOM':null,
 icon:'trophy',
 title:'TOURNAMENTS',
 sub:'World Cups, 2026 leagues & custom cups with full scorecards & Top 5 stats',
-img:'/src/assets/images/rc_trophy_hero_1797706932179.jpg',
+img:'./src/assets/images/rc_trophy_hero_1797706932179.jpg',
 go:function(){MU.openTournaments('hub');}
 }),
 catCard({
@@ -1261,7 +1261,7 @@ badge:tmCount?tmCount+' SAVED':'NEW',
 icon:'chase',
 title:'TOUR MAKER',
 sub:'Mix T20, ODI & Test matches in one full tour schedule before you play',
-img:'/src/assets/images/rc_stadium_backdrop_1797706930744.jpg',
+img:'./src/assets/images/rc_stadium_backdrop_1797706930744.jpg',
 go:function(){
 if(TC.TourMakerUI&&typeof TC.TourMakerUI.open==='function'){TC.TourMakerUI.open({onBack:function(){show('hub',{});}});return;}
 MU.toast('Tour Maker unavailable.');
@@ -1274,7 +1274,7 @@ badge:null,
 icon:'six',
 title:'SHORT GAMES',
 sub:'Gully, Back Garden, The Hallway, Super Over, Last Over, Bowl Out & Six Smash',
-img:'/src/assets/images/bento_quick_play_1797631226256.jpg',
+img:'./src/assets/images/bento_quick_play_1797631226256.jpg',
 go:function(){S.navDir='fwd';show('short_games',{});}
 }),
 catCard({
@@ -1284,7 +1284,7 @@ badge:scnMax?(scnStarsCount+'/'+scnMax+' \u2605'):null,
 icon:'star',
 title:'CHALLENGES & SCENARIOS',
 sub:'Daily Challenge, Daily Smash, Weekly Scenarios & Trophy Cabinet',
-img:'/src/assets/images/bento_daily_challenge_1797631226707.jpg',
+img:'./src/assets/images/bento_daily_challenge_1797631226707.jpg',
 go:function(){S.navDir='fwd';show('challenges',{tab:'challenges'});}
 })
 ]);
@@ -1330,7 +1330,7 @@ var defs=[
 var topBar=h('header','rc-top rc-top--sub',null,[
 h('div','rc-top-left',null,[
 tap(h('button','rc-back-pill',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'BACK'})]),function(){goHub();},'ui_back'),
-h('div','rc-brand',null,[h('span','rc-brand-a',{text:'CREASE '}),h('span','rc-brand-b',{text:'TO CAP'})])
+h('div','rc-brand',null,[h('img','rc-brand-badge',{src:'./src/assets/images/matchday_cricket_icon_1798579510810.jpg',alt:'',width:'28',height:'28'}),h('span','rc-brand-a',{text:'MATCHDAY '}),h('span','rc-brand-b',{text:'CRICKET'})])
 ])
 ]);
 var banner=h('div','rc-skew-banner',null,[h('h2','rc-skew-title',{text:'SHORT GAMES'})]);
@@ -1372,7 +1372,7 @@ var S0=SCN(),now=scnNow();
 var topBar=h('header','rc-top rc-top--sub',null,[
 h('div','rc-top-left',null,[
 tap(h('button','rc-back-pill',{type:'button','aria-label':'Back'},[svg('back'),h('span',null,{text:'BACK'})]),function(){goHub();},'ui_back'),
-h('div','rc-brand',null,[h('span','rc-brand-a',{text:'CREASE '}),h('span','rc-brand-b',{text:'TO CAP'})])
+h('div','rc-brand',null,[h('img','rc-brand-badge',{src:'./src/assets/images/matchday_cricket_icon_1798579510810.jpg',alt:'',width:'28',height:'28'}),h('span','rc-brand-a',{text:'MATCHDAY '}),h('span','rc-brand-b',{text:'CRICKET'})])
 ])
 ]);
 var tabBar=h('div','rc-chs-tabs',{role:'tablist'});
@@ -1846,7 +1846,7 @@ h('div','md-tags',null,[rec.newBest&&v.stars>0?h('span','md-tag md-tag--lime',{t
 !rec.newBest&&rec.best>0?h('span','md-tag',{text:'BEST '+stars(rec.best)}):null,
 c.featured&& !d.code?h('span','md-tag md-tag--amber',{text:'THIS WEEK'}):null,
 rec.opened>0?h('span','md-tag md-tag--amber',{text:rec.opened+(rec.opened===1?' NEW SCENARIO OPEN':' NEW SCENARIOS OPEN')}):null]);
-var shareB=chal?chal.btn:btn('btn-secondary md-share',[svg('share'),h('span',null,{text:'SHARE'})],function(){m.share(d.share||'','Crease to Cap');});
+var shareB=chal?chal.btn:btn('btn-secondary md-share',[svg('share'),h('span',null,{text:'SHARE'})],function(){m.share(d.share||'','Matchday Cricket');});
 var nextB=d.next?btn('btn-ghost md-scn-next',[h('span',null,{text:'NEXT: '+d.next.title}),svg('next')],function(){scnOpen(d.next.id);}):null;
 var days=dv&&dv.today&&dr?section('THE LAST SEVEN DAYS',[dayHistEl(dv.history)],'md-sec--dh'):null;
 
@@ -3070,7 +3070,7 @@ var list=allVenues.filter(function(v){return!v.area||v.level==='intl';});
 if(list.length&&!list.some(function(v){return v.id===st.venue;}))st.venue=list[0].id;
 var curV=allVenues.filter(function(v){return v.id===st.venue;})[0]||list[0]||null;
 var gp=TC.GroundPreviews||{};
-var prevImg=curV&&gp[curV.id]?gp[curV.id]:'/src/assets/images/rc_stadium_backdrop_1797706930744.jpg';
+var prevImg=curV&&gp[curV.id]?gp[curV.id]:'./src/assets/images/rc_stadium_backdrop_1797706930744.jpg';
 
 var vListEl=h('div','rc-std-list',{role:'listbox','aria-label':'Stadium selection'});
 list.forEach(function(v){
@@ -3681,7 +3681,7 @@ return h('div','md-board-r'+(me?' is-you':'')+(i===0?' is-top':''),null,[h('b','
 })));
 var shareB=btn('btn-secondary md-share',[svg('share'),h('span',null,{text:'SHARE'})],function(){m.share(c.share.text,c.share.title);});
 var hl=d.highlights>0?hlBtn():null;
-var card=h('div','md-share-card',null,[h('span','md-share-k',{text:'CREASE TO CAP SIX SMASH'}),h('b','num',{text:fmtInt(c.score)+' PTS'}),h('span',null,{text:c.share.lines.join(' · ')})]);
+var card=h('div','md-share-card',null,[h('span','md-share-k',{text:'MATCHDAY CRICKET SIX SMASH'}),h('b','num',{text:fmtInt(c.score)+' PTS'}),h('span',null,{text:c.share.lines.join(' · ')})]);
 var body=[h('div','md-res-hero md-res-hero--'+(c.medal||'none'),null,[medalEl(c.medal,true),h('div','md-res-main',null,[
 h('span','md-eyebrow',{text:(c.kind==='timed'?'90 SECONDS':c.kind==='outs'?'5 OUTS':'20 BALLS')+' · '+m.diffName(c.difficultyId)}),
 score,h('span','md-res-medal',{text:c.medal?upper(c.medal):'NO MEDAL'}),next?h('span','md-res-next',{text:next}):null])]),
@@ -3705,7 +3705,7 @@ c.pb?h('span','md-tag md-tag--lime',{text:'SIX SMASH BEST'}):null]:
 [h('span','md-tag md-tag--amber',{text:'PRACTICE · NOT COUNTED'}),
 e&&e.d?h('span','md-tag',{text:'TODAY\'S TRY '+fmtInt(e.s)}):null]);
 var share=dv.share||'';
-var shareB=share?btn('btn-secondary md-share',[svg('share'),h('span',null,{text:'SHARE'})],function(){if(m.dsmash&&m.dsmash.share)m.dsmash.share(share);else m.share(share,'Crease to Cap');}):null;
+var shareB=share?btn('btn-secondary md-share',[svg('share'),h('span',null,{text:'SHARE'})],function(){if(m.dsmash&&m.dsmash.share)m.dsmash.share(share);else m.share(share,'Matchday Cricket');}):null;
 var hl=d.highlights>0?hlBtn():null;
 
 var body=[h('div','md-res-hero md-res-hero--'+(medal||'none'),null,[medal?medalEl(medal,true):null,h('div','md-res-main',null,[
@@ -3715,7 +3715,7 @@ tags,counted?qpCoinsEl(d.coins):null,counted?doubleEl(c.cab,c.medal):null,
 statGrid([{k:'SIXES',v:c.sixes},{k:'LONGEST',v:c.longest?c.longest+' M':'\u2013'},{k:'AVERAGE',v:c.avgDist?c.avgDist+' M':'\u2013'},
 {k:'BEST STREAK',v:c.bestStreak,hot:c.bestStreak>=3},{k:'90 M+ SIXES',v:c.monsters,hot:c.monsters>0},{k:'BALLS FACED',v:c.balls}]),
 dsmDayEl(dv),
-share?h('div','md-share-card md-dsm-share',null,[h('span','md-share-k',{text:'CREASE TO CAP DAILY SMASH · '+dv.label}),h('b','num',{text:fmtInt(e?e.s:0)+' PTS'}),
+share?h('div','md-share-card md-dsm-share',null,[h('span','md-share-k',{text:'MATCHDAY CRICKET DAILY SMASH · '+dv.label}),h('b','num',{text:fmtInt(e?e.s:0)+' PTS'}),
 e&&e.b?h('span','md-dsm-balls num',{text:e.b}):null]):null];
 var el=panel('DAILY SMASH',function(){m.menu();},body,
 resultFoot({label:'PRACTISE',fn:function(){if(m.dsmash&&m.dsmash.go)m.dsmash.go({again:true,day:dv.day});else m.again();}},[shareB,hl]),
@@ -3757,7 +3757,7 @@ return panel(upper(d.tie.head),function(){m.menu();},tb,resultFoot({fn:function(
 var body=[h('div','md-res-banner md-res-banner--'+(won?'won':r.winner?'lost':'tie'),null,[h('b',null,{text:won?'YOU WIN':r.winner?'THEY WIN':'SHARED'}),h('span',null,{text:r.text})]),
 rounds,qpCoinsEl(d.coins)].concat(recEls(d.rec),[
 statGrid([{k:'WON',v:rec.won+' OF '+rec.played},{k:'TIED',v:rec.tied},{k:'BEST WIN STREAK',v:inARow(rec.top),hot:rec.top>=3}]),
-d.rec&&d.rec.share?shareCardEl('CREASE TO CAP SUPER OVER',(function(){var l=d.rec.share.text.split('\n');return l[1]||'';})(),(d.rec.share.text.split('\n')[2]||'')):null]);
+d.rec&&d.rec.share?shareCardEl('MATCHDAY CRICKET SUPER OVER',(function(){var l=d.rec.share.text.split('\n');return l[1]||'';})(),(d.rec.share.text.split('\n')[2]||'')):null]);
 return panel('SUPER OVER',function(){m.menu();},body,resultFoot({fn:function(){m.again();}},[recShareBtn(d.rec),hlBtn()]),{eyebrow:'RESULT',footRow:true,cls:'md-panel--result'});
 };
 BUILDERS.last_result=function(d){
@@ -4129,11 +4129,11 @@ var ref={id:r.id,name:r.name||r.short,short:r.short,lines:lines,linesTitle:'THIS
 var nm=fitName('md-ld-n',upper(r.short||r.name));
 return h('li','md-ld-r',null,[h('b','md-ld-i num',{text:String(i+1)}),cupBadge(r.code,16),NC?NC.btn(ref,nm,'tc-nbtn--block md-ld-b'):nm,h('b','md-ld-v num',{text:val})]);
 }
-var runs=L.runs.length?h('div','md-ld-col',null,[h('span','md-eyebrow',{text:'MOST RUNS · '+upper(v.nationName||v.nation)}),h('ol','md-ld',null,L.runs.map(function(r,i){
+var runs=L.runs.length?h('div','md-ld-col',null,[h('span','md-eyebrow',{text:'MOST RUNS'}),h('ol','md-ld',null,L.runs.map(function(r,i){
 var outs=r.inns-r.notOuts;
 return row(r,i,String(r.runs),[['RUNS',String(r.runs)],['INNINGS',String(r.inns)],['HIGHEST',String(r.hs)],['AVERAGE',outs?(r.runs/outs).toFixed(1):'-'],['STRIKE RATE',r.balls?String(Math.round(r.runs*100/r.balls)):'-']]);
 }))]):null;
-var wkts=L.wkts.length?h('div','md-ld-col',null,[h('span','md-eyebrow',{text:'MOST WICKETS AGAINST '+upper(v.nationName||v.nation)}),h('ol','md-ld',null,L.wkts.map(function(r,i){
+var wkts=L.wkts.length?h('div','md-ld-col',null,[h('span','md-eyebrow',{text:'MOST WICKETS'}),h('ol','md-ld',null,L.wkts.map(function(r,i){
 return row(r,i,String(r.wkts),[['WICKETS',String(r.wkts)],['RUNS',String(r.runs)],['OVERS',U.formatOvers?U.formatOvers(r.balls):String(r.balls)],['ECONOMY',r.balls?(r.runs*6/r.balls).toFixed(1):'-']]);
 }))]):null;
 return section('THE LEADERS',[h('div','md-ld-cols',null,[runs,wkts])],null,'From your matches.');
@@ -4276,10 +4276,18 @@ rootEl.appendChild(foot);
 return rootEl;
 };
 BUILDERS.cup_post=function(d){
-var r=d.result,v=d.view,m=M(),inn=d.innings;
+var r=d.result,v=d.view,inn=d.innings;
 var mine=r.mine,theirs=r.theirs;
 var myOv=mine?(U.formatOvers?U.formatOvers(mine.balls):mine.balls):inn.overs;
 var thOv=theirs?(U.formatOvers?U.formatOvers(theirs.balls):theirs.balls):'';
+var potmCard=d.potm?h('div','rc-motm-card',null,[
+h('div','rc-motm-badge',{'aria-hidden':'true'},svg('trophy')),
+h('div','rc-motm-info',null,[
+h('span','rc-motm-k',{text:'PLAYER OF THE MATCH'}),
+h('b','rc-motm-name',{text:upper(d.potm.name||'')}),
+d.potm.line?h('span','rc-motm-line num',{text:d.potm.line}):null
+])
+]):null;
 var body=[h('div','md-res-banner rc-res-hero md-res-banner--'+(r.won?'won':r.tied?'tie':'lost'),null,[
 h('span','rc-res-eyebrow',{text:upper((d.match&&d.match.label)||v.stageLabel||v.name)}),
 h('b',null,{text:r.won?'VICTORY':r.tied?'MATCH TIED':'DEFEAT'}),
@@ -4291,9 +4299,13 @@ h('div','md-round rc-post-side'+(r.won?' is-win':''),null,[cupLogoNode(v.nation,
 h('div','rc-post-vs',{text:'VS'}),
 h('div','md-round rc-post-side'+(!r.won&&!r.tied?' is-win':''),null,[cupLogoNode(r.opp,42),h('span','md-round-k',{text:upper(cupAbbr(r.opp))}),h('b','md-round-v num',{text:theirs?theirs.runs+'/'+theirs.wickets:'\u2013'}),h('span','md-round-l num',{text:theirs?thOv+' OV':''})])
 ]),
+potmCard,
+typeof d.card==='function'?tap(h('button','rs-more md-qm-card rc-res-cardbtn',{type:'button','data-fid':'cup-card'},[
+h('span','rs-more-txt',null,[h('span','rs-more-t',{text:'VIEW FULL SCORECARD'}),h('small','rs-more-sub',{text:'EVERY INNINGS · PARTNERSHIPS · RUN RATES'})]),svg('next','rs-more-chev')
+]),function(){d.card();}):null,
 section(v.done?'FINAL STANDINGS':v.stageLabel+' TABLE',v.groups.filter(function(g){return g.mine&&g.rows.length;}).map(function(g){return tableEl(g,v.nation);}))]);
 var go=function(){if(d.__went)return;d.__went=true;d.go();};
-return panel(upper(v.name),function(){go();},body,[startBtn(v.done||(r.won&&d.match&&d.match.stage==='final')?'CONTINUE':'NEXT MATCH',go)],{eyebrow:d.match?d.match.label:'',cls:'md-panel--result rc-post-panel'});
+return panel('MATCH SUMMARY',function(){go();},body,[startBtn(v.done||(r.won&&d.match&&d.match.stage==='final')?'CONTINUE':'NEXT MATCH',go)],{eyebrow:upper(v.name)+(d.match?' · '+d.match.label:''),cls:'md-panel--result rc-post-panel rc-qmr-panel'});
 };
 BUILDERS.cup_end=function(d){
 var s=d.summary,m=M(),v=d.view;
@@ -4363,7 +4375,7 @@ h('span','md-pass-ic',null,svg(role==='BAT'?'bat':'stumps')),
 line?h('p','md-pass-line',{text:glued(line)}):null,
 h('span','md-eyebrow',{text:'PASS THE PHONE TO'}),
 h('h1','md-pass-name tc-fit',null,nameEl('span',null,upper(d.name))),
-h('span','md-pass-role',{text:role==='BAT'?'BATTING':'BOWLING: PLAN THE '+(d.extra?'BALL':'OVER')}),
+h('span','md-pass-role',{text:d.roleLine||(role==='BAT'?'BATTING · LIVE IN 3D':'BOWLING · PICK & RELEASE')}),
 h('p','md-pass-other',null,[d.otherCol?dot(d.otherCol):null,h('span',null,{text:upper(d.other)+(role==='BAT'?': HAND IT OVER. NO HINTS.':': LOOK AWAY. NO PEEKING.')})]),
 hold,hint,
 
@@ -4995,7 +5007,7 @@ show('super_result',{result:{winner:'player',text:'Westville win the second Supe
 so:{team:{short:'Westville'},opp:{short:'Constabulary'},rounds:[{first:'ai',ai:{runs:11,wickets:1},player:{runs:11,wickets:2}},{first:'player',player:{runs:14,wickets:0},ai:{runs:12,wickets:1}}]},
 chips:{0:{ai:['1','4','W','2','4','\u2022'],player:['2','\u2022','6','W','1','2']},1:{player:['4','1','6','\u2022','2','1'],ai:['\u2022','6','1','W','4','1']}},
 rec:{tags:[{t:'FIRST WIN',k:'lime'},{t:'2 IN A ROW',k:'lime'},{t:'PERSONAL BEST',k:'lime'},{t:'NEEDED 2 SUPER OVERS',k:'amber'}],hook:'Win the next one for 3 in a row.',
-mission:'MISSION DONE: Win a Super Over (+40 coins)',share:{text:'CREASE TO CAP SUPER OVER\nWESTVILLE 14/0 v CONSTABULARY 12/1\nI won it. Beat that.',title:'Crease to Cap'}}});
+mission:'MISSION DONE: Win a Super Over (+40 coins)',share:{text:'MATCHDAY CRICKET SUPER OVER\nWESTVILLE 14/0 v CONSTABULARY 12/1\nI won it. Beat that.',title:'Matchday Cricket'}}});
 return true;
 }
 if(name==='bowlout_result'){
@@ -5003,7 +5015,7 @@ show('bowlout_result',{result:{winner:'player',text:'Westville win the bowl-out 
 setup:{team:'WST',opponent:'SCX'},log:[{who:'player',hit:true,grade:'PERFECT'},{who:'ai',hit:true},{who:'player',hit:false,miss:'wide_off',margin: -0.12},{who:'ai',hit:false,miss:'over'},
 {who:'player',hit:true,grade:'GOOD'},{who:'ai',hit:true}],
 rec:{tags:[{t:'PERSONAL BEST 4 OF 6',k:'lime'},{t:'2 IN A ROW',k:''},{t:'1 PERFECT RELEASE',k:'amber'}],hook:'Win again for 3 in a row.',mission:'MISSION DONE: Win a Bowl-Out (+40 coins)',perfects:1,
-share:{text:'CREASE TO CAP BOWL-OUT\nWST 4 v SCX 3\n4 OF 6 HIT, 1 PERFECT.',title:'Crease to Cap'}}});
+share:{text:'MATCHDAY CRICKET BOWL-OUT\nWST 4 v SCX 3\n4 OF 6 HIT, 1 PERFECT.',title:'Matchday Cricket'}}});
 return true;
 }
 if(name==='nets_result'){
@@ -5049,7 +5061,7 @@ innings:[{bat:0,runs:38,wickets:1,balls:12,fours:3,sixes:2},{bat:1,runs:arg6==='
 if(!arg6||arg6==='tie'){
 show('pnp_result',{pp:ppR,h2h:{a:8,b:4,t:1,n:13,text:'JOSUE LEADS SAM 8-4'},
 frame:{tags:[{t:'JOSUE 3 IN A ROW',k:'amber'},{t:'HIGHEST SCORE AT 2 OVERS: 38',k:'lime'}],hook:arg6==='tie'?'Tied. Settle it: the other one bats first.':'REMATCH: SAM bats first this time.',
-share:{text:'CREASE TO CAP PASS & PLAY\nJOSUE 38/1 v SAM 32/2\nJosue wins by 6 runs. JOSUE LEADS SAM 8-4.\nPass the phone. Beat that.',title:'Crease to Cap'}}});
+share:{text:'MATCHDAY CRICKET PASS & PLAY\nJOSUE 38/1 v SAM 32/2\nJosue wins by 6 runs. JOSUE LEADS SAM 8-4.\nPass the phone. Beat that.',title:'Matchday Cricket'}}});
 return true;
 }
 var T6=tourOf(arg6==='ko'?6:5,arg6==='ko'?'ko':'rr',arg6==='champ'?99:3),v6=P6.tour.view(T6);
@@ -5102,7 +5114,7 @@ var tie7=name==='bb_result:tie';
 show('bb_result',{won:true,lost:false,tied:false,so:tie7,text:tie7?'TIED. WESTVILLE WON THE SUPER OVER':'WON BY 9 RUNS',line:'Top score: OAKES 17* (9). Best bowling: BRAMBLE 2/6.',
 team:'Westville',opp:'Constabulary',overs:2,wickets:3,mine:{runs:24,wickets:1,balls:12},theirs:tie7?{runs:24,wickets:2,balls:12,allOut:false}:{runs:15,wickets:3,balls:11,allOut:true},
 rec:{tags:tie7?[{t:'2 IN A ROW',k:'lime'}]:[{t:'FIRST WIN',k:'lime'},{t:'BOWLED THEM OUT',k:'lime'}],hook:'Win the next one for 2 in a row.',mission:tie7?'':'MISSION DONE: Win a Quick Match (+40 coins)',
-share:{text:'CREASE TO CAP BAT AND BOWL\nWESTVILLE 24/1 v CONSTABULARY 15/3\nWon by 9 runs.',title:'Crease to Cap'}},
+share:{text:'MATCHDAY CRICKET BAT AND BOWL\nWESTVILLE 24/1 v CONSTABULARY 15/3\nWon by 9 runs.',title:'Matchday Cricket'}},
 card:function(){return false;},
 
 fours:2,sixes:1,timing:{kicker:'YOUR TIMING',text:'GOOD OR PERFECT: 8 OUT OF 10 · USUALLY A TOUCH EARLY',perfectPct:42,offer:null,n:12},
@@ -5170,7 +5182,7 @@ if(name==='cup_post'){var nx2=m.cup.next(wc),cms='MISSION DONE: Win a World Cup 
 show('cup_post',{rec:m._cupPostRec?m._cupPostRec(r,m.cup.view(wc),nx2,cms,wc):{tags:[],hook:'',mission:cms},result:r,match:nx,view:m.cup.view(wc),innings:{runs:61,wickets:2,balls:30,overs:'5.0'},go:function(){}});return true;}
 wc.champion='NAM';wc.stage='done';
 show('cup_end',{summary:TC.Party.worldCup.summary(wc),view:m.cup.view(wc),champion:true,trophy:'bats',title:'T20 WORLD CUP',nation:'NAM',nationName:'Namibia',
-frame:{tags:[{t:'FIRST TITLE',k:'lime'}],hook:'Another cup means a new draw.',share:{text:'CREASE TO CAP T20 WORLD CUP\nNAMIBIA: CHAMPIONS. Won 6, lost 0.\nBeat that.',title:'Crease to Cap'}}});
+frame:{tags:[{t:'FIRST TITLE',k:'lime'}],hook:'Another cup means a new draw.',share:{text:'MATCHDAY CRICKET T20 WORLD CUP\nNAMIBIA: CHAMPIONS. Won 6, lost 0.\nBeat that.',title:'Matchday Cricket'}}});
 m.cup.clear();
 return true;
 }

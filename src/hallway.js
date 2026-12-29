@@ -374,7 +374,7 @@ return(left===1?'1 more home to try.':left+' more homes to try.')+' The back arr
 
 H.shareText=function(card){
 if(!card)return'';
-var h=homeOf(card.home),lines=['Crease to Cap: The Hallway, '+(h?h.the:'the hall')];
+var h=homeOf(card.home),lines=['Matchday Cricket: The Hallway, '+(h?h.the:'the hall')];
 lines.push(card.score+(card.score===1?' run':' runs')+' in '+card.balls+(card.balls===1?' ball':' balls')+' · '+card.strikes+(card.strikes===1?' strike':' strikes'));
 if(card.log)lines.push(H.ballLine(card.log));
 var b=H.best(card.home);
@@ -404,7 +404,7 @@ H.sample=function(){
 var R=H.begin('family');
 R.score=11;R.balls=12;R.strikes=2;R.fours=1;R.log='1\u20222x\u2022\u202241\u2022x1\u2022'.split('');R.outs=['ceiling','bowled'];
 var card=H.finish(R);
-return{card:card,best:14,rec:{tags:[{t:'FIRST ROUND IN THE HALL',k:'lime'}],hook:'Try another home.',mission:'',share:{text:'Crease to Cap: The Hallway',title:'Crease to Cap'}},
+return{card:card,best:14,rec:{tags:[{t:'FIRST ROUND IN THE HALL',k:'lime'}],hook:'Try another home.',mission:'',share:{text:'Matchday Cricket: The Hallway',title:'Matchday Cricket'}},
 homes:H.homes().map(function(x){return{id:x.id,short:x.short,best:x.id==='family'?14:0};})};
 };
 
@@ -681,7 +681,7 @@ else if(!card.strikes)tags.push({t:'NO STRIKES',k:'lime'});
 var share=H.shareText(card);
 var homes=H.homes().map(function(x){return{id:x.id,short:x.short,best:H.best(x.id)};});
 var data={card:card,best:H.best(card.home),homes:homes,career: !!(run.opts&&run.opts.from==='pro'),
-rec:{tags:tags,hook:H.nextLine(d.home,!!(run.opts&&run.opts.from==='pro')),mission:mission||'',share:share?{text:share,title:'Crease to Cap'}:null}};
+rec:{tags:tags,hook:H.nextLine(d.home,!!(run.opts&&run.opts.from==='pro')),mission:mission||'',share:share?{text:share,title:'Matchday Cricket'}:null}};
 var cb=END_CB;END_CB=null;
 if(typeof cb==='function'){try{cb(clone(card));}catch(eCb){rep(eCb,'onEnd');}}
 GLUE.ui('show','hallway_result',data);

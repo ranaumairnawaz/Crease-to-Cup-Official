@@ -164,7 +164,7 @@ return out;
 
 function describe(sum){
 var t=sum&&sum.top;
-if(!t)return'Crease to Cap';
+if(!t)return'Matchday Cricket';
 var more=sum.careers.length>1?' (+'+(sum.careers.length-1)+' more)':'';
 return(t.name+(t.kind==='mgr'?' (Manager)':'')+' · Season '+t.season+' · '+t.matches+(t.matches===1?' match':' matches')+more).slice(0,100);
 }

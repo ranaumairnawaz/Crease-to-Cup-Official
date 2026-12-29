@@ -131,7 +131,7 @@ var OVER2=[
 
 
 
-var SKIP_NOTE='You can do the tutorial later: tap TUTORIAL.';
+var SKIP_NOTE='You can do the tutorial later: tap TIPS.';
 var ADV_NOTE='Two more ways to bat: SETTINGS \u203a CONTROLS.';
 
 function num(v,d){return typeof v==='number'&&isFinite(v)?v:d;}

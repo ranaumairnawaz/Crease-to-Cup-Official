@@ -503,27 +503,32 @@ var CUP_HIST=40,CUP_ED=20;
 
 
 
-function cupLead(wc,st){
+function cupLead(wc,st,teamCode){
 if(!st|| !Array.isArray(st.batters))return;
 var L=wc.ld||(wc.ld={b:{},w:{}}),opp=st.bowlingTeam&&st.bowlingTeam.id?String(st.bowlingTeam.id):'';
 if(wc.women&& /-W$/i.test(opp))opp=opp.slice(0,3);
+var batCode=teamCode||wc.nation;
+if(!batCode&&st.battingTeam&&st.battingTeam.id)batCode=String(st.battingTeam.id);
+if(wc.women&&batCode&& /-W$/i.test(batCode))batCode=batCode.slice(0,3);
 function key(x){var p=x.player||{};return String(p.id!==undefined&&p.id!==null?p.id:x.short||x.name||'?');}
 function idOf(x){var p=x.player||{};return p.id!==undefined&&p.id!==null?p.id:null;}
 st.batters.forEach(function(b){
 if(!b|| !((b.balls|0)>0||b.out))return;
-var k=key(b),e=L.b[k]||(L.b[k]=[String(b.name||b.short||''),String(b.short||b.name||''),idOf(b),0,0,0,0,0]);
+var k=key(b),e=L.b[k]||(L.b[k]=[String(b.name||b.short||''),String(b.short||b.name||''),idOf(b),0,0,0,0,0,batCode]);
 e[3]+=b.runs|0;e[4]+=b.balls|0;e[5]++;if(!b.out)e[6]++;e[7]=Math.max(e[7],b.runs|0);
+if(!e[8])e[8]=batCode;
 });
 (st.bowlers||[]).forEach(function(w){
 if(!w|| !((w.balls|0)>0))return;
 var k=key(w),e=L.w[k]||(L.w[k]=[String(w.name||w.short||''),String(w.short||w.name||''),idOf(w),0,0,0,opp]);
 e[3]+=w.wickets|0;e[4]+=w.runs|0;e[5]+=w.balls|0;
+if(!e[6]&&opp)e[6]=opp;
 });
 }
 
 function cupLeaders(wc){
 var L=wc.ld||{b:{},w:{}},runs=[],wkts=[];
-Object.keys(L.b).forEach(function(k){var e=L.b[k];runs.push({name:e[0],short:e[1],id:e[2],runs:e[3],balls:e[4],inns:e[5],notOuts:e[6],hs:e[7],code:wc.nation});});
+Object.keys(L.b).forEach(function(k){var e=L.b[k];runs.push({name:e[0],short:e[1],id:e[2],runs:e[3],balls:e[4],inns:e[5],notOuts:e[6],hs:e[7],code:e[8]||wc.nation});});
 Object.keys(L.w).forEach(function(k){var e=L.w[k];if(e[3]>0)wkts.push({name:e[0],short:e[1],id:e[2],wkts:e[3],runs:e[4],balls:e[5],code:e[6]||null});});
 runs.sort(function(a,b){return b.runs-a.runs||a.balls-b.balls;});
 wkts.sort(function(a,b){return b.wkts-a.wkts||a.runs-b.runs;});
@@ -645,7 +650,7 @@ record:function(wc,x,o){
 var r=P().worldCup.recordPlayer(wc,x,o);
 if(!r)return null;
 if(r.soDue){
-try{cupLead(wc,x);}catch(eL0){}
+try{cupLead(wc,x,wc.nation);if(o&&o.ai)cupLead(wc,o.ai,r.opp);}catch(eL0){}
 MD.cup.save(wc);
 return r;
 }
@@ -658,7 +663,8 @@ r.opp=f?(f.a===wc.nation?f.b:f.a):null;
 r.mine=mine;r.theirs=theirs;r.stageOf=f?f.stage:null;
 wc.myLog.push({id:r.fixture,stage:r.stageOf,opp:r.opp,won:r.won,text:f?f.result.text:'',me:mine,them:theirs});
 if(wc.myLog.length>20)wc.myLog.shift();
-if(x){try{cupLead(wc,x);}catch(eL){}}
+if(x){try{cupLead(wc,x,wc.nation);}catch(eL){}}
+if(o&&o.ai){try{cupLead(wc,o.ai,r.opp);}catch(eL2){}}
 MD.cup.save(wc);
 return r;
 },
@@ -1413,7 +1419,7 @@ shareText:function(dn,date){
 dn=Math.floor(dn);
 var d=dsmS(),e=d.days[String(dn)];
 if(!e|| !e.d)return'';
-var lines=['Crease to Cap Daily Smash, '+dsmLabel(dn)];
+var lines=['Matchday Cricket Daily Smash, '+dsmLabel(dn)];
 lines.push(fmtN(e.s)+' pts · '+e.x+(e.x===1?' six':' sixes')+(e.l?' · longest '+e.l+' m':'')+(e.m?' · '+upper(e.m):''));
 if(e.b)lines.push(e.b);
 var hist=MD.dsmash.history(date||dsmDate(dn),7),row=[],any=0;
@@ -1797,7 +1803,7 @@ function hasFifty(st){return!!(st&&Array.isArray(st.batters)&&st.batters.some(fu
 
 
 
-function recShare(lines){return{text:lines.filter(function(x){return!!x;}).join('\n'),title:'Crease to Cap'};}
+function recShare(lines){return{text:lines.filter(function(x){return!!x;}).join('\n'),title:'Matchday Cricket'};}
 function inRow(n){return n+' IN A ROW';}
 function superRec(run,r,mission){
 var so=run.data.so,last=so.rounds[so.rounds.length-1]||{},p=last.player,a=last.ai;
@@ -1810,7 +1816,7 @@ if(so.rounds.length>1)tags.push({t:'NEEDED '+so.rounds.length+' SUPER OVERS',k:'
 var hook=won?'Win the next one for '+(r.streak+1)+' in a row.':r.winner?(r.top>=2?'Your best is '+inRow(r.top)+'. Start another.':'Win one and the run starts.'):'Level is not a win. Go again.';
 var line=function(t,x){return upper(t&&t.short)+' '+(x?x.runs+'/'+x.wickets:'-');};
 return{tags:tags,hook:hook,mission:mission||'',
-share:recShare(['CREASE TO CAP SUPER OVER',line(so.team,p)+' v '+line(so.opp,a),won?'I won it. Beat that.':r.winner?'I lost it. Your turn.':'Level. Your turn.'])};
+share:recShare(['MATCHDAY CRICKET SUPER OVER',line(so.team,p)+' v '+line(so.opp,a),won?'I won it. Beat that.':r.winner?'I lost it. Your turn.':'Level. Your turn.'])};
 }
 function bowlRec(run,r,sc,mission){
 var q=r.rec||{},won=r.winner==='player',tags=[],N=sc.playerBalls|0,log=run.data.log||[],perfects=0;
@@ -1824,7 +1830,7 @@ var hook=won?'Win again for '+(q.streak+1)+' in a row.':r.winner?'Hit '+(q.best>
 if(q.perfectRun)hook='You cannot hit more than all '+N+'. Win again for a run.';
 var vs=function(t,n){return upper(teamName(t))+' '+n;};
 return{tags:tags,hook:hook,mission:mission||'',perfects:perfects,
-share:recShare(['CREASE TO CAP BOWL-OUT',vs(run.setup.team,sc.player)+' v '+vs(run.setup.opponent,sc.ai),sc.player+' OF '+N+' HIT'+(perfects?', '+perfects+' PERFECT':'')+'.'])};
+share:recShare(['MATCHDAY CRICKET BOWL-OUT',vs(run.setup.team,sc.player)+' v '+vs(run.setup.opponent,sc.ai),sc.player+' OF '+N+' HIT'+(perfects?', '+perfects+' PERFECT':'')+'.'])};
 }
 function pnpRec(run,pp,h2h,mission){
 var r=pp.result||{},w=r.winner,tags=[],hi=r.hi||{},nm=function(i){return upper(pp.names[i]);};
@@ -1838,7 +1844,7 @@ var hook=w===null?'Tied. Settle it: the other one bats first.':(other?'REMATCH: 
 var a=pp.innings[0]||{},b=pp.innings[1]||{};
 var inn=function(x){return nm(x.bat)+' '+x.runs+'/'+x.wickets;};
 return{tags:tags,hook:hook,mission:mission||'',
-share:recShare(['CREASE TO CAP PASS & PLAY'+(MD.pnp.isLong(pp.overs)?' · '+MD.pnp.lengthName(pp.overs):''),inn(a)+' v '+inn(b),w===null?'Tied.':String(r.text||'').charAt(0)+String(r.text||'').slice(1).toLowerCase()+(h2h&&h2h.n>0?' '+h2h.text+'.':''),'Pass the phone. Beat that.'])};
+share:recShare(['MATCHDAY CRICKET PASS & PLAY'+(MD.pnp.isLong(pp.overs)?' · '+MD.pnp.lengthName(pp.overs):''),inn(a)+' v '+inn(b),w===null?'Tied.':String(r.text||'').charAt(0)+String(r.text||'').slice(1).toLowerCase()+(h2h&&h2h.n>0?' '+h2h.text+'.':''),'Pass the phone. Beat that.'])};
 }
 function cupPostRec(r,view,nx,mission,wc){
 
@@ -1856,7 +1862,7 @@ if(sum.pb&& !d.champion)tags.push({t:'PERSONAL BEST: '+upper(sum.finish),k:'lime
 else if(sum.prevBest&& !d.champion)tags.push({t:'YOUR BEST: '+upper(sum.prevBest),k:''});
 var hook=d.champion?'Another cup means a new draw.':sum.prevBest&& !sum.pb?'Your best is '+upper(sum.prevBest)+'. A new draw is waiting.':'Go again. The draw is different.';
 return{tags:tags,hook:hook,mission:mission||'',
-share:recShare(['CREASE TO CAP · '+upper(d.title),upper(d.nationName)+': '+upper(sum.finish||'OUT')+'. Won '+sum.won+', lost '+sum.lost+'.','Beat that.'])};
+share:recShare(['MATCHDAY CRICKET · '+upper(d.title),upper(d.nationName)+': '+upper(sum.finish||'OUT')+'. Won '+sum.won+', lost '+sum.lost+'.','Beat that.'])};
 }
 
 function dailyFromEnd(e){
@@ -2107,12 +2113,12 @@ ui('toast',how==='copied'?'Copied. Now go and show it off.':how==='shared'?'Shar
 };
 try{
 text=TC.Share&&TC.Share.withLink?TC.Share.withLink(text,'result'):String(text);
-var pr=N&&typeof N.share==='function'?N.share({text:String(text),title:title||'Crease to Cap'}):null;
+var pr=N&&typeof N.share==='function'?N.share({text:String(text),title:title||'Matchday Cricket'}):null;
 if(pr&&typeof pr.then==='function'){pr.then(done,function(){done('failed');});return;}
 }catch(e){}
 try{
 if(root.navigator&&typeof root.navigator.share==='function'){
-root.navigator.share({title:title||'Crease to Cap',text:String(text)}).then(function(){done('shared');},function(){});
+root.navigator.share({title:title||'Matchday Cricket',text:String(text)}).then(function(){done('shared');},function(){});
 return;
 }
 }catch(e2){}
@@ -2130,7 +2136,7 @@ o=o||{};
 var dn=MD.dsmash.day(),skip= !!(o.again&&o.day===dn&&MD.dsmash.entry(dn));
 return start('sixsmash',MD.dsmash.setup(dn),{skipIntro:skip});
 };
-MD.dsmash.share=function(text){if(text)shareText(text,'Crease to Cap');return!!text;};
+MD.dsmash.share=function(text){if(text)shareText(text,'Matchday Cricket');return!!text;};
 
 
 var EVENT_ON=false;
@@ -2807,7 +2813,7 @@ var oppObj=innB||{runs:0,wickets:0,balls:0,stats:{fours:0,sixes:0}};
 var r=MD.cup.record(wc,mineObj,{ai:oppObj,first:firstStr,so:simmed?'sim':undefined});
 if(!r){FLOWS.worldcup.hub(run);return;}
 if(r.soDue){FLOWS.worldcup.tie(run,r,mineObj);return;}
-FLOWS.worldcup.post(run,r,mineObj,!!simmed);
+FLOWS.worldcup.post(run,r,mineObj,!!simmed,doneFm);
 };
 var cupOpening=function(){
 var nm=function(t){return upper(t&&(t.short||t.name)||'');};
@@ -2906,7 +2912,7 @@ difficultyId:wc.difficultyId,playerFirst: !!due.playerFirst,back:after,
 quit:function(){stadiumEvent(null);toMenuScene();later(30,function(){if(RUN===run)FLOWS.worldcup.hub(run);});return true;}});
 },
 
-post:function(run,r,st,simmed){
+post:function(run,r,st,simmed,doneFm){
 var wc=run.data.wc,m=run.data.m;
 sfx(r.won?'crowd_cheer':'crowd_groan',{intensity:r.won?0.8:0.5});
 var cupMs='';
@@ -2917,7 +2923,20 @@ var finalWon=r.won&&m&&m.stage==='final';
 run.data.lifted= !!(finalWon&&stageUp());
 var nxM=null;
 if(!(finalWon||view.done)){try{nxM=MD.cup.next(wc);}catch(eN){nxM=null;}}
-showGo('cup_post',{rec:cupPostRec(r,view,nxM,cupMs,wc),result:r,match:m,view:view,innings:{runs:st.runs,wickets:st.wickets,balls:st.balls,overs:U.formatOvers?U.formatOvers(st.balls):String(st.balls)},
+var fmUse=doneFm||run.data.cupFm||null;
+var potm=null;
+try{
+var Q=TC.QPMode||TC.QPMatch;
+if(fmUse&&Q&&typeof Q.resultView==='function'){var rv=Q.resultView(fmUse);if(rv&&rv.potm)potm=rv.potm;}
+}catch(ePm){}
+var openCard=fmUse?function(){
+try{
+var Q=TC.QPMode||TC.QPMatch;
+if(Q&&Q._flow&&typeof Q._flow.card==='function'){Q._flow.card(fmUse);return;}
+if(TC.BoardUI&&typeof TC.BoardUI.open==='function'){TC.BoardUI.open({fm:fmUse,tab:'card'});return;}
+}catch(eC){}
+}:null;
+showGo('cup_post',{rec:cupPostRec(r,view,nxM,cupMs,wc),result:r,match:m,view:view,potm:potm,card:openCard,innings:{runs:st.runs,wickets:st.wickets,balls:st.balls,overs:U.formatOvers?U.formatOvers(st.balls):String(st.balls)},
 go:function(){if(finalWon||view.done)FLOWS.worldcup.end(run);else FLOWS.worldcup.hub(run);}});
 },
 
@@ -3356,19 +3375,157 @@ FLOWS.pnp={
 start:function(run){
 var s=run.setup;
 pnpClear();
-run.data={pp:MD.pnp.begin(s,newSeed()),queue:[],hold:false,overPlanned: -1,plannedFor:null};
-var pp=run.data.pp,nx=MD.pnp.next(pp);
-
+run.data={pp:MD.pnp.begin(s,newSeed()),queue:[],hold:false,overPlanned: -1,plannedFor:null,skipFirstHold:false};
+var pp=run.data.pp;
+var doStartLive=function(batIdx){
+if(RUN!==run)return;
+if(batIdx===0||batIdx===1){pp.first=batIdx;pp.tossed=true;}
+FLOWS.pnp.playLive(run);
+};
+if(autoplay()){later(200,function(){doStartLive(pp.first);});return;}
+if(TC.MatchIntro&&typeof TC.MatchIntro.showToss==='function'){
+TC.MatchIntro.showToss({
+mode:'match',
+venue:run.setup.venue||'',
+teamObj:{name:pp.names[0],short:pp.names[0]},
+oppObj:{name:pp.names[1],short:pp.names[1]},
+seed:pp.seed
+},function(tossCfg){
+var batFirst=tossCfg&&tossCfg._userBatsFirst===false?1:0;
+doStartLive(batFirst);
+});
+return;
+}
+var nx=MD.pnp.next(pp);
 var h2=pp.ids?MD.pnp.h2h(pp.ids[0],pp.ids[1]):null,T=pp.tour?MD.pnpTour.load():null,tv=T&&T.id===pp.tour.id?MD.pnp.tour.view(T):null;
-var first= !store().pnp.played;
-intro({mode:'pnp',eyebrow:tv?tv.label+' · '+(pp.tour.label||'MATCH'):'PASS & PLAY · '+(MD.pnp.isLong(pp.overs)?MD.pnp.lengthName(pp.overs)+' · '+plural(pp.wickets,'WICKET'):plural(pp.overs,'OVER')+' EACH'),title:'PASS & PLAY',
+intro({mode:'pnp',eyebrow:tv?tv.label+' · '+(pp.tour.label||'MATCH'):'PASS & PLAY · '+plural(pp.overs,'OVER')+' EACH',title:'PASS & PLAY',
 vs:{names:pp.names.slice(),cols:pp.cols.slice()},sub:h2?h2.text:tv?plural(pp.overs,'OVER')+' EACH':null,
 toss:(pp.tossed?'The coin says: ':'')+pp.names[nx.bat]+' bats first. '+pp.names[nx.bowl]+' bowls.',
-lines:(first?['The bowler plans each over in secret: the ball, the spot, the release. Then the phone goes to the batter, who faces it in 3D.',
-'Pass the phone when it says so. Hold the button to take it. No peeking.']
-:['The bowler plans in secret. Hold the button to take the phone. No peeking.']).concat(
+lines:['Bowler uses the real 3D bowling UI to pick delivery, aim, and release.','Then pass the device — batter faces that exact ball live in 3D. No peeking!'],cta:'START'},function(){doStartLive(nx.bat);});
+},
 
-MD.pnp.isLong(pp.overs)?['Saved after every over. Stop when you like: CONTINUE on PASS & PLAY picks it up.']:[]),cta:'START'},function(){FLOWS.pnp.innings(run,false);});
+playLive:function(run){
+var pp=run.data.pp,Gm=G(),FM=TC.FullMatch;
+if(!Gm||typeof Gm.playManagerMatch!=='function'|| !FM||typeof FM.create!=='function'){
+FLOWS.pnp.innings(run,false);
+return;
+}
+var teamObj=function(ref,idx){
+try{
+if(typeof ref==='object'&&ref&&Array.isArray(ref.players))return ref;
+if(TC.PlaySides&&typeof TC.PlaySides.resolve==='function'){
+var r=TC.PlaySides.resolve(ref);if(r&&Array.isArray(r.players))return r;
+}
+if(TC.Data&&typeof TC.Data.nationalTeam==='function'){
+var nt=TC.Data.nationalTeam(ref);if(nt&&Array.isArray(nt.players))return nt;
+}
+if(TC.Data&&typeof TC.Data.getTeam==='function'){
+var gt=TC.Data.getTeam(ref);if(gt&&Array.isArray(gt.players))return gt;
+}
+}catch(e){}
+return null;
+};
+var tA=teamObj(pp.teams[0],0),tB=teamObj(pp.teams[1],1);
+if(!tA|| !tB){FLOWS.pnp.innings(run,false);return;}
+var bfSide=pp.first===1?'B':'A';
+var fm=FM.create({
+format:pp.overs<=10?'T10':'T20',
+overs:pp.overs,
+wickets:pp.wickets||10,
+teamA:tA,
+teamB:tB,
+playerId:null,
+tossWinner:bfSide,
+battingFirst:bfSide,
+venue:run.setup.venue||null,
+seed:pp.seed
+});
+fm.human={side:bfSide,bat:true,bowl:true,mode:'both',all:true};
+run.data.fm=fm;
+run.data.skipFirstHold=false;
+ui('hideAll');
+var curRoles=function(fmx){
+var inn=FM.currentInnings?FM.currentInnings(fmx):(fmx.innings&&fmx.innings[fmx.current]);
+var batIdx=inn&&inn.battingSide==='B'?1:0;
+return{inn:inn,bat:batIdx,bowl:1-batIdx};
+};
+var finishLive=function(doneFm){
+if(RUN!==run)return;
+var in0=doneFm&&doneFm.innings&&doneFm.innings[0];
+var in1=doneFm&&doneFm.innings&&doneFm.innings[1];
+var recInn=function(ix){
+if(!ix)return{runs:0,wickets:0,balls:0,fours:0,sixes:0};
+return{runs:ix.runs|0,wickets:ix.wickets|0,balls:ix.balls|0,fours:(ix.stats&&ix.stats.fours)|0,sixes:(ix.stats&&ix.stats.sixes)|0};
+};
+if(in0)MD.pnp.record(pp,recInn(in0));
+if(in1)MD.pnp.record(pp,recInn(in1));
+pnpClear();
+FLOWS.pnp.done(run);
+};
+var started=Gm.playManagerMatch({
+fm:fm,
+side:bfSide,
+venue:run.setup.venue||null,
+skipToss:true,
+bowlers:true,
+labels:{quit:'QUIT GAME',restart:'SIM TO END',quitAgain:'TAP AGAIN TO QUIT'},
+pnp:{
+names:pp.names.slice(),
+cols:pp.cols.slice(),
+passBat:function(fmx,st,go,back){
+if(RUN!==run)return;
+if(autoplay()){later(180,go);return;}
+var rl=curRoles(fmx);
+var sc=st?(st.runs|0)+'/'+(st.wickets|0):(rl.inn?(rl.inn.runs|0)+'/'+(rl.inn.wickets|0):'');
+var ov=st&&U.formatOvers?U.formatOvers(st.balls|0):'';
+FLOWS.pnp.pass(run,rl.bat,'BAT',function(){go();},{
+score:sc,overs:ov,of:pp.overs,extra:true,
+roleLine:'DELIVERY LOCKED · BAT LIVE IN 3D',
+line:'DELIVERY LOCKED · '+sc+(ov?' ('+ov+' OV)':'')+(st&&st.target?' · NEED '+Math.max(0,st.target-st.runs):'')
+});
+}
+},
+hold:function(fmx,go,back){
+if(RUN!==run)return false;
+if(autoplay())return false;
+if(run.data.skipFirstHold){run.data.skipFirstHold=false;return false;}
+var rl=curRoles(fmx),st=rl.inn;
+var sc=st?(st.runs|0)+'/'+(st.wickets|0):'';
+var ov=st&&U.formatOvers?U.formatOvers(st.balls|0):'';
+var need=st&&st.target?Math.max(0,st.target-st.runs):null;
+var isFirst= !st||((st.balls|0)===0);
+FLOWS.pnp.pass(run,rl.bowl,'BOWL',function(){ui('hideAll');go();},{
+score:isFirst?null:sc,overs:ov,of:pp.overs,need:need,extra: !isFirst,
+roleLine:'BOWLING · PICK & RELEASE IN 3D',
+line:isFirst?upper(pp.names[rl.bowl])+' BOWLS FIRST · '+upper(pp.names[rl.bat])+' BATS':null
+});
+return true;
+},
+onBreak:function(fmx,go,back){
+if(RUN!==run)return;
+var in0=fmx&&fmx.innings&&fmx.innings[0];
+var rl=curRoles(fmx);
+var nextBat=1-rl.bat,nextBowl=rl.bat;
+var target=in0?(in0.runs|0)+1:1;
+run.data.skipFirstHold=true;
+if(autoplay()){later(250,go);return;}
+FLOWS.pnp.pass(run,nextBowl,'BOWL',function(){ui('hideAll');go();},{
+brk:true,
+roleLine:'INNINGS 2 · BOWLING IN 3D',
+line:upper(pp.names[rl.bat])+' MADE '+(in0?in0.runs|0:0)+'/'+(in0?in0.wickets|0:0)+'. '+upper(pp.names[nextBat])+' NEEDS '+target+' OFF '+(pp.overs*6)+'.'
+});
+},
+onEnd:finishLive,
+onHandBack:function(xFm,o){
+if(o&&o.simToEnd&&TC.FullMatch&&typeof TC.FullMatch.simRest==='function'){
+try{TC.FullMatch.simRest(xFm);}catch(e){}
+finishLive(xFm);
+return;
+}
+MD.pnpStop();
+}
+});
+if(!started)FLOWS.pnp.innings(run,false);
 },
 
 
@@ -3820,10 +3977,10 @@ ui('toast',how==='copied'?'Copied. Paste it to a friend.':'Could not share it. R
 };
 var Sh=TC.Share;
 try{
-var p=Sh&&typeof Sh.message==='function'?Sh.message(String(ch.text),'Crease to Cap','challenge'):null;
+var p=Sh&&typeof Sh.message==='function'?Sh.message(String(ch.text),'Matchday Cricket','challenge'):null;
 if(p&&typeof p.then==='function'){p.then(done,function(){done('failed');});return true;}
 }catch(e){}
-shareText(ch.text,'Crease to Cap');
+shareText(ch.text,'Matchday Cricket');
 return true;
 };
 
@@ -3986,7 +4143,7 @@ if(prevBest>0&&v.mine.runs>prevBest)tags.push({t:'HIGHEST TOTAL: '+v.mine.runs,k
 var hook=v.won?'Win the next one for '+(B.streak+1)+' in a row.':'Bat first again and set them more.';
 var line=function(t,x){return upper(t)+' '+x.runs+'/'+x.wickets;};
 return{tags:tags,hook:hook,mission:mission||'',
-share:recShare(['CREASE TO CAP BAT AND BOWL',line(v.team,v.mine)+' v '+line(v.opp,v.theirs),v.text.charAt(0)+v.text.slice(1).toLowerCase()+'.'])};
+share:recShare(['MATCHDAY CRICKET BAT AND BOWL',line(v.team,v.mine)+' v '+line(v.opp,v.theirs),v.text.charAt(0)+v.text.slice(1).toLowerCase()+'.'])};
 }
 function bbShow(run,fm,simmed,so){
 RUN=run;
