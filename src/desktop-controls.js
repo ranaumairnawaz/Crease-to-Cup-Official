@@ -169,7 +169,7 @@ mountBar();mountTapHint();
 
 if('serviceWorker'in navigator){
 root.addEventListener('load',function(){
-navigator.serviceWorker.register('./sw.js').catch(function(){});
+navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){});
 });
 }
 })(typeof window!=='undefined'?window:this);

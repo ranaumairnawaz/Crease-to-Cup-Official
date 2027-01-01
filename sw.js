@@ -1,4 +1,4 @@
-const CACHE_NAME = 'matchday-cricket-v14';
+const CACHE_NAME = 'matchday-cricket-v19';
 const CORE_ASSETS = [
   './',
   './assets/audio/commentary/manifest.json',
@@ -29,7 +29,7 @@ const CORE_ASSETS = [
   './assets/audio/crowd/trophy.m4a',
   './assets/audio/crowd/wicket-1.m4a',
   './assets/audio/crowd/wicket-2.m4a',
-  './assets/audio/music/menu-theme.m4a',
+  './assets/audio/music/matchday-theme.m4a',
   './assets/audio/ui/card-slide-1.m4a',
   './assets/audio/ui/card-slide-2.m4a',
   './assets/audio/ui/card-slide-3.m4a',
@@ -490,7 +490,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
+  const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.html') || url.pathname.endsWith('/') || url.pathname.endsWith('manifest.json') || url.pathname.includes('/assets/audio/music/') || url.pathname.includes('/assets/audio/commentary/');
   if (isCode) {
     event.respondWith(
       fetch(event.request, { cache: 'no-cache' }).then((resp) => {

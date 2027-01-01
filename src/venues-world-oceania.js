@@ -10,7 +10,7 @@ var G=TC.GroundKit;
 
 
 G.define({
-id:'gardenoval',name:'The Garden Oval',short:'Garden Oval',country:'AUS',playsAs:'westville',lit:true,capacity:48000,ambience:['big-crowd','birds'],
+id:'gardenoval',name:'Adelaide Oval',short:'Adelaide Oval',country:'AUS',playsAs:'westville',lit:true,capacity:48000,ambience:['big-crowd','birds'],
 blurb:'An old black scoreboard on a grass hill, worked by hand, with fig trees and two church spires behind it. White shells over everybody else.',
 ground:{apron:'#7E8A5C',inner:'#8E927C',outer:'#6C8250',r:136},
 stands:[
@@ -55,7 +55,7 @@ shirts:['#1E5AA8','#F2C230','#F4F4F0','#C8342A','#FFFFFF','#2E8B57','#3F82D9','#
 });
 
 G.define({
-id:'avonlanding',name:'Avon Landing',short:'Avon Landing',country:'NZL',playsAs:'docks',capacity:18000,ambience:['big-crowd','birds'],
+id:'avonlanding',name:'Hagley Oval',short:'Hagley Oval',country:'NZL',playsAs:'docks',capacity:18000,ambience:['big-crowd','birds'],
 blurb:'No stands, only one long grass bank in the middle of a park, and five white tents over the players. Six thin masts do the nights.',
 ground:{apron:'#7FA046',inner:'#86A44C',outer:'#6E9244',r:138},
 banks:[
@@ -95,7 +95,7 @@ shirts:['#C8342A','#14264A','#F4F4F0','#F2C230','#FFFFFF','#2E8B57','#3F82D9','#
 });
 
 G.define({
-id:'swanbank',name:'The Swan Bank Ground',short:'Swan Bank',country:'AUS',playsAs:'docks',capacity:60000,ambience:['big-crowd','birds'],
+id:'swanbank',name:'Optus Stadium',short:'Perth Stadium',country:'AUS',playsAs:'docks',capacity:60000,ambience:['big-crowd','birds'],
 blurb:'Three pale tiers all the way round under a white roof, and bronze on the outside. The river is next door, and so is the sun.',
 ground:{apron:'#8F8A7E',inner:'#A59C88',outer:'#8E9468',r:142},
 deckShade:[13,31,0.7],
@@ -132,7 +132,7 @@ shirts:['#FF8000','#1A1A1A','#FFFFFF','#F4F4F0','#3F82D9','#E53935','#FBC02D','#
 });
 
 G.define({
-id:'dairyground',name:'The Dairy Ground',short:'Dairy Ground',country:'NZL',playsAs:'westville',lit:true,capacity:10000,ambience:['big-crowd','birds'],
+id:'dairyground',name:'Seddon Park',short:'Seddon Park',country:'NZL',playsAs:'westville',lit:true,capacity:10000,ambience:['big-crowd','birds'],
 blurb:'A perfect circle with a low bank all the way round. Everyone in the offices over the trees has asked for a desk by the window.',
 ground:{apron:'#7FA650',inner:'#8AA45A',outer:'#76994A',r:130},
 stands:[

@@ -1180,9 +1180,9 @@ var FALLBACK_TEAMS=[
 {id:'UPT',name:'Uptown Yuppies',short:'Yuppies',kit:{shirt:'#F3F0E6',trousers:'#B8A27A',accent:'#2F7A35'}}
 ];
 var FALLBACK_VENUES=[
-{id:'westville',name:'Westville Oval',time:'day',blurb:'Picket fences, lawn chairs, one man watching from his porch.'},
-{id:'docks',name:'Docks Park',time:'night',blurb:'Floodlights over the docks and the shipping containers.'},
-{id:'grand',name:'The Grand',time:'dusk',blurb:'Big bowl, big screen, forty thousand seats.'}
+{id:'westville',name:'St George\'s Park',time:'day',blurb:'Picket fences, lawn chairs, one man watching from his porch.'},
+{id:'docks',name:'Edgbaston',time:'night',blurb:'Floodlights over the docks and the shipping containers.'},
+{id:'grand',name:'The Gabba',time:'dusk',blurb:'Big bowl, big screen, forty thousand seats.'}
 ];
 
 var VENUE_KINDS={village:'VILLAGE',club:'CLUB',stadium:'STADIUM',arena:'ARENA',school:'SCHOOL'};
@@ -1429,6 +1429,7 @@ running:d.running==='manual'?'manual':'auto',
 
 camera:d.camera==='tv'?'tv':'classic',
 commentary:d.commentary!==false,
+commentaryLang:d.commentaryLang==='hi'?'hi':'en',
 commentaryVolume:isNum(d.commentaryVolume)?d.commentaryVolume:0.9
 };
 }
@@ -1438,7 +1439,7 @@ var keys=['difficulty','venue','team','opponent','overs','sound','haptics','qual
 'volume','crowdVolume','loftMode','controlSize','aimStick','controlOpacity','swapSides','leftHanded','fixedSides','hapticsStrength','assist',
 'skipIntros','shortCelebrations','simSpeed','tvReplays','ultraSlow','ceremony','musicVolume','cbTiming','largeText',
 'noHolds','highContrast','bigButtons','running',
-'toss','bcGraphics','clips','fieldAlerts','capCalls','batControls','camera','commentary','commentaryVolume'];
+'toss','bcGraphics','clips','fieldAlerts','capCalls','batControls','camera','commentary','commentaryLang','commentaryVolume'];
 for(var i=0;i<keys.length;i++)if(hasOwn.call(src,keys[i])&&src[keys[i]]!==undefined)S.settings[keys[i]]=src[keys[i]];
 
 }
@@ -7692,6 +7693,17 @@ volBox=h('div','vols',null,[volMaster,volCrowd,volMusic,volComm]);
 syncVols(st.sound!==false);
 return volBox;
 }
+var commLangNote=null;
+function syncCommLangNote(lang){
+if(!commLangNote)return;
+var CA=TC.CommentaryAudio;
+var cnt=CA&&typeof CA.clipCount==='function'?CA.clipCount(lang):0;
+if(lang==='hi'){
+setText(commLangNote,cnt>0?('Hindi commentary pack ready ('+cnt+' clips).'):'Hindi pack isn\u2019t uploaded yet \u2014 ready for your 2 Hindi files.');
+}else{
+setText(commLangNote,cnt>0?('English commentary pack ready ('+cnt+' clips).'):'English commentary pack isn\u2019t uploaded yet \u2014 re-upload com_01 & com_02 to activate.');
+}
+}
 function syncVols(on){
 if(!volBox)return;
 toggle(volBox,'is-muted',!on);
@@ -8251,7 +8263,7 @@ var RESETS=[
 keys:['loftMode','controlSize','aimStick','controlOpacity','swapSides','leftHanded','fixedSides','haptics','hapticsStrength','inputOffsetMs']},
 {id:'game',label:'GAME',sub:null,
 keys:['pace','skipIntros','shortCelebrations','simSpeed','camera','tvReplays','ultraSlow','ceremony','toss','bcGraphics','clips','fieldAlerts','capCalls','quality','fps']},
-{id:'sound',label:'SOUND',sub:null,keys:['sound','volume','crowdVolume','musicVolume','commentary','commentaryVolume']},
+{id:'sound',label:'SOUND',sub:null,keys:['sound','volume','crowdVolume','musicVolume','commentary','commentaryLang','commentaryVolume']},
 {id:'a11y',label:'COMFORT',sub:null,keys:['cbTiming','largeText','noHolds','highContrast','bigButtons']},
 {id:'quick',label:'PLAY NOW SETUP',sub:null,keys:['team','opponent','venue','overs','difficulty']}
 ];
@@ -8367,10 +8379,37 @@ section('Graphics',[row('gfx','QUALITY',null,null),qSeg,qNote,
 row('pace','FRAME RATE','30 fps runs cooler and saves battery. 60 is smoother.',null),fpsSeg])
 ];},
 sound:function(){
+var clCur=st.commentaryLang==='hi'?'hi':'en';
+commLangNote=h('p','sec-note');
+var commLangSeg=segmented([{id:'en',label:'ENGLISH'},{id:'hi',label:'HINDI'}],clCur,function(v){
+var next=v==='hi'?'hi':'en';
+pushSettings({commentaryLang:next});
+if(TC.CommentaryAudio&&typeof TC.CommentaryAudio.setLang==='function')TC.CommentaryAudio.setLang(next);
+syncCommLangNote(next);
+if(next==='en'&&S.settings.commentary!==false&&S.settings.sound!==false){
+try{if(TC.CommentaryAudio&&typeof TC.CommentaryAudio.play==='function')TC.CommentaryAudio.play('four_cover',{force:true});}catch(e){}
+}
+},'Commentary language','seg--commlang');
+syncCommLangNote(clCur);
+if(TC.CommentaryAudio&&typeof TC.CommentaryAudio.load==='function'){
+try{TC.CommentaryAudio.load(function(){syncCommLangNote(S.settings.commentaryLang==='hi'?'hi':'en');});}catch(e){}
+}
 return[
 section('Audio',[
 row('sound','SOUND','Bat noises, turf bounce, stumps, and crowd. '+silentNote(),switchBtn(st.sound!==false,'Sound',function(v){pushSettings({sound:v});syncVols(v);})),
-row('sound','COMMENTARY','Custom matchday commentary clips for boundaries, wickets, and key moments.',switchBtn(st.commentary!==false,'Commentary',function(v){pushSettings({commentary:v});syncVols(S.settings.sound!==false);})),
+row('sound','COMMENTARY','Matchday commentary clips for boundaries, wickets, and key moments.',switchBtn(st.commentary!==false,'Commentary',function(v){pushSettings({commentary:v});syncVols(S.settings.sound!==false);})),
+row('sound','COMMENTARY LANGUAGE','Switch between English and Hindi commentary packs.',btn('btn-secondary btn-sm set-go',[h('span',null,{text:'PREVIEW'})],function(){
+var CA=TC.CommentaryAudio;
+if(!CA||typeof CA.play!=='function')return;
+if(S.settings.sound===false){toast('Turn SOUND on to preview commentary.');return;}
+if(S.settings.commentary===false){toast('Turn COMMENTARY on to preview clips.');return;}
+var lang=S.settings.commentaryLang==='hi'?'hi':'en';
+CA.setLang(lang);
+if(!CA.hasPack(lang)){toast(lang==='hi'?'Hindi commentary pack isn\u2019t uploaded yet.':'English commentary pack is still loading.');return;}
+CA.play('six_huge',{force:true});
+},{label:'Preview commentary'})),
+commLangSeg,
+commLangNote,
 makeVols()
 ]),
 soundTestSec()

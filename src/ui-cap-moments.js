@@ -111,7 +111,7 @@ var C=p.intl.caps=p.intl.caps||{},test=kind==='test50';
 C.T20I={number:212,season:Math.max(1,p.season-9),vs:'Scotland',matches:test?30:41};
 C.ODI={number:168,season:Math.max(1,p.season-8),vs:'Ireland',matches:test?40:35};
 C.Test={number:97,season:Math.max(1,p.season-7),vs:'Pakistan',matches:test?49:23};
-p.intl.cp={T20I:{b:o.by||'Clem Ironbark',g:'Kingsmead'},Test:{b:'Reg Thistlewaite',g:'The Grand'}};
+p.intl.cp={T20I:{b:o.by||'Clem Ironbark',g:'Kingsmead'},Test:{b:'Reg Thistlewaite',g:'The Gabba'}};
 p.intl.cm='';
 
 var Q=p.cur&&Array.isArray(p.cur.queue)?p.cur.queue:[],fmt=test?'TEST':'ODI',qi= -1;
@@ -119,7 +119,7 @@ for(var i=0;i<Q.length&&qi<0;i++)if(Q[i]&&Q[i].level==='international'&&(Q[i].fo
 if(qi>0)Q.unshift(Q.splice(qi,1)[0]);
 var fx=qi>=0?Q[0]:{level:'international',format:fmt};
 var v=CM.hubCard(p,fx,{since:test?{runs:3105,wkts:4,m:49}:{runs:4210,wkts:96,m:99},
-ev:qi>=0?null:{opponent:{name:'Australia'},venue:{name:'The Grand'}}});
+ev:qi>=0?null:{opponent:{name:'Australia'},venue:{name:'The Gabba'}}});
 if(!v)return Promise.resolve('ERROR: no hub card');
 UI.hundredth(v,p,{});
 return wait(700).then(function(){return document.querySelector('.cm-card--cap')?v.title+': '+v.first:'ERROR: no card';});

@@ -101,7 +101,7 @@
   <link rel="stylesheet" href="styles-update.css"><!-- IN-APP-UPDATE (4 Dec): the title's A NEW VERSION IS OUT / RESTART TO UPDATE chip -->
   <link rel="stylesheet" href="styles-perf.css"><!-- E4 (Update 1.3): low-end overrides under html.tier-lowend; keep it last -->
   <link rel="stylesheet" href="styles-desktop.css?v=2">
-  <link rel="stylesheet" href="styles-rc.css?v=38">
+  <link rel="stylesheet" href="styles-rc.css?v=41">
 </head>
 <body>
   <div id="app">
@@ -138,7 +138,7 @@
   <script src="src/data.js"></script>
   <script src="src/umpires.js"></script><!-- UMPIRES (18 Nov): TC.Umpires, each match's two umpires by region and level (women mostly in a women's match), their kit (pure) -->
   <script src="src/crowd-voices.js"></script><!-- AE-WORKER (20 Nov): TC.CrowdVoices, the crowd's voice model; src/audio.js runs it in a Web Worker made from this same file -->
-  <script src="src/audio.js?v=6"></script>
+  <script src="src/audio.js?v=8"></script>
   <script src="src/input.js"></script>
   <script src="src/skip-tap.js"></script><!-- SKIP-ALL (16 Nov): TC.SkipTap, one rule for tap to skip: a single tap anywhere on a skippable moment skips it at once -->
   <script src="src/store.js"></script><!-- MONEY (1.4): TC.Store, match tickets, entitlements, adverts, purchases -->
@@ -164,7 +164,7 @@
   <script src="src/manual-run.js"></script><!-- MANUAL RUNNING (11 Dec): TC.ManualRun, the rule of his own calls (pure) -->
   <script src="src/match.js?v=3"></script>
   <script src="src/commentary.js"></script>
-  <script src="src/commentary-audio.js?v=1"></script>
+  <script src="src/commentary-audio.js?v=4"></script>
   <script src="src/impact-rule.js"></script><!-- IMPACT (30 Nov): TC.ImpactRule, the TPL's impact player and the Big Biff League's designated batter and fielder (pure) -->
   <script src="src/sim.js?v=2"></script>
   <script src="src/rare-moments.js"></script><!-- RARE-MOMENTS (19 Nov): TC.Rare, the day's umpire's habit, the front-foot check, the odd dismissals (pure) -->
@@ -178,7 +178,7 @@
   <script src="src/keeper.js"></script><!-- WICKETKEEPER (2026-10-29): the keeper career's moments (TC.Keeper) -->
   <script src="src/career-data.js"></script>
   <script src="src/career.js"></script>
-  <script src="src/pro-career-data.js?v=2"></script>
+  <script src="src/pro-career-data.js?v=3"></script>
   <script src="src/ground-homes.js"></script><!-- REAL-GROUNDS (11 Dec): each side at its own ground, each ground in its city -->
   <script src="src/pro-u19-data.js"></script><!-- UNDER-19 (30 Oct): TC.ProU19Data, the facts, the season-1 youth squads' shape under original names -->
   <script src="src/home-folk.js"></script><!-- INDIA-C (28 Nov): TC.HomeFolk, the people at home look like the player (skin, lane kids, names by nation) (pure) -->
@@ -267,21 +267,21 @@
   <script src="src/shot-clips.js"></script><!-- POSE EDITOR (1.3.14): the owner's authored shots (tools/shot-import.mjs) over the game's clips -->
   <script src="src/lift-roles.js"></script><!-- LIFT-CELEB (22 Nov): who does what at the trophy lift, the game's own clips (TC.LiftRoles) -->
   <script src="src/lift-celeb.js"></script><!-- LIFT-CELEB (b, 22 Nov): new lift celebrations, clip data (TC.LiftCeleb); the owner's yes 23 Nov (LIFT-CELEB-B) -->
-  <script src="src/stadium.js?v=4"></script>
-  <script src="src/venues.js"></script>
-  <script src="src/venues-areas.js"></script><!-- THE AREAS (GROUNDS, 18 Nov): a school, a club and a stadium per area, sharing its view -->
-  <script src="src/venues-iconic.js"></script><!-- THE ICONIC GROUNDS (ICONIC-GROUNDS, 22 Nov): two free parodies of the most famous grounds -->
-  <script src="src/venues-maidan.js"></script><!-- THE MAIDANS (INDIA-D, 28 Nov): the club grounds of India and Pakistan -->
+  <script src="src/stadium.js?v=5"></script>
+  <script src="src/venues.js?v=2"></script>
+  <script src="src/venues-areas.js?v=2"></script><!-- THE AREAS (GROUNDS, 18 Nov): a school, a club and a stadium per area, sharing its view -->
+  <script src="src/venues-iconic.js?v=2"></script><!-- THE ICONIC GROUNDS (ICONIC-GROUNDS, 22 Nov): two free parodies of the most famous grounds -->
+  <script src="src/venues-maidan.js?v=2"></script><!-- THE MAIDANS (INDIA-D, 28 Nov): the club grounds of India and Pakistan -->
   <script src="src/venues-kit.js"></script><!-- REAL-GROUNDS (10 Dec): TC.GroundKit, a ground built from a small data spec -->
   <script src="src/venues-world-west-parts.js"></script>
-  <script src="src/venues-world-west.js"></script><!-- REAL-GROUNDS (11 Dec): the second builder's grounds -->
-  <script src="src/venues-world-india.js"></script><!-- REAL-GROUNDS (10 Dec): the sides' own grounds, one spec each -->
-  <script src="src/venues-world-africa.js"></script>
-  <script src="src/venues-world-asia.js"></script>
-  <script src="src/venues-world-oceania.js"></script>
-  <script src="src/venues-world-europe.js"></script>
-  <script src="src/venues-world-america.js"></script>
-  <script src="src/venues-premium.js"></script><!-- THE PREMIUM GROUNDS (the owner, 23 Oct): three grounds that come with any purchase -->
+  <script src="src/venues-world-west.js?v=2"></script><!-- REAL-GROUNDS (11 Dec): the second builder's grounds -->
+  <script src="src/venues-world-india.js?v=2"></script><!-- REAL-GROUNDS (10 Dec): the sides' own grounds, one spec each -->
+  <script src="src/venues-world-africa.js?v=2"></script>
+  <script src="src/venues-world-asia.js?v=2"></script>
+  <script src="src/venues-world-oceania.js?v=2"></script>
+  <script src="src/venues-world-europe.js?v=2"></script>
+  <script src="src/venues-world-america.js?v=2"></script>
+  <script src="src/venues-premium.js?v=2"></script><!-- THE PREMIUM GROUNDS (the owner, 23 Oct): three grounds that come with any purchase -->
   <script src="src/gully-ground.js"></script><!-- GULLY (19 Nov): TC.GullyGround, the two street grounds (Rain Tree Lane, Gali No. 4), never in a ground picker -->
   <script src="src/garden-ground.js"></script><!-- BACK-GARDEN (24 Nov): TC.GardenGround, the back garden's ground (never in a ground picker) -->
   <script src="src/terrace-ground.js"></script><!-- INDIA-D (28 Nov): TC.TerraceGround, THE ROOFTOP: the back garden's other day (never in a ground picker) -->
@@ -298,7 +298,7 @@
   <script src="src/six-arc.js"></script><!-- MATCH-LOOK (15 Nov): the six replay's arc and metres, a TV stand's wide shot (TC.SixArc) -->
   <script src="src/camera.js?v=3"></script>
   <script src="src/duck-cam.js"></script><!-- DUCK-CAM (5 Dec): TC.DuckCam, the duck on a batter's 0 (the walk-off line, the OUT plate) -->
-  <script src="src/ui.js?v=11"></script>
+  <script src="src/ui.js?v=14"></script>
   <script src="src/hstrip.js"></script><!-- FE5-MISC (16 Nov): every sideways strip fades at the edge with more past it (TC.HStrip) -->
   <script src="src/high-contrast.js"></script><!-- COMFORT-3 (19 Nov): HIGH CONTRAST, html.tc-hc: full-strength words and edges, outlines on the ball, stumps and pitch ring (TC.HighContrast) -->
   <script src="src/comfort-size.js"></script><!-- COMFORT-3 (19 Nov): BIGGER BUTTONS (html.tc-big) and NO HOLDS' confirm card (html.tc-nohold) (TC.ComfortSize) -->
@@ -375,7 +375,7 @@
   <script src="src/catch-nets.js"></script><!-- CATCH-NETS (17 Nov): TC.CatchNets, catch practice beside the nets (a Nets drill) -->
   <script src="src/keeper-nets.js"></script><!-- BALL-AGE (19 Nov): TC.KeeperNets, THE KEEPER'S NETS (a Nets drill for the gloves) -->
   <script src="src/catch-lesson.js"></script><!-- CATCH-LESSON (5 Dec): TC.CatchLesson, the catching lesson after the batting tutorial and the guided first dive's flag -->
-  <script src="src/ui-modes.js?v=14"></script><!-- C-modes (Update 1.3): TC.ModesUI, the mode screens -->
+  <script src="src/ui-modes.js?v=16"></script><!-- C-modes (Update 1.3): TC.ModesUI, the mode screens -->
   <script src="src/ui-custom-tour.js?v=8"></script><!-- CUSTOM TOURNAMENT BUILDER & HUB UI -->
   <script src="src/ui-tour-maker.js?v=6"></script><!-- MULTI-FORMAT TOUR MAKER UI -->
   <script src="src/ui-series.js"></script><!-- MAKE-A-SERIES (19 Nov): TC.SeriesUI, MAKE A SERIES' builder and screens on TC.ModesUI's layer -->
@@ -388,7 +388,7 @@
   <script src="src/name-card.js"></script><!-- NAME TAPS (15 Nov): TC.NameCard, a name a button that opens his card -->
   <script src="src/ui-board.js?v=3"></script><!-- LIVE SCOREBOARD (wave 2): TC.BoardUI, the scoreboard panel, the field's flash, the one-time hint -->
   <script src="src/match-intro.js?v=2"></script>
-  <script src="src/game.js?v=15"></script>
+  <script src="src/game.js?v=17"></script>
   <script src="src/career-flow.js"></script>
   <script src="src/trophy-stage.js"></script><!-- SIM-TROPHY (22 Nov): TC.TrophyStage, the trophy on its stand in the menu world (Quick Play's stage path; the Pro Career's short title moment) -->
   <script src="src/team-photo.js?v=2"></script><!-- KEEPSAKES (22 Nov): TC.TeamPhoto, the team photo drawn from its record; the short moment after a title -->
@@ -405,7 +405,7 @@
   <script src="src/learn-find.js"></script><!-- LEARN-FIND (5 Dec): TC.LearnFind, the title's LEARN TO BAT card: the video link (Remote Config how_to_bat_url) and its analytics -->
   <script src="src/practice-match.js"></script><!-- FTUE (12 Nov): TC.PracticeMatch, the free 5-over practice match after the first chase (the whole team) -->
   <script src="src/modes.js?v=7"></script><!-- C-modes (Update 1.3): TC.Modes, the Quick Play mode flows -->
-  <script src="src/qp-match.js?v=3"></script><!-- QP-MATCH (30 Nov): TC.QPMatch, PLAY A MATCH (T10, T20, 50 overs, Test; any two sides) and its flow (after modes.js) -->
+  <script src="src/qp-match.js?v=4"></script><!-- QP-MATCH (30 Nov): TC.QPMatch, PLAY A MATCH (T10, T20, 50 overs, Test; any two sides) and its flow (after modes.js) -->
   <script src="src/match-keep.js"></script><!-- RENDERER-KILLS (12 Dec): TC.MatchKeep, the live match on disk at every dead ball; a match lost with the renderer comes straight back -->
   <script src="src/series.js"></script><!-- MAKE-A-SERIES (19 Nov): TC.Series, MAKE A SERIES / A TOURNAMENT on TC.Comp (after modes.js: its flow) -->
   <script src="src/gully.js"></script><!-- GULLY (19 Nov): TC.Gully, street cricket with house rules (a PLAY NOW mode through TC.Modes.addMode) -->

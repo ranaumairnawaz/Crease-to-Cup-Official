@@ -27,8 +27,8 @@ var K=TC.Stadium.kit||{};
 
 
 var NAMES={
-oldslope:{name:'His Lordship\'s Ground',short:'His Lordship\'s'},
-sixtowers:{name:'Boxing Day Oval',short:'Boxing Day'}
+oldslope:{name:'Lord\'s Cricket Ground',short:'Lord\'s'},
+sixtowers:{name:'Melbourne Cricket Ground',short:'MCG'}
 };
 
 

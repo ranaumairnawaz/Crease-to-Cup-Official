@@ -10,7 +10,7 @@ var G=TC.GroundKit;
 
 
 G.define({
-id:'bayground',name:'The Bay Ground',short:'Bay Ground',country:'WIN',playsAs:'docks',capacity:28000,ambience:['big-crowd','horns'],
+id:'bayground',name:'Kensington Oval',short:'Kensington Oval',country:'WIN',playsAs:'docks',capacity:28000,ambience:['big-crowd','horns'],
 blurb:'One big stand under a curled white roof, and seats in three colours all over the place. The party deck has a pool. Fielders may not use it.',
 ground:{apron:'#C9BFA4',inner:'#B9B094',outer:'#98A06C',r:136},
 stands:[
@@ -51,7 +51,7 @@ shirts:['#F2C42E','#1F6FC4','#3F9A62','#FFFFFF','#F4F4F0','#C8342A','#FB8C00','#
 });
 
 G.define({
-id:'bluemountain',name:'The Blue Mountain Ground',short:'Blue Mountain',country:'WIN',playsAs:'grand',capacity:15600,ambience:['big-crowd','horns'],
+id:'bluemountain',name:'Sabina Park',short:'Sabina Park',country:'WIN',playsAs:'grand',capacity:15600,ambience:['big-crowd','horns'],
 blurb:'Five floors of white balconies behind the bowler, and a blue ridge over the wall. The coffee at tea comes from up there.',
 ground:{apron:'#B9B094',inner:'#A9A48C',outer:'#8F9A66',r:132},
 deckShade:[12,25,0.74],
@@ -99,7 +99,7 @@ shirts:['#F2C230','#14803C','#141414','#FFFFFF','#F4F4F0','#C8342A','#FB8C00','#
 });
 
 G.define({
-id:'unitseven',name:'Unit 7 Arena',short:'Unit 7',country:'WIN',playsAs:'grand',capacity:20000,ambience:['big-crowd','horns'],
+id:'unitseven',name:'Queen\'s Park Oval',short:'Queen\'s Park',country:'WIN',playsAs:'grand',capacity:20000,ambience:['big-crowd','horns'],
 blurb:'Old stands with cream roofs and blue posts, and green hills right behind the town. The drums are in the yellow seats.',
 ground:{apron:'#B4AE92',inner:'#A9A48C',outer:'#7F9456',r:130},
 deckShade:[9,20,0.72],

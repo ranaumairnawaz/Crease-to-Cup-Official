@@ -189,6 +189,48 @@ return null;
 }
 QM.side=side;
 
+var CAT_DEFS=[
+{id:'intl-m',g:'m',group:'intl',label:'INTERNATIONAL'},
+{id:'intl-f',g:'f',group:'intl',label:"WOMEN'S"},
+{id:'rep',g:'m',group:'rep',label:'ALL-STARS'},
+{id:'fr-m',g:'m',group:'fr',label:'FRANCHISE'},
+{id:'fr-f',g:'f',group:'fr',label:"WOMEN'S FRANCHISE"},
+{id:'dom-m',g:'m',group:'dom',label:'DOMESTIC'},
+{id:'club-m',g:'m',group:'club',label:'CLUB'},
+{id:'sch-m',g:'m',group:'sch',label:'SCHOOL'}
+];
+function catIdOf(s){
+if(!s)return'intl-m';
+if(s.group==='rep')return'rep';
+if(s.group==='intl')return s.g==='f'?'intl-f':'intl-m';
+if(s.group==='fr')return s.g==='f'?'fr-f':'fr-m';
+return s.group+'-m';
+}
+QM.sidesInCategory=function(catId){
+var def=null;
+for(var i=0;i<CAT_DEFS.length;i++)if(CAT_DEFS[i].id===catId){def=CAT_DEFS[i];break;}
+if(!def)return[];
+return catalogue(def.g).filter(function(s){return s.group===def.group;});
+};
+QM.categories=function(){
+var out=[];
+CAT_DEFS.forEach(function(def){
+var sides=catalogue(def.g).filter(function(s){return s.group===def.group;});
+if(!sides.length)return;
+var subs=[],at={};
+sides.forEach(function(s){
+if(!at.hasOwnProperty(s.sub)){at[s.sub]=subs.length;subs.push({label:s.sub,sides:[]});}
+subs[at[s.sub]].sides.push(s);
+});
+out.push({id:def.id,g:def.g,group:def.group,label:def.label,subs:subs,sides:sides,n:sides.length});
+});
+return out;
+};
+QM.categoryOf=function(ref){
+var s=side(ref);
+return s?catIdOf(s):'intl-m';
+};
+
 QM.groups=function(g){
 var list=catalogue(g);
 return GROUPS.map(function(G0){
@@ -206,8 +248,22 @@ function fold(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').t
 QM.search=function(q,g){
 var words=fold(q).split(' ').filter(Boolean);
 if(!words.length)return[];
-return catalogue(g).filter(function(s){
-var hay=' '+fold(s.name+' '+s.short+' '+s.code+' '+s.sub+' '+(s.nation||''))+' ';
+var pool;
+if(g==='all'|| !g){
+var seen={};
+pool=[];
+catalogue('m').concat(catalogue('f')).forEach(function(s){
+// Skip duplicate women-prefixed All-Stars entries when searching across all categories
+if(s.group==='rep'&&s.g==='f')return;
+if(seen[s.ref])return;
+seen[s.ref]=1;
+pool.push(s);
+});
+}else{
+pool=catalogue(g);
+}
+return pool.filter(function(s){
+var hay=' '+fold(s.name+' '+s.short+' '+s.code+' '+s.sub+' '+(s.nation||'')+(s.g==='f'?' women womens':''))+' ';
 return words.every(function(w){return hay.indexOf(' '+w)>=0;});
 });
 };
@@ -332,9 +388,14 @@ var d=defaults(null);
 if(!/^(T10|HUNDRED|T20|ODI|TEST)$/.test(s.format))s.format=d.format;
 s.g=s.g==='f'?'f':'m';
 var pre=s.g==='f'?'w:':'';
-var known=function(r){return typeof r==='string'&&gOf(r)===s.g&&(!PD()|| !!side(r));};
+var known=function(r){return typeof r==='string'&&(!PD()|| !!side(r));};
 if(!known(s.team))s.team=pre+d.team;
-if(!known(s.opponent)||s.opponent===s.team)s.opponent=pre+(s.team===pre+d.opponent?d.team:d.opponent);
+if(!known(s.opponent)||s.opponent===s.team){
+var oppDef=pre+(baseRef(s.team)===d.opponent?d.team:d.opponent);
+if(!known(oppDef)||oppDef===s.team)oppDef=baseRef(s.team)===d.opponent?d.team:d.opponent;
+s.opponent=oppDef;
+}
+s.g=gOf(s.team);
 if(!venueOk(s.venue))s.venue='';
 s.pitch=PITCH_FEEL[s.pitch]?s.pitch:'venue';
 s.time=s.time==='night'?'night':'day';

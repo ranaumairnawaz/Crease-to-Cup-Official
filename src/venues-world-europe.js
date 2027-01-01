@@ -11,7 +11,7 @@ var G=TC.GroundKit;
 
 
 G.define({
-id:'gasholder',name:'The Gasholder Ground',short:'Gasholder',country:'ENG',playsAs:'grand',capacity:27000,ambience:['big-crowd','pa'],
+id:'gasholder',name:'The Oval',short:'The Oval',country:'ENG',playsAs:'grand',capacity:27000,ambience:['big-crowd','pa'],
 blurb:'One white arch over the long stand, a brick pavilion at the other end, and an old gasholder next door with flats built inside it.',
 ground:{apron:'#6E8A50',inner:'#8C9088',outer:'#6A7A58',r:134},
 deckShade:[19,30,0.82],
@@ -61,7 +61,7 @@ shirts:['#0151DE','#F4F4F0','#14264A','#C8102E','#8FA6B4','#D1AB3E','#F4F1EA','#
 
 
 G.define({
-id:'viaductground',name:'The Viaduct Ground',short:'Viaduct Ground',country:'ENG',playsAs:'docks',capacity:18000,ambience:['big-crowd','pa'],
+id:'viaductground',name:'Headingley',short:'Headingley',country:'ENG',playsAs:'docks',capacity:18000,ambience:['big-crowd','pa'],
 blurb:'A green glass building cut like a gemstone, with four streets of brick houses looking over the wall. The neighbours have seen every Test for free.',
 ground:{apron:'#6E8A50',inner:'#8C9088',outer:'#6A7A58',r:130},
 stands:[
@@ -102,7 +102,7 @@ shirts:['#F4F4F0','#2E6FB0','#14264A','#C8F03C','#8E969A','#F4F1EA','#6A7A8A','#
 
 
 G.define({
-id:'millground',name:'The Mill Ground',short:'Mill Ground',country:'ENG',playsAs:'docks',capacity:26000,ambience:['big-crowd','pa'],
+id:'millground',name:'Old Trafford',short:'Old Trafford',country:'ENG',playsAs:'docks',capacity:26000,ambience:['big-crowd','pa'],
 blurb:'An old brick pavilion between a long red box on legs and a hotel with a view of both ends. Some guests came for one night in spring and are still here.',
 ground:{apron:'#6E8A50',inner:'#8C9088',outer:'#7A8278',r:132},
 stands:[
@@ -148,7 +148,7 @@ shirts:['#C2322E','#F4F4F0','#1E2226','#14264A','#8E969A','#F4F1EA','#3F82D9','#
 
 
 G.define({
-id:'forestground',name:'The Forest Ground',short:'Forest Ground',country:'ENG',playsAs:'westville',lit:true,capacity:17500,ambience:['big-crowd','pa'],
+id:'forestground',name:'Trent Bridge',short:'Trent Bridge',country:'ENG',playsAs:'westville',lit:true,capacity:17500,ambience:['big-crowd','pa'],
 blurb:'A stand folded like a paper fan, a tower block with a ship\'s bridge on top and a brown pavilion older than both. The forest in the name is now mostly car parks.',
 ground:{apron:'#6E8A50',inner:'#9A9E98',outer:'#7A8278',r:130},
 stands:[
@@ -189,7 +189,7 @@ shirts:['#1E6A44','#F4F4F0','#E8B83A','#14264A','#8E969A','#F4F1EA','#3F82D9','#
 
 
 G.define({
-id:'pierground',name:'The Pier Ground',short:'Pier Ground',country:'ENG',playsAs:'westville',lit:true,capacity:20000,ambience:['big-crowd','birds'],
+id:'pierground',name:'The Rose Bowl',short:'Rose Bowl',country:'ENG',playsAs:'westville',lit:true,capacity:20000,ambience:['big-crowd','birds'],
 blurb:'White tent points, two matching stands and woods on every side. The pier is eight miles away, so allow time for the walk.',
 ground:{apron:'#6E8A50',inner:'#9A9E98',outer:'#5E7E48',r:130},
 stands:[

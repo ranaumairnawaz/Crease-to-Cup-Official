@@ -804,7 +804,7 @@ if(L&&Array.isArray(L.clubs))for(var i=0;i<L.clubs.length;i++)if(L.clubs[i]&&L.c
 try{if(TC.Data&&TC.Data.hasTeam&&TC.Data.hasTeam(id))return TC.Data.getTeam(id).name;}catch(e){}
 return String(id);
 }
-var VENUE_FALLBACK={westville:['Westville Oval','day'],docks:['Docks Park','night'],grand:['The Grand','dusk']};
+var VENUE_FALLBACK={westville:['St George\'s Park','day'],docks:['Edgbaston','night'],grand:['The Gabba','dusk']};
 function venueInfo(id){
 var v=null;
 try{if(TC.Stadium&&Array.isArray(TC.Stadium.VENUES))TC.Stadium.VENUES.forEach(function(x){if(x&&x.id===id)v=x;});}catch(e){}

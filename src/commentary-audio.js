@@ -4,16 +4,47 @@
   var TC = root.TC = root.TC || {};
 
   var MANIFEST_URL = 'assets/audio/commentary/manifest.json';
+  var LANG_LABELS = { en: 'English', hi: 'Hindi' };
+  var LANG_NATIVE = { en: 'English', hi: 'हिन्दी' };
+  var DEFAULT_LANG = 'en';
+
+  function normLang(l) {
+    return String(l || '').toLowerCase() === 'hi' ? 'hi' : 'en';
+  }
+
+  function readSavedLang() {
+    try {
+      if (root.localStorage) {
+        var v = root.localStorage.getItem('tc.commentaryLang');
+        if (v === 'hi' || v === 'en') return v;
+      }
+    } catch (e) {}
+    return DEFAULT_LANG;
+  }
+
+  function writeSavedLang(lang) {
+    try {
+      if (root.localStorage) root.localStorage.setItem('tc.commentaryLang', lang);
+    } catch (e) {}
+  }
+
   var state = {
     enabled: true,
     volume: 0.9,
+    lang: readSavedLang(),
+    languages: {
+      en: { label: 'English', nativeLabel: 'English', clips: {} },
+      hi: { label: 'Hindi', nativeLabel: 'हिन्दी', clips: {} }
+    },
     loaded: false,
     loading: false,
+    loadCallbacks: [],
     clips: {},
     bags: {},
     playingPriority: -1,
     playingUntil: 0,
     lastClipTime: 0,
+    lastClipUrl: '',
     lastCategory: '',
     totalPlayed: 0
   };
@@ -46,45 +77,92 @@
     return PRIORITY[p] !== undefined ? PRIORITY[p] : 0;
   }
 
+  function applyLangClips() {
+    var pack = state.languages[state.lang];
+    state.clips = (pack && pack.clips && typeof pack.clips === 'object') ? pack.clips : {};
+    state.bags = {};
+    state.lastClipUrl = '';
+  }
+
+  function countClipsInMap(map) {
+    if (!map || typeof map !== 'object') return 0;
+    var cats = Object.keys(map);
+    var total = 0;
+    for (var i = 0; i < cats.length; i++) {
+      var arr = map[cats[i]];
+      if (arr && arr.length) total += arr.length;
+    }
+    return total;
+  }
+
+  function flushCallbacks(ok) {
+    var cbs = state.loadCallbacks.slice();
+    state.loadCallbacks = [];
+    for (var i = 0; i < cbs.length; i++) {
+      try { cbs[i](ok); } catch (e) {}
+    }
+  }
+
   function loadManifest(cb) {
     if (state.loaded) {
       if (cb) cb(true);
       return;
     }
+    if (cb) state.loadCallbacks.push(cb);
     if (state.loading) return;
     state.loading = true;
     var X = root.XMLHttpRequest;
     if (!X) {
       state.loading = false;
-      if (cb) cb(false);
+      flushCallbacks(false);
       return;
     }
     try {
       var xhr = new X();
-      xhr.open('GET', MANIFEST_URL, true);
+      xhr.open('GET', MANIFEST_URL + '?v=4', true);
       xhr.onload = function () {
         state.loading = false;
         if (xhr.status === 200 || xhr.status === 0) {
           try {
             var data = JSON.parse(xhr.responseText);
-            if (data && data.clips && typeof data.clips === 'object') {
-              state.clips = data.clips;
+            if (data && typeof data === 'object') {
+              if (data.languages && typeof data.languages === 'object') {
+                var keys = Object.keys(data.languages);
+                for (var i = 0; i < keys.length; i++) {
+                  var k = keys[i];
+                  var entry = data.languages[k] || {};
+                  state.languages[k] = {
+                    label: entry.label || LANG_LABELS[k] || k.toUpperCase(),
+                    nativeLabel: entry.nativeLabel || LANG_NATIVE[k] || entry.label || k,
+                    clips: (entry.clips && typeof entry.clips === 'object') ? entry.clips : {}
+                  };
+                }
+              } else if (data.clips && typeof data.clips === 'object') {
+                state.languages.en = {
+                  label: 'English',
+                  nativeLabel: 'English',
+                  clips: data.clips
+                };
+              }
+              if (!state.languages.en) state.languages.en = { label: 'English', nativeLabel: 'English', clips: {} };
+              if (!state.languages.hi) state.languages.hi = { label: 'Hindi', nativeLabel: 'हिन्दी', clips: {} };
+              applyLangClips();
               state.loaded = true;
-              if (cb) cb(true);
+              flushCallbacks(true);
               return;
             }
           } catch (e) {}
         }
-        if (cb) cb(false);
+        flushCallbacks(false);
       };
       xhr.onerror = function () {
         state.loading = false;
-        if (cb) cb(false);
+        flushCallbacks(false);
       };
       xhr.send();
     } catch (e) {
       state.loading = false;
-      if (cb) cb(false);
+      flushCallbacks(false);
     }
   }
 
@@ -140,12 +218,13 @@
     if (!category || isMuted()) return false;
     if (!state.loaded) {
       loadManifest(function (ok) {
-        if (ok && o.retryOnLoad !== false) play(category, { priority: o.priority, force: o.force, retryOnLoad: false });
+        if (ok && o.retryOnLoad !== false) play(category, { priority: o.priority, force: o.force, gain: o.gain, retryOnLoad: false });
       });
       return false;
     }
     var url = pickFrom(category);
     if (!url) return false;
+    var fetchUrl = url + (url.indexOf('?') < 0 ? '?v=4' : '');
 
     var t = nowMs();
     var prio = typeof o.priority === 'number' ? o.priority : priorityOf(category);
@@ -157,6 +236,9 @@
 
     var A = TC.Audio;
     if (!A || typeof A.playCommentary !== 'function') return false;
+    if (o.force && typeof A.unlock === 'function') {
+      try { A.unlock(); } catch (eU) {}
+    }
 
     // Stop previous clip cleanly if we are overriding with higher priority
     if (busy && typeof A.stopCommentary === 'function') {
@@ -166,7 +248,7 @@
     var vol = state.volume * (typeof o.gain === 'number' ? o.gain : 1);
     var ok = false;
     try {
-      ok = !!A.playCommentary(url, {
+      ok = !!A.playCommentary(fetchUrl, {
         volume: Math.max(0, Math.min(1, vol)),
         interrupt: true,
         onDuration: function (durSec) {
@@ -174,6 +256,10 @@
           state.playingUntil = nowMs() + durMs;
         },
         onEnd: function () {
+          state.playingUntil = 0;
+          state.playingPriority = -1;
+        },
+        onFail: function () {
           state.playingUntil = 0;
           state.playingPriority = -1;
         }
@@ -242,7 +328,7 @@
 
   function onBoundary(six, shotName, distance, isEdge) {
     var cat = six ? categoryForSix(shotName, distance) : categoryForFour(shotName, isEdge);
-    return play(cat, { priority: PRIORITY.four });
+    return play(cat, { priority: PRIORITY.four, force: true });
   }
 
   function onWicket(how, opts) {
@@ -313,16 +399,62 @@
     return state.volume;
   }
 
+  function setLang(lang) {
+    var next = normLang(lang);
+    if (state.lang !== next) {
+      stop();
+      state.lang = next;
+      writeSavedLang(next);
+      applyLangClips();
+    } else {
+      writeSavedLang(next);
+    }
+    return state.lang;
+  }
+
+  function getLang() {
+    return state.lang;
+  }
+
+  function clipCount(lang) {
+    var k = lang ? normLang(lang) : state.lang;
+    var pack = state.languages[k];
+    return pack ? countClipsInMap(pack.clips) : 0;
+  }
+
+  function hasPack(lang) {
+    return clipCount(lang) > 0;
+  }
+
+  function listLangs() {
+    return ['en', 'hi'].map(function (k) {
+      var pack = state.languages[k] || {};
+      var count = countClipsInMap(pack.clips);
+      return {
+        id: k,
+        label: pack.label || LANG_LABELS[k] || k.toUpperCase(),
+        nativeLabel: pack.nativeLabel || LANG_NATIVE[k] || pack.label || k,
+        clips: count,
+        ready: count > 0
+      };
+    });
+  }
+
   function info() {
     var cats = Object.keys(state.clips);
-    var totalClips = 0;
-    for (var i = 0; i < cats.length; i++) totalClips += state.clips[cats[i]].length;
+    var totalClips = countClipsInMap(state.clips);
     return {
       loaded: state.loaded,
       enabled: state.enabled,
       volume: state.volume,
+      lang: state.lang,
+      packReady: totalClips > 0,
       categories: cats.length,
       clips: totalClips,
+      langClipCounts: {
+        en: clipCount('en'),
+        hi: clipCount('hi')
+      },
       totalPlayed: state.totalPlayed,
       lastCategory: state.lastCategory
     };
@@ -355,6 +487,11 @@
     isEnabled: function () { return state.enabled; },
     setVolume: setVolume,
     getVolume: function () { return state.volume; },
+    setLang: setLang,
+    getLang: getLang,
+    clipCount: clipCount,
+    hasPack: hasPack,
+    listLangs: listLangs,
     info: info
   };
 })(typeof window !== 'undefined' ? window : globalThis);

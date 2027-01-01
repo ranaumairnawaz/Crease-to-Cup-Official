@@ -10,7 +10,7 @@ var G=TC.GroundKit;
 
 
 G.define({
-id:'royalmile',name:'The Royal Mile Ground',short:'Royal Mile',country:'SCO',playsAs:'westville',capacity:5000,ambience:['birds','wind'],
+id:'royalmile',name:'The Grange Club',short:'The Grange',country:'SCO',playsAs:'westville',capacity:5000,ambience:['birds','wind'],
 blurb:'A blue timber pavilion with a pointed red tower and benches on its roof. Behind it, four floors of stone flats with a free view.',
 ground:{apron:'#6E9244',inner:'#7A9A4C',outer:'#648A40',r:124},
 around:[
@@ -48,7 +48,7 @@ shirts:['#1F4FA3','#F4F4F0','#C8342A','#14264A','#FFFFFF','#2E8B57','#6FA8DC','#
 });
 
 G.define({
-id:'threegables',name:'The Three Gables Ground',short:'Three Gables',country:'ZIM',playsAs:'koppie',capacity:10000,ambience:['big-crowd','birds'],
+id:'threegables',name:'Harare Sports Club',short:'Harare SC',country:'ZIM',playsAs:'koppie',capacity:10000,ambience:['big-crowd','birds'],
 blurb:'A red roof with three curly white gables, red sunshades along the rope and purple trees behind. Lunch is on the veranda at one.',
 ground:{apron:'#86A04C',inner:'#8E9A58',outer:'#7C9248',r:130},
 stands:[
@@ -90,7 +90,7 @@ shirts:['#C8342A','#F2C230','#2E8B57','#F4F4F0','#FFFFFF','#14264A','#3F82D9','#
 });
 
 G.define({
-id:'raintree',name:'The Rain Tree Ground',short:'Rain Trees',country:'PNG',playsAs:'cay',capacity:2500,ambience:['club-crowd','birds'],
+id:'raintree',name:'Amini Park',short:'Amini Park',country:'PNG',playsAs:'cay',capacity:2500,ambience:['club-crowd','birds'],
 blurb:'One tin roof over some old red benches, and trees as wide as the stand is long. If it rains, the trees fill up first.',
 ground:{apron:'#8AA04A',inner:'#B4AC7C',outer:'#CDB893',r:112},
 stands:[
@@ -135,7 +135,7 @@ shirts:['#C8342A','#222222','#F2C230','#F4F4F0','#FFFFFF','#2E8B57','#1F57C4','#
 });
 
 G.define({
-id:'twogreens',name:'The Two Green Ovals',short:'Two Greens',country:'OMA',playsAs:'westville',lit:true,capacity:4000,ambience:['club-crowd','birds'],
+id:'twogreens',name:'Al Amerat Cricket Ground',short:'Al Amerat',country:'OMA',playsAs:'westville',lit:true,capacity:4000,ambience:['club-crowd','birds'],
 blurb:'Two bright green ovals in a lot of brown rock. The pavilion has a row of white sails for a roof.',
 ground:{apron:'#6E9C44',inner:'#BFA27D',outer:'#C4A884',r:108},
 longs:[{a:[-59,-19],r:84,d:13,floors:2,fh:4,step:3.4,wall:'#F1F0EC',glass:['#4A6474','#54707E'],frame:'#FAFAF6',seats:'#E4E4DE'}],
@@ -176,7 +176,7 @@ shirts:['#F4F4F0','#FFFFFF','#C8342A','#2E8B57','#F4F1EA','#E4DCC8','#1F57C4','#
 });
 
 G.define({
-id:'coverspark',name:'Covers Park',short:'Covers Park',country:'IRE',playsAs:'docks',capacity:8000,ambience:['big-crowd','birds'],
+id:'coverspark',name:'Malahide Cricket Club',short:'Malahide',country:'IRE',playsAs:'docks',capacity:8000,ambience:['big-crowd','birds'],
 blurb:'A park with oak trees round it. The stands are scaffolding, put up for the match and gone by Tuesday. The covers stay.',
 ground:{apron:'#5E9638',inner:'#6A9A40',outer:'#5C8C3A',r:128},
 stands:[
@@ -219,7 +219,7 @@ shirts:['#169B62','#0F2747','#F4F4F0','#FFFFFF','#FF8A3A','#2E8B57','#6FA8DC','#
 });
 
 G.define({
-id:'canalground',name:'The Canal Ground',short:'Canal Ground',country:'NED',playsAs:'westville',capacity:4500,ambience:['club-crowd','birds'],
+id:'canalground',name:'VRA Cricket Ground',short:'VRA Ground',country:'NED',playsAs:'westville',capacity:4500,ambience:['club-crowd','birds'],
 blurb:'A flat field in a wood, with water ditches round it and a footbridge where you need one. Fielders have learned where you need one.',
 ground:{apron:'#78A646',inner:'#7FAE4A',outer:'#6C9840',r:130},
 stands:[{a:[-104,-68],tiers:[[81,1,86.4,3.6]],seats:['#FFFFFF'],sec:6,aisle:6,aisleCol:'#C9CED0',front:'#8A9296',back:'#8A9296',high:4.2,ends:'#8A9296'}],
@@ -256,7 +256,7 @@ shirts:['#E0582A','#FF8A3A','#F4F4F0','#FFFFFF','#2E5FA8','#6FA8DC','#F4F1EA','#
 });
 
 G.define({
-id:'trinityriver',name:'Trinity River Oval',short:'Trinity River',country:'USA',playsAs:'grand',capacity:7500,ambience:['big-crowd','pa'],
+id:'trinityriver',name:'Grand Prairie Stadium',short:'Grand Prairie',country:'USA',playsAs:'grand',capacity:7500,ambience:['big-crowd','pa'],
 blurb:'It was built for baseball, and one big curved roof is left from then. The car park is larger than the ground and fills up first.',
 ground:{apron:'#B4AC9C',inner:'#C0B8A6',outer:'#A3925F',r:112},
 stands:[
@@ -297,7 +297,7 @@ shirts:['#1F3F8A','#C8342A','#F4F4F0','#FFFFFF','#FB8C00','#3F82D9','#222222','#
 });
 
 G.define({
-id:'whitebarn',name:'The White Barn Ground',short:'White Barn',country:'CAN',playsAs:'docks',capacity:7000,ambience:['big-crowd','birds'],
+id:'whitebarn',name:'Maple Leaf Cricket Club',short:'Maple Leaf',country:'CAN',playsAs:'docks',capacity:7000,ambience:['big-crowd','birds'],
 blurb:'Silver benches, a flag for everybody and a club house that looks like a barn. Bring a cushion. The benches are metal.',
 ground:{apron:'#7C9B4A',inner:'#86A050',outer:'#93A45A',r:122},
 stands:[
@@ -340,7 +340,7 @@ shirts:['#C8342A','#F4F4F0','#FFFFFF','#1F57C4','#F2C230','#2E8B57','#FB8C00','#
 });
 
 G.define({
-id:'skylinebowl',name:'The Skyline Stadium',short:'Skyline',country:'UAE',playsAs:'grand',capacity:25000,ambience:['big-crowd','pa'],
+id:'skylinebowl',name:'Dubai International Stadium',short:'Dubai Stadium',country:'UAE',playsAs:'grand',capacity:25000,ambience:['big-crowd','pa'],
 blurb:'A crown of white roof with one long string of lamps round the inside. You cannot see the skyline from here, but it is on the ticket.',
 ground:{apron:'#8E8A84',inner:'#9A9690',outer:'#CDB893',r:190},deckShade:[22,30,0.6],
 stands:[
@@ -368,7 +368,7 @@ shirts:['#F4F4F0','#FFFFFF','#3FA0E0','#1F57C4','#2E8B57','#F2C230','#C8342A','#
 });
 
 G.define({
-id:'tentfield',name:'The Field of Tents',short:'Field of Tents',country:'ITA',playsAs:'docks',capacity:2000,ambience:['club-crowd','birds'],
+id:'tentfield',name:'Roma Capannelle Ground',short:'Capannelle',country:'ITA',playsAs:'docks',capacity:2000,ambience:['club-crowd','birds'],
 blurb:'A field, some farm, a row of tall trees and a lot of tents. Everything here is held up by rope, and lunch is two hours.',
 ground:{apron:'#79A53A',inner:'#86A844',outer:'#C8AE72',r:116},
 stands:[{a:[-118,-92],tiers:[[81,0.8,85.4,3]],seats:['#FFFFFF'],sec:7,aisle:7,aisleCol:'#C9CED0',front:'#8A9296',back:'#8A9296',high:3.6,ends:'#8A9296'}],
@@ -405,7 +405,7 @@ shirts:['#1F57C4','#F4F4F0','#FFFFFF','#2E8B57','#C8342A','#6FA8DC','#F4F1EA','#
 });
 
 G.define({
-id:'gyratory',name:'The Gyratory Ground',short:'Gyratory',country:'RSA',playsAs:'grand',capacity:28000,ambience:['big-crowd','pa'],
+id:'gyratory',name:'Wanderers Stadium',short:'Wanderers',country:'RSA',playsAs:'grand',capacity:28000,ambience:['big-crowd','pa'],
 blurb:'Four thin decks of people, one on top of the other, and a row of small gables on the roof. The city is high up, so the ball goes further.',
 ground:{apron:'#6E8A4C',inner:'#8A8678',outer:'#7E8A52',r:138},deckShade:[9,25,0.5],
 stands:[
@@ -445,7 +445,7 @@ shirts:['#F2C230','#2E8B57','#F4F4F0','#FFFFFF','#C8342A','#14264A','#FB8C00','#
 });
 
 G.define({
-id:'harbourbbq',name:'The Harbour Barbecue Ground',short:'Harbour Barbecue',country:'AUS',playsAs:'docks',capacity:46000,ambience:['big-crowd','gulls'],
+id:'harbourbbq',name:'Sydney Cricket Ground',short:'SCG',country:'AUS',playsAs:'docks',capacity:46000,ambience:['big-crowd','gulls'],
 blurb:'Two old green-roofed pavilions that must never be changed, and three sides of new seats round them. The barbecue is behind the far one.',
 ground:{apron:'#8E8A80',inner:'#9A968C',outer:'#6E8A50',r:142},deckShade:[16,26,0.6],
 stands:[
@@ -483,7 +483,7 @@ shirts:['#F2C230','#2E8B57','#F4F4F0','#FFFFFF','#1F57C4','#6FA8DC','#C8342A','#
 });
 
 G.define({
-id:'harbourbasin',name:'The Harbour Basin',short:'Harbour Basin',country:'NZL',playsAs:'docks',capacity:11500,ambience:['big-crowd','wind'],
+id:'harbourbasin',name:'Basin Reserve',short:'Basin Reserve',country:'NZL',playsAs:'docks',capacity:11500,ambience:['big-crowd','wind'],
 blurb:'A cricket ground in the middle of a roundabout, with a white picket fence and a small stone temple. Cars go round it all day. Some are lost.',
 ground:{apron:'#A2503E',inner:'#6E9A46',outer:'#7E8478',r:112},
 banks:[
@@ -525,7 +525,7 @@ shirts:['#222222','#F2C230','#F4F4F0','#FFFFFF','#6FA8DC','#1F57C4','#C8342A','#
 });
 
 G.define({
-id:'sugartrain',name:'The Old Railway Ground',short:'Old Railway',country:'WIN',playsAs:'westville',lit:true,capacity:8000,ambience:['club-crowd','birds'],
+id:'sugartrain',name:'Warner Park',short:'Warner Park',country:'WIN',playsAs:'westville',lit:true,capacity:8000,ambience:['club-crowd','birds'],
 blurb:'Mint green houses, two dark mountains and a cloud that lives on one of them. The sugar train still goes past, and the driver slows down to look.',
 ground:{apron:'#8A9A4C',inner:'#93A052',outer:'#6E8A48',r:126},
 stands:[
@@ -566,7 +566,7 @@ shirts:['#7A1F3A','#F2C230','#F4F4F0','#FFFFFF','#2E8B57','#FB8C00','#6FA8DC','#
 });
 
 G.define({
-id:'repellent',name:'Repellent Park',short:'Repellent Park',country:'SCO',playsAs:'docks',capacity:4000,ambience:['club-crowd','birds'],
+id:'repellent',name:'Titwood Cricket Ground',short:'Titwood',country:'SCO',playsAs:'docks',capacity:4000,ambience:['club-crowd','birds'],
 blurb:'Red sandstone flats on both sides and a long white club house in the corner. The midges come out at six, which is also when the bar does.',
 ground:{apron:'#7A9A44',inner:'#86A24A',outer:'#6E8C42',r:126},
 stands:[{a:[-112,-84],tiers:[[81,0.8,85.6,3]],seats:['#FFFFFF'],sec:7,aisle:7,aisleCol:'#C9CED0',front:'#8A9296',back:'#8A9296',high:3.4,ends:'#8A9296'}],
@@ -599,7 +599,7 @@ shirts:['#3C2A79','#7FD1F2','#F4F4F0','#FFFFFF','#14264A','#2E8B57','#C8342A','#
 });
 
 G.define({
-id:'riversideground',name:'The Riverside Ground',short:'Riverside',country:'IRE',playsAs:'docks',capacity:6000,ambience:['club-crowd','birds'],
+id:'riversideground',name:'Stormont Cricket Ground',short:'Stormont',country:'IRE',playsAs:'docks',capacity:6000,ambience:['club-crowd','birds'],
 blurb:'A striped lawn with a dark wood round it and a low brick club house. Puddles are drawn on the ground map, with their names.',
 ground:{apron:'#6F9A42',inner:'#78A248',outer:'#54783A',r:130},
 stands:[
@@ -637,7 +637,7 @@ shirts:['#2E6FB5','#F4F4F0','#FFFFFF','#169B62','#14264A','#6FA8DC','#C8342A','#
 });
 
 G.define({
-id:'bigtree',name:'The Big Tree Ground',short:'Big Tree',country:'ZIM',playsAs:'koppie',capacity:9000,ambience:['big-crowd','birds'],
+id:'bigtree',name:'Queens Sports Club',short:'Queens SC',country:'ZIM',playsAs:'koppie',capacity:9000,ambience:['big-crowd','birds'],
 blurb:'One side of this ground is trees and nothing else. The old stand has a wavy edge to its roof, and the best seats are under the trees, free.',
 ground:{apron:'#A9AC58',inner:'#B4B05A',outer:'#A09A5C',r:126},
 stands:[
@@ -676,7 +676,7 @@ shirts:['#D22630','#FCD116','#2E8B57','#F4F4F0','#FFFFFF','#1A1A1A','#3F82D9','#
 });
 
 G.define({
-id:'harbourcrane',name:'The Harbour Crane Ground',short:'Harbour Crane',country:'NED',playsAs:'docks',capacity:3500,ambience:['club-crowd','wind'],
+id:'harbourcrane',name:'Hazelaarweg Stadion',short:'Hazelaarweg',country:'NED',playsAs:'docks',capacity:3500,ambience:['club-crowd','wind'],
 blurb:'Flat as a table, with an airport over the fence. The cranes it is named after are on the skyline. The planes are a good deal nearer.',
 ground:{apron:'#5C8433',inner:'#648C3A',outer:'#5A7E36',r:130},
 stands:[{a:[-58,-40],tiers:[[81,1,86.6,4]],seats:['#FFFFFF'],sec:6,aisle:6,aisleCol:'#C9CED0',front:'#8A9296',back:'#8A9296',high:4.6,ends:'#8A9296'}],
@@ -712,7 +712,7 @@ shirts:['#FF6600','#F4F4F0','#FFFFFF','#133A32','#2E5FA8','#6FA8DC','#F4F1EA','#
 });
 
 G.define({
-id:'redroofs',name:'The Red Roof Ground',short:'Red Roof',country:'USA',playsAs:'highrise',capacity:20000,ambience:['big-crowd','birds'],
+id:'redroofs',name:'Central Broward Park',short:'Lauderhill',country:'USA',playsAs:'highrise',capacity:20000,ambience:['big-crowd','birds'],
 blurb:'Four flat red roofs in a half ring, and no shade at all on the other side. It rains at four every afternoon. You could set the tea interval by it.',
 ground:{apron:'#6F9A4C',inner:'#C9C4B4',outer:'#6E9650',r:124},deckShade:[10,17,0.35],
 stands:[
@@ -755,7 +755,7 @@ shirts:['#1F3F8F','#C8342A','#F4F4F0','#FFFFFF','#2E8B57','#F2C230','#7A1F3A','#
 });
 
 G.define({
-id:'glasstowers',name:'The Glass Tower Park',short:'Glass Tower',country:'CAN',playsAs:'highrise-cc',capacity:800,ambience:['birds','suburb','city'],
+id:'glasstowers',name:'Riley Park Cricket Ground',short:'Riley Park',country:'CAN',playsAs:'highrise-cc',capacity:800,ambience:['birds','suburb','city'],
 blurb:'A park with a red shed and two glass towers cut off at an angle. The leaves come down in October, and so does the first snow.',
 ground:{apron:'#78A246',inner:'#7EA64A',outer:'#6C9240',r:132},
 around:[
@@ -788,7 +788,7 @@ shirts:['#C8342A','#F4F4F0','#FFFFFF','#1F57C4','#2E8B57','#F2C230','#222222','#
 });
 
 G.define({
-id:'corniche',name:'The Corniche Ground',short:'Corniche',country:'UAE',playsAs:'grand',capacity:20000,ambience:['big-crowd','wind'],
+id:'corniche',name:'Zayed Cricket Stadium',short:'Abu Dhabi',country:'UAE',playsAs:'grand',capacity:20000,ambience:['big-crowd','wind'],
 blurb:'One enormous shell of a roof, like half a clam, and low blue seats everywhere else. Past the last row it is sand until the next country.',
 ground:{apron:'#8E8A80',inner:'#C9B08A',outer:'#CDB48E',r:140},deckShade:[16,30,0.6],
 stands:[
@@ -825,7 +825,7 @@ shirts:['#23346B','#E0A528','#F4F4F0','#FFFFFF','#2E8B57','#3F82D9','#C8342A','#
 });
 
 G.define({
-id:'pineflats',name:'The Umbrella Pine Ground',short:'Umbrella Pine',country:'ITA',playsAs:'village',capacity:600,ambience:['birds','suburb'],
+id:'pineflats',name:'Simar Cricket Ground',short:'Simar Ground',country:'ITA',playsAs:'village',capacity:600,ambience:['birds','suburb'],
 blurb:'Flat-topped pines, washing on the balconies and a racecourse next door. A ball over the white rail belongs to whichever horse finds it.',
 ground:{apron:'#8E9A55',inner:'#96A05A',outer:'#A2A062',r:124},
 around:[
@@ -856,7 +856,7 @@ shirts:['#1F57C4','#F4F4F0','#FFFFFF','#2E8B57','#C8342A','#6FA8DC','#F4F1EA','#
 });
 
 G.define({
-id:'twincrown',name:'The Two Tree Ground',short:'Two Tree',country:'PNG',playsAs:'cay',capacity:1500,ambience:['club-crowd','birds'],
+id:'twincrown',name:'Lae Cricket Oval',short:'Lae Oval',country:'PNG',playsAs:'cay',capacity:1500,ambience:['club-crowd','birds'],
 blurb:'Two trees so old that they have grown into one. The whole crowd fits under them, with the umbrellas, the food stalls and somebody\'s dog.',
 ground:{apron:'#7E9450',inner:'#86A054',outer:'#6E8A48',r:124},
 around:[
@@ -888,7 +888,7 @@ shirts:['#C8342A','#222222','#F2C230','#F4F4F0','#FFFFFF','#2E8B57','#FB8C00','#
 });
 
 G.define({
-id:'gravelring',name:'The Gravel Ground',short:'Gravel',country:'OMA',playsAs:'westville',capacity:900,ambience:['club-crowd','wind'],
+id:'gravelring',name:'Oman Cricket Academy',short:'OCA Ground',country:'OMA',playsAs:'westville',capacity:900,ambience:['club-crowd','wind'],
 blurb:'There is no grass here, only gravel, a white wall and a lot of mountain. Fielders do not dive twice.',
 ground:{apron:'#A58873',inner:'#B08E74',outer:'#B5764F',r:112},
 around:[
@@ -920,7 +920,7 @@ shirts:['#C8342A','#F4F4F0','#FFFFFF','#2E8B57','#6FA8DC','#F4F1EA','#E4D4B4','#
 });
 
 G.define({
-id:'clockmaidan',name:'The Clock Tower Maidan',short:'Clock Tower',country:'IND',playsAs:'banyan-maidan',capacity:1200,ambience:['birds','horns','city'],
+id:'clockmaidan',name:'Oval Maidan',short:'Oval Maidan',country:'IND',playsAs:'banyan-maidan',capacity:1200,ambience:['birds','horns','city'],
 blurb:'A long strip of red earth in the middle of the city, with palms, a court house and a clock tower. Nine matches at once, one clock for all of them.',
 ground:{apron:'#B5774F',inner:'#B98058',outer:'#A88A62',r:128},
 banks:[{a:[28,80],prof:[[79,0.02],[84,0.05]],cols:['#B5774F'],fill:0.4},{a:[102,168],prof:[[79,0.02],[84,0.05]],cols:['#B5774F'],fill:0.35},{a:[194,320],prof:[[79,0.02],[82,0.05]],cols:['#B5774F'],fill:0.3}],
@@ -958,7 +958,7 @@ shirts:['#F4F1EA','#FFFFFF','#1E88E5','#D8342C','#F2C230','#2E8A4A','#F28C28','#
 });
 
 G.define({
-id:'manymaidan',name:'The Twenty Match Maidan',short:'Twenty Match',country:'IND',playsAs:'banyan-maidan',capacity:1500,ambience:['birds','horns','city'],
+id:'manymaidan',name:'Azad Maidan',short:'Azad Maidan',country:'IND',playsAs:'banyan-maidan',capacity:1500,ambience:['birds','horns','city'],
 blurb:'One brown field and twenty matches a day on it, all in white. Check that the scorer under the blue sheet is scoring yours.',
 ground:{apron:'#AD8A60',inner:'#A98560',outer:'#A48462',r:130},
 banks:[{a:[24,84],prof:[[79,0.02],[84,0.05]],cols:['#AD8A60'],fill:0.35},{a:[98,166],prof:[[79,0.02],[84,0.05]],cols:['#AD8A60'],fill:0.4},{a:[194,330],prof:[[79,0.02],[82,0.05]],cols:['#AD8A60'],fill:0.35}],
@@ -995,7 +995,7 @@ shirts:['#F4F1EA','#FFFFFF','#F4F1EA','#FFFFFF','#1E88E5','#D8342C','#F2C230','#
 });
 
 G.define({
-id:'greenarch',name:'The Green Arch Ground',short:'Green Arch',country:'BAN',playsAs:'westville',capacity:900,ambience:['birds','club-crowd'],
+id:'greenarch',name:'Rangpur Cricket Garden',short:'Rangpur',country:'BAN',playsAs:'westville',capacity:900,ambience:['birds','club-crowd'],
 blurb:'In through the green arch, with a school on one side and a park on the other. The radio mast next door is taller than any hit has gone.',
 ground:{apron:'#8FA650',inner:'#7F9C46',outer:'#6E8C42',r:122},
 banks:[{a:[108,166],prof:[[79,0.02],[84,0.06]],cols:['#86A845'],fill:0.5},{a:[196,262],prof:[[79,0.02],[84,0.06]],cols:['#86A845'],fill:0.45},{a:[-50,-14],prof:[[79,0.02],[82,0.05]],cols:['#86A845'],fill:0.4}],
@@ -1030,7 +1030,7 @@ shirts:['#F4F1EA','#FFFFFF','#1B6A3A','#D8342C','#F2C230','#2E8A4A','#1E88E5','#
 });
 
 G.define({
-id:'sportsschool',name:'The Sports School Ground',short:'Sports School',country:'BAN',playsAs:'westville',capacity:700,ambience:['birds','club-crowd'],
+id:'sportsschool',name:'BKSP Cricket Ground',short:'BKSP Ground',country:'BAN',playsAs:'westville',capacity:700,ambience:['birds','club-crowd'],
 blurb:'The pupils sleep in the long white block beside the rope and train before breakfast. There are no seats, so the school watches from its balconies.',
 ground:{apron:'#78A84E',inner:'#6FA04A',outer:'#64924A',r:126},
 banks:[{a:[100,164],prof:[[81.4,0.02],[85,0.06]],cols:['#6FA548'],fill:0.35}],
@@ -1065,7 +1065,7 @@ shirts:['#F4F1EA','#FFFFFF','#1E88E5','#1E88E5','#D8342C','#1B6A3A','#F2C230','#
 });
 
 G.define({
-id:'gardengym',name:'The Garden Gymkhana',short:'Garden Gymkhana',country:'PAK',playsAs:'canal-maidan',capacity:800,ambience:['birds','club-crowd'],
+id:'gardengym',name:'Bagh-e-Jinnah',short:'Bagh-e-Jinnah',country:'PAK',playsAs:'canal-maidan',capacity:800,ambience:['birds','club-crowd'],
 blurb:'A round green in the middle of an old garden, with trees older than the club. Tea is on the veranda. A lost ball is usually up a tree.',
 ground:{apron:'#6A9C46',inner:'#587F3A',outer:'#486E32',r:124},
 banks:[{a:[104,160],prof:[[81.4,0.02],[85,0.06]],cols:['#62903F'],fill:0.3}],
@@ -1101,7 +1101,7 @@ shirts:['#F4F1EA','#FFFFFF','#E8D9BE','#1B6A3A','#1E88E5','#A5432F','#F2C230','#
 });
 
 G.define({
-id:'runningtrack',name:'The Running Track Ground',short:'Running Track',country:'PAK',playsAs:'canal-maidan',capacity:900,ambience:['birds','horns','city'],
+id:'runningtrack',name:'Southend Club Ground',short:'Southend Club',country:'PAK',playsAs:'canal-maidan',capacity:900,ambience:['birds','horns','city'],
 blurb:'A red running track goes right round the boundary and two big hotels look over the trees. The joggers do not stop for the cricket.',
 ground:{apron:'#8E8A58',inner:'#B09A74',outer:'#A8977A',r:130},
 around:[
@@ -1138,7 +1138,7 @@ shirts:['#F4F1EA','#FFFFFF','#E3D6B8','#1B6A3A','#1E88E5','#D8342C','#F2C230','#
 });
 
 G.define({
-id:'yellowseats',name:'The Yellow Seat Ground',short:'Yellow Seat',country:'SRI',playsAs:'westville',capacity:4000,ambience:['club-crowd','birds','city'],
+id:'yellowseats',name:'SSC Cricket Ground',short:'SSC Ground',country:'SRI',playsAs:'westville',capacity:4000,ambience:['club-crowd','birds','city'],
 blurb:'An old city club with long covered stands and bright yellow seats upstairs. The fish in the garden pond have seen more cricket than most people.',
 ground:{apron:'#63964A',inner:'#B7A27E',outer:'#8E9A6A',r:118},
 stands:[
@@ -1183,7 +1183,7 @@ shirts:['#F4F1EA','#FFFFFF','#14264A','#F2CC3E','#1E88E5','#A5483A','#2E8A4A','#
 });
 
 G.define({
-id:'poolside',name:'The Poolside Oval',short:'Poolside Oval',country:'SRI',playsAs:'westville',capacity:3000,ambience:['club-crowd','birds','city'],
+id:'poolside',name:'CCC Cricket Ground',short:'CCC Ground',country:'SRI',playsAs:'westville',capacity:3000,ambience:['club-crowd','birds','city'],
 blurb:'The club has a swimming pool just behind the rope at long-on. The lifeguard fields better than some of the second team.',
 ground:{apron:'#6C9E4A',inner:'#B59E7C',outer:'#9A8E78',r:116},
 stands:[
@@ -1222,7 +1222,7 @@ shirts:['#F4F1EA','#FFFFFF','#2E5B3C','#F2C230','#1E88E5','#A5483A','#14264A','#
 });
 
 G.define({
-id:'homebodies',name:'The Homebodies Club',short:'Homebodies',country:'NAM',playsAs:'camelthorn-cc',capacity:1800,ambience:['birds','club-crowd','wind'],
+id:'homebodies',name:'CCD Tigers Ground',short:'CCD Ground',country:'NAM',playsAs:'camelthorn-cc',capacity:1800,ambience:['birds','club-crowd','wind'],
 blurb:'A club with a balcony, a thatched bar and six sports on the go at once. The members never see why anyone plays away.',
 ground:{apron:'#7E9A48',inner:'#B59A6C',outer:'#B8976A',r:116},
 banks:[{a:[104,136],prof:[[81.4,0.02],[85,0.06]],cols:['#7E9A48'],fill:0.35}],
@@ -1262,7 +1262,7 @@ shirts:['#16305E','#E8A13C','#3F82D9','#FFFFFF','#F2C230','#2E8B57','#F4F1EA','#
 });
 
 G.define({
-id:'whitedecks',name:'The White Decks Ground',short:'White Decks',country:'RSA',playsAs:'westville',capacity:2200,ambience:['birds','club-crowd','wind'],
+id:'whitedecks',name:'Claremont Cricket Club',short:'Claremont CC',country:'RSA',playsAs:'westville',capacity:2200,ambience:['birds','club-crowd','wind'],
 blurb:'New white houses stand shoulder to shoulder round the rope, all with big windows. The club keeps a list of the glass it owes.',
 ground:{apron:'#6A9A46',inner:'#7E9A5A',outer:'#7C9560',r:116},
 around:[
@@ -1294,7 +1294,7 @@ shirts:['#F4F1EA','#2A6FB0','#FFFFFF','#7FC4BE','#14264A','#F2C230','#E86A5B','#
 });
 
 G.define({
-id:'flathill',name:'The Flat Hill Ground',short:'Flat Hill',country:'ENG',playsAs:'village',capacity:900,ambience:['birds','club-crowd','wind'],
+id:'flathill',name:'Todmorden Cricket Ground',short:'Todmorden',country:'ENG',playsAs:'village',capacity:900,ambience:['birds','club-crowd','wind'],
 blurb:'The hill behind the bowler has a flat top, as if somebody had started to mow it. The old stone school stands right on the rope and has the dents to show it.',
 ground:{apron:'#7FA64A',inner:'#7C9A50',outer:'#708C4C',r:116},
 around:[
@@ -1327,7 +1327,7 @@ shirts:['#F4F1EA','#4A2A30','#E0B83C','#2A4B7C','#6E8A4C','#FFFFFF','#8C7A5E','#
 });
 
 G.define({
-id:'sandcastle',name:'The Sandcastle Ground',short:'Sandcastle',country:'ENG',playsAs:'village',capacity:600,ambience:['birds','club-crowd','wind','waves'],
+id:'sandcastle',name:'Bamburgh Castle Ground',short:'Bamburgh',country:'ENG',playsAs:'village',capacity:600,ambience:['birds','club-crowd','wind','waves'],
 blurb:'A whole castle stands on a rock beside the field, with a beach behind it. These days it is mostly attacked with buckets and spades.',
 ground:{apron:'#7FA64C',inner:'#7FA04E',outer:'#86A058',r:116},
 around:[
@@ -1358,7 +1358,7 @@ shirts:['#F4F1EA','#7A2E2A','#E3CFA0','#2A4B7C','#6E8A4C','#FFFFFF','#E8A13C','#
 });
 
 G.define({
-id:'staircase',name:'The Staircase Ground',short:'Staircase',country:'NZL',playsAs:'snowline',capacity:3000,ambience:['birds','club-crowd','wind'],
+id:'staircase',name:'Pukekura Park',short:'Pukekura Park',country:'NZL',playsAs:'snowline',capacity:3000,ambience:['birds','club-crowd','wind'],
 blurb:'The whole hillside is cut into steps from top to bottom. The top row has the best view and the longest walk for an ice cream.',
 ground:{apron:'#5E8F3A',inner:'#6B8E4C',outer:'#5C7E46',r:118},
 around:[
@@ -1387,7 +1387,7 @@ shirts:['#F4F1EA','#E8C33A','#1E2124','#2A4B7C','#6E8A4C','#FFFFFF','#E8A13C','#
 });
 
 G.define({
-id:'olivehill',name:'The Olive Hill Ground',short:'Olive Hill',country:'NZL',playsAs:'snowline',capacity:1500,ambience:['birds','club-crowd','wind'],
+id:'olivehill',name:'Eden Park Outer Oval',short:'Eden Park',country:'NZL',playsAs:'snowline',capacity:1500,ambience:['birds','club-crowd','wind'],
 blurb:'A hill of old olive trees stands behind the bowler, with sheep grazing under it. The sheep get more of the olives than the club does.',
 ground:{apron:'#8FA553',inner:'#8A9E54',outer:'#7E9A4E',r:116},
 around:[
@@ -1417,7 +1417,7 @@ shirts:['#F4F1EA','#2A4B7C','#1E2124','#C9D06A','#6E8A4C','#FFFFFF','#E8A13C','#
 });
 
 G.define({
-id:'warehouse',name:'The Warehouse Ground',short:'Warehouse',country:'WIN',playsAs:'cay',capacity:1800,ambience:['club-crowd','birds','city'],
+id:'warehouse',name:'3Ws Oval',short:'3Ws Oval',country:'WIN',playsAs:'cay',capacity:1800,ambience:['club-crowd','birds','city'],
 blurb:'The warehouse behind the pavilion is bigger than the ground. Half the members work there, so the team sheet goes up next to the clocking-in machine.',
 ground:{apron:'#A09A58',inner:'#A89868',outer:'#9A8E6C',r:116},
 banks:[{a:[7.4,74],prof:[[81.4,0.02],[85,0.9],[89,1.7],[90,1.7]],cols:['#8E9A50','#98A058'],fill:0.4},{a:[-50,-7.4],prof:[[81.4,0.02],[85,0.9],[89,1.7],[90,1.7]],cols:['#8E9A50','#98A058'],fill:0.25}],
@@ -1447,7 +1447,7 @@ shirts:['#F2C230','#14264A','#F4F1EA','#7FC4BE','#E86A5B','#FFFFFF','#2E8B57','#
 });
 
 G.define({
-id:'searoad',name:'The Sea Road Ground',short:'Sea Road',country:'WIN',playsAs:'cay',capacity:2000,ambience:['club-crowd','birds','waves','wind'],
+id:'searoad',name:'Bourda Cricket Ground',short:'Bourda',country:'WIN',playsAs:'cay',capacity:2000,ambience:['club-crowd','birds','waves','wind'],
 blurb:'Past the bowler there is a canal full of reeds, then the food stalls, then the sea. A straight six has three chances to get lost.',
 ground:{apron:'#7E9A48',inner:'#8E9A58',outer:'#86945A',r:102},
 stands:[
@@ -1481,7 +1481,7 @@ shirts:['#F2C230','#24406E','#F4F1EA','#2E8B57','#E86A5B','#FFFFFF','#B5453A','#
 });
 
 G.define({
-id:'countryhouse',name:'The Country House Ground',short:'Country House',country:'AUS',playsAs:'saltspray-cc',capacity:2200,ambience:['birds','club-crowd','wind'],
+id:'countryhouse',name:'Bradman Oval',short:'Bradman Oval',country:'AUS',playsAs:'saltspray-cc',capacity:2200,ambience:['birds','club-crowd','wind'],
 blurb:'The pavilion looks like somebody\'s country house. Visitors wipe their feet, then ask where the changing rooms are.',
 ground:{apron:'#78A048',inner:'#86A058',outer:'#7E9458',r:116},
 stands:[
@@ -1515,7 +1515,7 @@ shirts:['#F4F1EA','#33452F','#E8C33A','#7FC4BE','#14264A','#FFFFFF','#E86A5B','#
 });
 
 G.define({
-id:'saucer',name:'The Flying Saucer Oval',short:'Flying Saucer',country:'AUS',playsAs:'saltspray-cc',capacity:3500,ambience:['birds','club-crowd','city','wind'],
+id:'saucer',name:'North Sydney Oval',short:'North Sydney',country:'AUS',playsAs:'saltspray-cc',capacity:3500,ambience:['birds','club-crowd','city','wind'],
 blurb:'The stand has one huge round roof, tipped up as if it has just landed. The club says the council built it.',
 ground:{apron:'#86A050',inner:'#A89C82',outer:'#8E9472',r:116},
 banks:[{a:[58,100],prof:[[82.6,0.02],[87,1],[92,2]],cols:['#7E9C4C','#8AA656'],fill:0.36}],

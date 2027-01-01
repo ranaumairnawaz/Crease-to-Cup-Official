@@ -9,7 +9,7 @@ if(!TC.GroundKit)return;
 var G=TC.GroundKit;
 
 G.define({
-id:'rugbyside',name:'The Ground Next to the Rugby',short:'Next to the Rugby',country:'NAM',playsAs:'camelthorn',capacity:7000,ambience:['birds','wind'],
+id:'rugbyside',name:'Wanderers Cricket Ground',short:'Wanderers WHK',country:'NAM',playsAs:'camelthorn',capacity:7000,ambience:['birds','wind'],
 blurb:'One long white building bent round the rope, and grass banks the rest of the way. The rugby stand is over the road. People do get the wrong gate.',
 ground:{apron:'#8FA050',inner:'#9A8A5C',outer:'#B39A6C',r:128},
 longs:[
@@ -65,7 +65,7 @@ shirts:['#12305E','#C8322E','#3F82D9','#FFFFFF','#F2C230','#2E8B57','#F4F1EA','#
 }
 });
 G.define({
-id:'reasonable',name:'The Reasonable Performance Oval',short:'Reasonable Oval',country:'NAM',playsAs:'camelthorn-cc',capacity:1200,ambience:['birds','wind'],
+id:'reasonable',name:'United Cricket Ground',short:'United Ground',country:'NAM',playsAs:'camelthorn-cc',capacity:1200,ambience:['birds','wind'],
 blurb:'The second oval, over the trees from the big one. No stand, one long low white building and the hills. The performances are fine.',
 ground:{apron:'#98A24E',inner:'#A3975E',outer:'#B39A6C',r:120},
 longs:[{a:[-52,-12],r:80,d:9,floors:1,fh:4,step:0,wall:'#EDE9E0',frame:'#C9C4B8',glass:['#1F6B54','#1F6B54'],drums:4}],
@@ -102,7 +102,7 @@ shirts:['#12305E','#C8322E','#3F82D9','#FFFFFF','#F2C230','#2E8B57','#F4F1EA','#
 }
 });
 G.define({
-id:'tallmast',name:'The Tall Mast Ground',short:'Tall Mast',country:'NAM',playsAs:'camelthorn-cc',capacity:1500,ambience:['birds','wind'],
+id:'tallmast',name:'HP Oval',short:'HP Oval',country:'NAM',playsAs:'camelthorn-cc',capacity:1500,ambience:['birds','wind'],
 blurb:'Four very tall steel towers, a ridge of orange rock behind the bowler and five brick steps to sit on. Bring your own chair.',
 ground:{apron:'#B09A62',inner:'#A9714B',outer:'#B08A5E',r:118},
 lights:[{kind:'derrick',a:[72,114,-114,-79],rs:[84,88,92,92],r:88,h:37,foot:4.6}],
@@ -148,7 +148,7 @@ shirts:['#1E2124','#E8A13C','#12305E','#FFFFFF','#C8322E','#2E8B57','#F4F1EA','#
 });
 
 G.define({
-id:'mountainview',name:'The Mountain View Ground',short:'Mountain View',country:'RSA',playsAs:'grand',capacity:25000,ambience:['big-crowd','wind'],
+id:'mountainview',name:'Newlands Cricket Ground',short:'Newlands',country:'RSA',playsAs:'grand',capacity:25000,ambience:['big-crowd','wind'],
 blurb:'A mountain with a flat top fills one side, with a brewery at its foot. The other side has big old oaks and a grass bank to look at it from.',
 ground:{apron:'#7E8A5C',inner:'#8E927C',outer:'#6E8050',r:132},
 stands:[
@@ -199,7 +199,7 @@ shirts:['#1E6FB8','#F4F4F0','#2E8B57','#F2C230','#FFFFFF','#E53935','#3F82D9','#
 });
 
 G.define({
-id:'unionlawns',name:'The Union Lawns',short:'Union Lawns',country:'RSA',playsAs:'grand',capacity:22000,ambience:['big-crowd','birds'],
+id:'unionlawns',name:'SuperSport Park',short:'Centurion',country:'RSA',playsAs:'grand',capacity:22000,ambience:['big-crowd','birds'],
 blurb:'One deep stand with a roof at one end, and grass for everyone else. Bring a blanket and a hat.',
 ground:{apron:'#8E9A58',inner:'#A39468',outer:'#B7A47A',r:134},
 deckShade:[12,24,0.66],

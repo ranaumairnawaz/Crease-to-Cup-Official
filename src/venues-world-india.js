@@ -14,7 +14,7 @@ var G=TC.GroundKit;
 
 
 G.define({
-id:'seawall',name:'The Sea Wall Stadium',short:'Sea Wall',country:'IND',playsAs:'docks',capacity:33000,ambience:['big-crowd','horns'],
+id:'seawall',name:'Wankhede Stadium',short:'Wankhede',country:'IND',playsAs:'docks',capacity:33000,ambience:['big-crowd','horns'],
 blurb:'Blue seats all the way round under a ring of cream sails. The sea is over one wall and the trains are over the other.',
 ground:{apron:'#8A4A38',inner:'#8C8880',outer:'#66705C',r:138},
 deckShade:[20,29.4,0.8],
@@ -58,7 +58,7 @@ shirts:['#1E6FD9','#0B4F8A','#1E6FD9','#1E88E5','#0B4F8A','#1E6FD9','#1565C0','#
 
 
 G.define({
-id:'riverside',name:'The Riverside Gardens',short:'Riverside',country:'IND',playsAs:'grand',capacity:68000,ambience:['big-crowd','horns'],
+id:'riverside',name:'Eden Gardens',short:'Eden Gardens',country:'IND',playsAs:'grand',capacity:68000,ambience:['big-crowd','horns'],
 blurb:'A huge bowl in a park, half of it open to the sky. Four striped towers stand over the trees and the river is a short walk away.',
 ground:{apron:'#5E7A48',inner:'#7A7F66',outer:'#5C7A44',r:142},
 stands:[
@@ -100,7 +100,7 @@ shirts:['#0E5C63','#E8B84A','#FFFFFF','#6A3FA0','#F4F1EA','#1E88E5','#E53935','#
 
 
 G.define({
-id:'ringroad',name:'The Ring Road Bowl',short:'Ring Road',country:'IND',playsAs:'grand',capacity:40000,ambience:['big-crowd','horns'],
+id:'ringroad',name:'M. Chinnaswamy Stadium',short:'Chinnaswamy',country:'IND',playsAs:'grand',capacity:40000,ambience:['big-crowd','horns'],
 blurb:'Yellow seats, red steel and a flat roof that makes its own electricity. The park is on one side and the traffic is on the other.',
 ground:{apron:'#8A4A38',inner:'#8C8880',outer:'#5E7848',r:138},
 deckShade:[17,27,0.72],
@@ -142,7 +142,7 @@ floors:2,floorCol:'#7C8288',
 roof:{kind:'peaks',r0:93.5,r1:122,y:36.4,yb:34.6,peak:5.2,bay:5.4,legY:29}
 });
 return{
-id:'marina',name:'The Marina Bowl',short:'Marina',country:'IND',playsAs:'grand',capacity:38000,ambience:['big-crowd','horns'],
+id:'marina',name:'M. A. Chidambaram Stadium',short:'Chepauk',country:'IND',playsAs:'grand',capacity:38000,ambience:['big-crowd','horns'],
 blurb:'Twelve stands with a gap between each one, so the sea breeze gets in. Every stand has its own row of white tents for a roof.',
 ground:{apron:'#8C8676',inner:'#A09884',outer:'#8A8A6C',r:134},
 stands:stands,
@@ -172,7 +172,7 @@ shirts:['#F9CD05','#FDD835','#F9CD05','#FFFFFF','#1B2A55','#F9CD05','#F4F1EA','#
 
 
 G.define({
-id:'hillstation',name:'The Hill Station Ground',short:'Hill Station',country:'IND',playsAs:'docks',capacity:21000,ambience:['big-crowd','birds'],
+id:'hillstation',name:'HPCA Stadium',short:'Dharamsala',country:'IND',playsAs:'docks',capacity:21000,ambience:['big-crowd','birds'],
 blurb:'A red roof with three points, seats in five colours, and the biggest mountains in the country behind the bowler. Bring a jumper.',
 ground:{apron:'#7A8A52',inner:'#9A9484',outer:'#5E7A48',r:132},
 stands:[
@@ -213,7 +213,7 @@ shirts:['#3F82D9','#F08A2C','#F4F4F0','#C23A3F','#E6B92E','#FFFFFF','#5B3C8C','#
 
 
 G.define({
-id:'openbook',name:'The Ring Road Stadium',short:'Ring Road Stadium',country:'IND',playsAs:'grand',capacity:35000,ambience:['big-crowd','horns'],
+id:'openbook',name:'Arun Jaitley Stadium',short:'Arun Jaitley',country:'IND',playsAs:'grand',capacity:35000,ambience:['big-crowd','horns'],
 blurb:'Four thin decks behind the bowler, folded in the middle like an open book. Nothing has a roof, and on some evenings you can even see the far end.',
 ground:{apron:'#8A6A4C',inner:'#A09A8C',outer:'#7A8460',r:138},
 stands:[
@@ -252,7 +252,7 @@ shirts:['#17479E','#EF1B23','#F4F4F0','#E8B83A','#FFFFFF','#3F82D9','#2A0A0F','#
 
 
 G.define({
-id:'crater',name:'The Riverfront Stadium',short:'Riverfront',country:'IND',playsAs:'grand',capacity:100000,ambience:['big-crowd','horns'],
+id:'crater',name:'Narendra Modi Stadium',short:'Motera',country:'IND',playsAs:'grand',capacity:100000,ambience:['big-crowd','horns'],
 blurb:'A hundred thousand seats in one perfect circle and not a single light tower. The lamps are round the edge of the roof and the sky is a small round hole.',
 ground:{apron:'#8A6A4C',inner:'#A49C8E',outer:'#8A8E6E',r:146},
 deckShade:[26,40,0.72],
@@ -284,7 +284,7 @@ shirts:['#3F82D9','#E8662E','#F4F4F0','#1B2133','#DBA514','#FFFFFF','#FB8C00','#
 
 
 G.define({
-id:'lakeside',name:'The Lakeside Ground',short:'Lakeside',country:'IND',playsAs:'docks',capacity:39000,ambience:['big-crowd','horns'],
+id:'lakeside',name:'Rajiv Gandhi Stadium',short:'Uppal',country:'IND',playsAs:'docks',capacity:39000,ambience:['big-crowd','horns'],
 blurb:'A silver roof that goes round in fifty humps, and higher at both ends. Every seat is orange. So are most of the people in them.',
 ground:{apron:'#A0724C',inner:'#A89C8A',outer:'#A89878',r:138},
 deckShade:[13,26,0.76],
@@ -331,7 +331,7 @@ shirts:['#E24A2B','#FB8C00','#14264A','#F4F4F0','#E24A2B','#FFFFFF','#3FA9F5','#
 
 
 G.define({
-id:'gardencity',name:'The Garden City Ground',short:'Garden City',country:'IND',playsAs:'grand',capacity:48000,ambience:['big-crowd','horns'],
+id:'gardencity',name:'Ekana Cricket Stadium',short:'Ekana',country:'IND',playsAs:'grand',capacity:48000,ambience:['big-crowd','horns'],
 blurb:'White and turquoise petals all the way round, like a flower as big as a village. It opens three hours before the toss.',
 ground:{apron:'#8E8A6A',inner:'#B8AE9A',outer:'#9A9A74',r:142},
 deckShade:[14,22,0.8],
@@ -369,7 +369,7 @@ shirts:['#3FB7B0','#C8404A','#F4F4F0','#FFFFFF','#3E78C0','#F2A93B','#14264A','#
 
 
 G.define({
-id:'mustard',name:'The Mustard Fields Ground',short:'Mustard Fields',country:'IND',playsAs:'westville',lit:true,capacity:38000,ambience:['big-crowd','horns'],
+id:'mustard',name:'IS Bindra Stadium',short:'Mohali',country:'IND',playsAs:'westville',lit:true,capacity:38000,ambience:['big-crowd','horns'],
 blurb:'Small white points all the way round, a red band under them and wheat up to the back wall. A very big six is a farming matter.',
 ground:{apron:'#7E8E50',inner:'#C4BAA8',outer:'#8E9A58',r:138},
 deckShade:[12,20,0.8],

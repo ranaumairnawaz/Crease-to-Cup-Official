@@ -1,8 +1,375 @@
 {
-  "version": 1,
-  "voices": {
-    "playByPlay": "en-GB-RyanNeural",
-    "analyst": "en-IN-PrabhatNeural"
+  "version": 2,
+  "defaultLang": "en",
+  "languages": {
+    "en": {
+      "label": "English",
+      "nativeLabel": "English",
+      "clips": {
+        "four_cover": [
+          "assets/audio/commentary/en/four_cover_01.m4a",
+          "assets/audio/commentary/en/four_cover_02.m4a",
+          "assets/audio/commentary/en/four_cover_03.m4a",
+          "assets/audio/commentary/en/four_cover_04.m4a"
+        ],
+        "four_pull": [
+          "assets/audio/commentary/en/four_pull_01.m4a",
+          "assets/audio/commentary/en/four_pull_02.m4a",
+          "assets/audio/commentary/en/four_pull_03.m4a",
+          "assets/audio/commentary/en/four_pull_04.m4a"
+        ],
+        "four_cut": [
+          "assets/audio/commentary/en/four_cut_01.m4a",
+          "assets/audio/commentary/en/four_cut_02.m4a",
+          "assets/audio/commentary/en/four_cut_03.m4a",
+          "assets/audio/commentary/en/four_cut_04.m4a"
+        ],
+        "four_straight": [
+          "assets/audio/commentary/en/four_straight_01.m4a",
+          "assets/audio/commentary/en/four_straight_02.m4a",
+          "assets/audio/commentary/en/four_straight_03.m4a",
+          "assets/audio/commentary/en/four_straight_04.m4a"
+        ],
+        "four_sweep": [
+          "assets/audio/commentary/en/four_sweep_01.m4a",
+          "assets/audio/commentary/en/four_sweep_02.m4a",
+          "assets/audio/commentary/en/four_sweep_03.m4a"
+        ],
+        "four_edge": [
+          "assets/audio/commentary/en/four_edge_01.m4a",
+          "assets/audio/commentary/en/four_edge_02.m4a",
+          "assets/audio/commentary/en/four_edge_03.m4a"
+        ],
+        "six_lofted": [
+          "assets/audio/commentary/en/six_lofted_01.m4a",
+          "assets/audio/commentary/en/six_lofted_02.m4a",
+          "assets/audio/commentary/en/six_lofted_03.m4a",
+          "assets/audio/commentary/en/six_lofted_04.m4a"
+        ],
+        "six_pull": [
+          "assets/audio/commentary/en/six_pull_01.m4a",
+          "assets/audio/commentary/en/six_pull_02.m4a",
+          "assets/audio/commentary/en/six_pull_03.m4a",
+          "assets/audio/commentary/en/six_pull_04.m4a"
+        ],
+        "six_sweep": [
+          "assets/audio/commentary/en/six_sweep_01.m4a",
+          "assets/audio/commentary/en/six_sweep_02.m4a",
+          "assets/audio/commentary/en/six_sweep_03.m4a",
+          "assets/audio/commentary/en/six_sweep_04.m4a"
+        ],
+        "six_scoop": [
+          "assets/audio/commentary/en/six_scoop_01.m4a",
+          "assets/audio/commentary/en/six_scoop_02.m4a",
+          "assets/audio/commentary/en/six_scoop_03.m4a"
+        ],
+        "six_huge": [
+          "assets/audio/commentary/en/six_huge_01.m4a",
+          "assets/audio/commentary/en/six_huge_02.m4a",
+          "assets/audio/commentary/en/six_huge_03.m4a",
+          "assets/audio/commentary/en/six_huge_04.m4a"
+        ],
+        "dot": [
+          "assets/audio/commentary/en/dot_01.m4a",
+          "assets/audio/commentary/en/dot_02.m4a",
+          "assets/audio/commentary/en/dot_03.m4a",
+          "assets/audio/commentary/en/dot_04.m4a",
+          "assets/audio/commentary/en/dot_05.m4a",
+          "assets/audio/commentary/en/dot_06.m4a",
+          "assets/audio/commentary/en/dot_07.m4a",
+          "assets/audio/commentary/en/dot_08.m4a"
+        ],
+        "run_1": [
+          "assets/audio/commentary/en/run_1_01.m4a",
+          "assets/audio/commentary/en/run_1_02.m4a",
+          "assets/audio/commentary/en/run_1_03.m4a"
+        ],
+        "run_2": [
+          "assets/audio/commentary/en/run_2_01.m4a",
+          "assets/audio/commentary/en/run_2_02.m4a",
+          "assets/audio/commentary/en/run_2_03.m4a"
+        ],
+        "run_3": [
+          "assets/audio/commentary/en/run_3_01.m4a",
+          "assets/audio/commentary/en/run_3_02.m4a"
+        ],
+        "wkt_bowled": [
+          "assets/audio/commentary/en/wkt_bowled_01.m4a",
+          "assets/audio/commentary/en/wkt_bowled_02.m4a",
+          "assets/audio/commentary/en/wkt_bowled_03.m4a"
+        ],
+        "wkt_ctbehind": [
+          "assets/audio/commentary/en/wkt_ctbehind_01.m4a",
+          "assets/audio/commentary/en/wkt_ctbehind_02.m4a",
+          "assets/audio/commentary/en/wkt_ctbehind_03.m4a"
+        ],
+        "wkt_caught": [
+          "assets/audio/commentary/en/wkt_caught_01.m4a",
+          "assets/audio/commentary/en/wkt_caught_02.m4a",
+          "assets/audio/commentary/en/wkt_caught_03.m4a"
+        ],
+        "wkt_ctdeep": [
+          "assets/audio/commentary/en/wkt_ctdeep_01.m4a",
+          "assets/audio/commentary/en/wkt_ctdeep_02.m4a",
+          "assets/audio/commentary/en/wkt_ctdeep_03.m4a"
+        ],
+        "wkt_lbw": [
+          "assets/audio/commentary/en/wkt_lbw_01.m4a",
+          "assets/audio/commentary/en/wkt_lbw_02.m4a",
+          "assets/audio/commentary/en/wkt_lbw_03.m4a"
+        ],
+        "wkt_runout": [
+          "assets/audio/commentary/en/wkt_runout_01.m4a",
+          "assets/audio/commentary/en/wkt_runout_02.m4a",
+          "assets/audio/commentary/en/wkt_runout_03.m4a"
+        ],
+        "wkt_stumped": [
+          "assets/audio/commentary/en/wkt_stumped_01.m4a",
+          "assets/audio/commentary/en/wkt_stumped_02.m4a"
+        ],
+        "wkt_playedon": [
+          "assets/audio/commentary/en/wkt_playedon_01.m4a",
+          "assets/audio/commentary/en/wkt_playedon_02.m4a"
+        ],
+        "extra_wide": [
+          "assets/audio/commentary/en/extra_wide_01.m4a"
+        ],
+        "extra_noball": [
+          "assets/audio/commentary/en/extra_noball_01.m4a"
+        ],
+        "extra_freehit": [
+          "assets/audio/commentary/en/extra_freehit_01.m4a"
+        ],
+        "extra_bye": [
+          "assets/audio/commentary/en/extra_bye_01.m4a"
+        ],
+        "extra_legbye": [
+          "assets/audio/commentary/en/extra_legbye_01.m4a"
+        ],
+        "mile_50": [
+          "assets/audio/commentary/en/mile_50_01.m4a",
+          "assets/audio/commentary/en/mile_50_02.m4a"
+        ],
+        "mile_100": [
+          "assets/audio/commentary/en/mile_100_01.m4a",
+          "assets/audio/commentary/en/mile_100_02.m4a"
+        ],
+        "mile_hattrick": [
+          "assets/audio/commentary/en/mile_hattrick_01.m4a"
+        ],
+        "mile_5w": [
+          "assets/audio/commentary/en/mile_5w_01.m4a"
+        ],
+        "toss_bat": [
+          "assets/audio/commentary/en/toss_bat_01.m4a"
+        ],
+        "toss_bowl": [
+          "assets/audio/commentary/en/toss_bowl_01.m4a"
+        ],
+        "over_end": [
+          "assets/audio/commentary/en/over_end_01.m4a"
+        ],
+        "last_over": [
+          "assets/audio/commentary/en/last_over_01.m4a"
+        ],
+        "res_win": [
+          "assets/audio/commentary/en/res_win_01.m4a"
+        ],
+        "res_loss": [
+          "assets/audio/commentary/en/res_loss_01.m4a"
+        ],
+        "res_tie": [
+          "assets/audio/commentary/en/res_tie_01.m4a"
+        ],
+        "res_super": [
+          "assets/audio/commentary/en/res_super_01.m4a"
+        ]
+      }
+    },
+    "hi": {
+      "label": "Hindi",
+      "nativeLabel": "हिन्दी",
+      "clips": {}
+    }
   },
-  "clips": {}
+  "clips": {
+    "four_cover": [
+      "assets/audio/commentary/en/four_cover_01.m4a",
+      "assets/audio/commentary/en/four_cover_02.m4a",
+      "assets/audio/commentary/en/four_cover_03.m4a",
+      "assets/audio/commentary/en/four_cover_04.m4a"
+    ],
+    "four_pull": [
+      "assets/audio/commentary/en/four_pull_01.m4a",
+      "assets/audio/commentary/en/four_pull_02.m4a",
+      "assets/audio/commentary/en/four_pull_03.m4a",
+      "assets/audio/commentary/en/four_pull_04.m4a"
+    ],
+    "four_cut": [
+      "assets/audio/commentary/en/four_cut_01.m4a",
+      "assets/audio/commentary/en/four_cut_02.m4a",
+      "assets/audio/commentary/en/four_cut_03.m4a",
+      "assets/audio/commentary/en/four_cut_04.m4a"
+    ],
+    "four_straight": [
+      "assets/audio/commentary/en/four_straight_01.m4a",
+      "assets/audio/commentary/en/four_straight_02.m4a",
+      "assets/audio/commentary/en/four_straight_03.m4a",
+      "assets/audio/commentary/en/four_straight_04.m4a"
+    ],
+    "four_sweep": [
+      "assets/audio/commentary/en/four_sweep_01.m4a",
+      "assets/audio/commentary/en/four_sweep_02.m4a",
+      "assets/audio/commentary/en/four_sweep_03.m4a"
+    ],
+    "four_edge": [
+      "assets/audio/commentary/en/four_edge_01.m4a",
+      "assets/audio/commentary/en/four_edge_02.m4a",
+      "assets/audio/commentary/en/four_edge_03.m4a"
+    ],
+    "six_lofted": [
+      "assets/audio/commentary/en/six_lofted_01.m4a",
+      "assets/audio/commentary/en/six_lofted_02.m4a",
+      "assets/audio/commentary/en/six_lofted_03.m4a",
+      "assets/audio/commentary/en/six_lofted_04.m4a"
+    ],
+    "six_pull": [
+      "assets/audio/commentary/en/six_pull_01.m4a",
+      "assets/audio/commentary/en/six_pull_02.m4a",
+      "assets/audio/commentary/en/six_pull_03.m4a",
+      "assets/audio/commentary/en/six_pull_04.m4a"
+    ],
+    "six_sweep": [
+      "assets/audio/commentary/en/six_sweep_01.m4a",
+      "assets/audio/commentary/en/six_sweep_02.m4a",
+      "assets/audio/commentary/en/six_sweep_03.m4a",
+      "assets/audio/commentary/en/six_sweep_04.m4a"
+    ],
+    "six_scoop": [
+      "assets/audio/commentary/en/six_scoop_01.m4a",
+      "assets/audio/commentary/en/six_scoop_02.m4a",
+      "assets/audio/commentary/en/six_scoop_03.m4a"
+    ],
+    "six_huge": [
+      "assets/audio/commentary/en/six_huge_01.m4a",
+      "assets/audio/commentary/en/six_huge_02.m4a",
+      "assets/audio/commentary/en/six_huge_03.m4a",
+      "assets/audio/commentary/en/six_huge_04.m4a"
+    ],
+    "dot": [
+      "assets/audio/commentary/en/dot_01.m4a",
+      "assets/audio/commentary/en/dot_02.m4a",
+      "assets/audio/commentary/en/dot_03.m4a",
+      "assets/audio/commentary/en/dot_04.m4a",
+      "assets/audio/commentary/en/dot_05.m4a",
+      "assets/audio/commentary/en/dot_06.m4a",
+      "assets/audio/commentary/en/dot_07.m4a",
+      "assets/audio/commentary/en/dot_08.m4a"
+    ],
+    "run_1": [
+      "assets/audio/commentary/en/run_1_01.m4a",
+      "assets/audio/commentary/en/run_1_02.m4a",
+      "assets/audio/commentary/en/run_1_03.m4a"
+    ],
+    "run_2": [
+      "assets/audio/commentary/en/run_2_01.m4a",
+      "assets/audio/commentary/en/run_2_02.m4a",
+      "assets/audio/commentary/en/run_2_03.m4a"
+    ],
+    "run_3": [
+      "assets/audio/commentary/en/run_3_01.m4a",
+      "assets/audio/commentary/en/run_3_02.m4a"
+    ],
+    "wkt_bowled": [
+      "assets/audio/commentary/en/wkt_bowled_01.m4a",
+      "assets/audio/commentary/en/wkt_bowled_02.m4a",
+      "assets/audio/commentary/en/wkt_bowled_03.m4a"
+    ],
+    "wkt_ctbehind": [
+      "assets/audio/commentary/en/wkt_ctbehind_01.m4a",
+      "assets/audio/commentary/en/wkt_ctbehind_02.m4a",
+      "assets/audio/commentary/en/wkt_ctbehind_03.m4a"
+    ],
+    "wkt_caught": [
+      "assets/audio/commentary/en/wkt_caught_01.m4a",
+      "assets/audio/commentary/en/wkt_caught_02.m4a",
+      "assets/audio/commentary/en/wkt_caught_03.m4a"
+    ],
+    "wkt_ctdeep": [
+      "assets/audio/commentary/en/wkt_ctdeep_01.m4a",
+      "assets/audio/commentary/en/wkt_ctdeep_02.m4a",
+      "assets/audio/commentary/en/wkt_ctdeep_03.m4a"
+    ],
+    "wkt_lbw": [
+      "assets/audio/commentary/en/wkt_lbw_01.m4a",
+      "assets/audio/commentary/en/wkt_lbw_02.m4a",
+      "assets/audio/commentary/en/wkt_lbw_03.m4a"
+    ],
+    "wkt_runout": [
+      "assets/audio/commentary/en/wkt_runout_01.m4a",
+      "assets/audio/commentary/en/wkt_runout_02.m4a",
+      "assets/audio/commentary/en/wkt_runout_03.m4a"
+    ],
+    "wkt_stumped": [
+      "assets/audio/commentary/en/wkt_stumped_01.m4a",
+      "assets/audio/commentary/en/wkt_stumped_02.m4a"
+    ],
+    "wkt_playedon": [
+      "assets/audio/commentary/en/wkt_playedon_01.m4a",
+      "assets/audio/commentary/en/wkt_playedon_02.m4a"
+    ],
+    "extra_wide": [
+      "assets/audio/commentary/en/extra_wide_01.m4a"
+    ],
+    "extra_noball": [
+      "assets/audio/commentary/en/extra_noball_01.m4a"
+    ],
+    "extra_freehit": [
+      "assets/audio/commentary/en/extra_freehit_01.m4a"
+    ],
+    "extra_bye": [
+      "assets/audio/commentary/en/extra_bye_01.m4a"
+    ],
+    "extra_legbye": [
+      "assets/audio/commentary/en/extra_legbye_01.m4a"
+    ],
+    "mile_50": [
+      "assets/audio/commentary/en/mile_50_01.m4a",
+      "assets/audio/commentary/en/mile_50_02.m4a"
+    ],
+    "mile_100": [
+      "assets/audio/commentary/en/mile_100_01.m4a",
+      "assets/audio/commentary/en/mile_100_02.m4a"
+    ],
+    "mile_hattrick": [
+      "assets/audio/commentary/en/mile_hattrick_01.m4a"
+    ],
+    "mile_5w": [
+      "assets/audio/commentary/en/mile_5w_01.m4a"
+    ],
+    "toss_bat": [
+      "assets/audio/commentary/en/toss_bat_01.m4a"
+    ],
+    "toss_bowl": [
+      "assets/audio/commentary/en/toss_bowl_01.m4a"
+    ],
+    "over_end": [
+      "assets/audio/commentary/en/over_end_01.m4a"
+    ],
+    "last_over": [
+      "assets/audio/commentary/en/last_over_01.m4a"
+    ],
+    "res_win": [
+      "assets/audio/commentary/en/res_win_01.m4a"
+    ],
+    "res_loss": [
+      "assets/audio/commentary/en/res_loss_01.m4a"
+    ],
+    "res_tie": [
+      "assets/audio/commentary/en/res_tie_01.m4a"
+    ],
+    "res_super": [
+      "assets/audio/commentary/en/res_super_01.m4a"
+    ]
+  }
 }

@@ -44,7 +44,9 @@ app.use(
         filePath.endsWith('sw.js') ||
         filePath.endsWith('index.html') ||
         filePath.endsWith('.js') ||
-        filePath.endsWith('.css')
+        filePath.endsWith('.css') ||
+        filePath.endsWith('.m4a') ||
+        filePath.endsWith('manifest.json')
       ) {
         res.setHeader('Cache-Control', 'no-cache');
       }

@@ -11,7 +11,7 @@ var G=TC.GroundKit;
 
 
 G.define({
-id:'durbar',name:'The Durbar Square Ground',short:'Durbar Square',country:'NEP',playsAs:'grand',capacity:13000,ambience:['big-crowd','birds'],
+id:'durbar',name:'Tribhuvan University Ground',short:'TU Ground',country:'NEP',playsAs:'grand',capacity:13000,ambience:['big-crowd','birds'],
 blurb:'One long terrace of yellow seats with no roof, red-roofed huts on the other side, and green hills whichever way you look.',
 ground:{apron:'#8A7A5C',inner:'#A08C68',outer:'#5E8A48',r:128},
 stands:[
@@ -53,7 +53,7 @@ shirts:['#C8102E','#1E3A8A','#FFFFFF','#E53935','#F4F1EA','#1E88E5','#C62828','#
 
 
 G.define({
-id:'closepark',name:'Close Park',short:'Close Park',country:'PAK',playsAs:'docks',capacity:34000,ambience:['big-crowd','pa'],
+id:'closepark',name:'Gaddafi Stadium',short:'Gaddafi',country:'PAK',playsAs:'docks',capacity:34000,ambience:['big-crowd','pa'],
 blurb:'Low green and white stands with no roof anywhere. The new pavilion curves round one end and the floodlights do the rest.',
 ground:{apron:'#8E8A7C',inner:'#A49A88',outer:'#6E7E56',r:132},
 stands:[
@@ -92,7 +92,7 @@ shirts:['#1F8A4C','#FFFFFF','#1F7A3A','#F4F1EA','#43A047','#B81E2A','#FFFFFF','#
 
 
 G.define({
-id:'rushhour',name:'The Ring Road Ground',short:'Ring Road Ground',country:'BAN',playsAs:'grand',capacity:25000,ambience:['big-crowd','horns'],
+id:'rushhour',name:'Shere Bangla Stadium',short:'Mirpur',country:'BAN',playsAs:'grand',capacity:25000,ambience:['big-crowd','horns'],
 blurb:'Eighteen round cream roofs at one end, open steps everywhere else, and blocks of flats leaning in for a look. Leave home early.',
 ground:{apron:'#8A6A4C',inner:'#A49C90',outer:'#8E8A7E',r:136},
 deckShade:[13,25,0.8],
@@ -138,7 +138,7 @@ shirts:['#1E7A44','#C8102E','#F4F4F0','#1530C8','#E8B83A','#FFFFFF','#2E8B57','#
 
 
 G.define({
-id:'threewheeler',name:'The Three-Wheeler Oval',short:'Three-Wheeler',country:'SRI',playsAs:'grand',capacity:35000,ambience:['big-crowd','horns'],
+id:'threewheeler',name:'R. Premadasa Stadium',short:'Premadasa',country:'SRI',playsAs:'grand',capacity:35000,ambience:['big-crowd','horns'],
 blurb:'Yellow seats, blue seats and one low dark roof over all of them. The glass block behind the bowler has the best view and the worst acoustics.',
 ground:{apron:'#7E8A50',inner:'#9A968C',outer:'#7C8460',r:136},
 deckShade:[15,25,0.74],
@@ -187,7 +187,7 @@ shirts:['#1F4FA3','#F3B81C','#F4F4F0','#14264A','#E8B83A','#FFFFFF','#3F82D9','#
 });
 
 G.define({
-id:'gardenhill',name:'The Garden Hill Ground',short:'Garden Hill',country:'AFG',playsAs:'grand',capacity:10500,ambience:['big-crowd','birds'],
+id:'gardenhill',name:'Kabul Cricket Stadium',short:'Kabul Stadium',country:'AFG',playsAs:'grand',capacity:10500,ambience:['big-crowd','birds'],
 blurb:'Blue seats, blue roofs, blue walls, and a brown hill covered in houses with the best free view in town. The tower next door opens soon.',
 ground:{apron:'#8E9A5C',inner:'#B4A888',outer:'#C4B89C',r:134},
 stands:[
@@ -233,7 +233,7 @@ shirts:['#1F57C4','#C8342A','#2E8B57','#F4F4F0','#FFFFFF','#D8D2C6','#222222','#
 
 
 G.define({
-id:'valleyround',name:'The Valley Ground',short:'Valley Ground',country:'PAK',playsAs:'westville',capacity:12000,ambience:['big-crowd','birds'],
+id:'valleyround',name:'Bugti Stadium',short:'Bugti Stadium',country:'PAK',playsAs:'westville',capacity:12000,ambience:['big-crowd','birds'],
 blurb:'Bare steps, bare mountains and one water tower. Bring a cushion to sit on and a hat for the rest.',
 ground:{apron:'#A08C62',inner:'#C0AC88',outer:'#B4A07E',r:128},
 stands:[],
@@ -272,7 +272,7 @@ shirts:['#F4F4F0','#D63384','#2E7D32','#D8D2C6','#FFFFFF','#8E7A5A','#3F6FA8','#
 
 
 G.define({
-id:'seaview',name:'The Seaview Stadium',short:'Seaview',country:'PAK',playsAs:'docks',capacity:34000,ambience:['big-crowd','horns'],
+id:'seaview',name:'National Bank Stadium',short:'Karachi',country:'PAK',playsAs:'docks',capacity:34000,ambience:['big-crowd','horns'],
 blurb:'White cloth roofs like a row of pillows, and under them a seat in every colour the shop had. The sea is a long bus ride away.',
 ground:{apron:'#9A8465',inner:'#B4A084',outer:'#A48E6E',r:138},
 deckShade:[8,15,0.82],
@@ -317,7 +317,7 @@ shirts:['#1E3A8A','#E8B83A','#1E6A44','#F4F4F0','#FFFFFF','#3F82D9','#C8102E','#
 
 
 G.define({
-id:'teagarden',name:'The Tea Garden Ground',short:'Tea Garden',country:'BAN',playsAs:'westville',lit:true,capacity:18500,ambience:['big-crowd','birds'],
+id:'teagarden',name:'Sylhet International Stadium',short:'Sylhet',country:'BAN',playsAs:'westville',lit:true,capacity:18500,ambience:['big-crowd','birds'],
 blurb:'Red gables in a row, tea hills behind them and a grass bank to lie on. The umbrellas at the rope are for the sun. The ones in the bags are for later.',
 ground:{apron:'#6E8A50',inner:'#8E9A6E',outer:'#5E7E48',r:130},
 deckShade:[6,12,0.82],
@@ -360,7 +360,7 @@ shirts:['#1E7A44','#C8102E','#F4F4F0','#8EE000','#14264A','#FFFFFF','#2E8B57','#
 
 
 G.define({
-id:'orchard',name:'The Orchard Stadium',short:'Orchard',country:'PAK',playsAs:'grand',capacity:30000,ambience:['big-crowd','horns'],
+id:'orchard',name:'Multan Cricket Stadium',short:'Multan',country:'PAK',playsAs:'grand',capacity:30000,ambience:['big-crowd','horns'],
 blurb:'A round brick fort with two white domes over the gate. There is no need to storm it. Tickets are sold at the front.',
 ground:{apron:'#A08A5C',inner:'#B4A284',outer:'#A89A82',r:138},
 deckShade:[10,18,0.8],
@@ -402,7 +402,7 @@ shirts:['#F2A93B','#2E7D32','#F4F4F0','#FFFFFF','#3F82D9','#D8D2C6','#C8102E','#
 
 
 G.define({
-id:'lakeround',name:'The Lake Round',short:'Lake Round',country:'SRI',playsAs:'westville',lit:true,capacity:22000,ambience:['big-crowd','birds'],
+id:'lakeround',name:'Pallekele Stadium',short:'Pallekele',country:'SRI',playsAs:'westville',lit:true,capacity:22000,ambience:['big-crowd','birds'],
 blurb:'Hills on every side, grass to sit on and a scoreboard the size of a house. The house on top of it is for the clock.',
 ground:{apron:'#7A9450',inner:'#8E9A6A',outer:'#5E7E48',r:130},
 deckShade:[13,21,0.78],
@@ -441,7 +441,7 @@ shirts:['#D0479A','#E0B93A','#2F62B0','#F4F4F0','#FFFFFF','#14264A','#3F82D9','#
 
 
 G.define({
-id:'marketground',name:'The Market Ground',short:'Market Ground',country:'SRI',playsAs:'grand',capacity:16800,ambience:['big-crowd','birds'],
+id:'marketground',name:'Rangiri Dambulla Stadium',short:'Dambulla',country:'SRI',playsAs:'grand',capacity:16800,ambience:['big-crowd','birds'],
 blurb:'One enormous white stand under a roof like a bow, and forest all the way round the rest. The monkeys get in without a ticket.',
 ground:{apron:'#A9683F',inner:'#A9683F',outer:'#6A7E48',r:136},
 deckShade:[17,27,0.8],
@@ -480,7 +480,7 @@ shirts:['#D77A34','#14264A','#2F62B0','#F4F4F0','#E6B92E','#FFFFFF','#3F82D9','#
 
 
 G.define({
-id:'oldbazaar',name:'The Old Bazaar Ground',short:'Old Bazaar',country:'PAK',playsAs:'grand',capacity:35000,ambience:['big-crowd','horns'],
+id:'oldbazaar',name:'Arbab Niaz Stadium',short:'Arbab Niaz',country:'PAK',playsAs:'grand',capacity:35000,ambience:['big-crowd','horns'],
 blurb:'A silver tube for a roof and seats laid out in big coloured squares. If your ticket says yellow in the blue, ask someone.',
 ground:{apron:'#9A907C',inner:'#B9B7B0',outer:'#A89E8A',r:136},
 deckShade:[14,24,0.8],
@@ -520,7 +520,7 @@ shirts:['#E3CF3F','#14264A','#F4F4F0','#D8D2C6','#FFFFFF','#B9AC94','#C8364A','#
 
 
 G.define({
-id:'starring',name:'The Margalla Ground',short:'Margalla',country:'PAK',playsAs:'grand',capacity:25000,ambience:['big-crowd','horns'],
+id:'starring',name:'Rawalpindi Cricket Stadium',short:'Rawalpindi',country:'PAK',playsAs:'grand',capacity:25000,ambience:['big-crowd','horns'],
 blurb:'One long pale ring of steps with a few blue blocks in it, and no roof to speak of. The bus goes past up in the air every four minutes.',
 ground:{apron:'#7E8A5C',inner:'#B4B0A6',outer:'#A09A8C',r:134},
 stands:[
@@ -556,7 +556,7 @@ shirts:['#C8322E','#F4F4F0','#24364F','#FFFFFF','#D8D2C6','#3A6FA8','#F4F1EA','#
 
 
 G.define({
-id:'lagoon',name:'The Lagoon Ground',short:'Lagoon',country:'SRI',playsAs:'westville',capacity:6000,ambience:['birds','crickets'],
+id:'lagoon',name:'Jaffna Central Ground',short:'Jaffna',country:'SRI',playsAs:'westville',capacity:6000,ambience:['birds','crickets'],
 blurb:'No stands, one white wall, a clock tower and a library with three domes. Appeals are made in a loud whisper.',
 ground:{apron:'#A89A58',inner:'#C08A52',outer:'#A8925E',r:118},
 stands:[{a:[146,214],tiers:[[81,1,89,4.8]],seats:['#E4DCC8','#C9BDA2'],sec:8.5,aisle:8.5,aisleCol:'#B9AC94',front:'#F3F3EF',back:'#E4E2DA',high:5.2,ends:'#E4E2DA'}],

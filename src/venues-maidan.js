@@ -30,10 +30,10 @@ var K=TC.Stadium.kit||{};
 
 
 var META={
-'banyan-maidan':{id:'banyan-maidan',name:'Banyan Maidan',short:'Banyan Maidan',country:'IND',time:'day',kind:'club',level:'club',capacity:1500,
+'banyan-maidan':{id:'banyan-maidan',name:'Shivaji Park',short:'Shivaji Park',country:'IND',time:'day',kind:'club',level:'club',capacity:1500,
 maidan:true,ambience:['birds','horns','city'],pitch:{pace:0.45,spin:0.6,bounce:0.45,kind:'dry'},
 blurb:'An open maidan with a banyan tree at long-off and another match going on at the far edge. Their fielders stand on our boundary.'},
-'canal-maidan':{id:'canal-maidan',name:'Old Canal Ground',short:'Old Canal',country:'PAK',time:'day',kind:'club',level:'club',capacity:1500,
+'canal-maidan':{id:'canal-maidan',name:'Model Town Ground',short:'Model Town',country:'PAK',time:'day',kind:'club',level:'club',capacity:1500,
 maidan:true,ambience:['birds','horns','city'],pitch:{pace:0.5,spin:0.55,bounce:0.5,kind:'dry'},
 blurb:'A dusty ground beside the canal, with an old banyan tree at long-off. A six over the trees lands in the water.'}
 };
@@ -51,7 +51,7 @@ grass:{light:'#ACA662',dark:'#9C9656',edge:'#A89266'},
 earth:['#B89A6E','#C4A87C','#A88E64'],
 sponsors:['NEW STAR TAILORS','LUCKY TEA STALL','CITY TUITION CLASSES','SUPER FAST PHOTOCOPY','ROYAL SWEET HOUSE','MODERN SPORTS CORNER',
 'BRIGHT EYE OPTICIANS','SUNRISE MOBILE REPAIRS','PERFECT FIT SHOES','HAPPY HOME FURNITURE','FRESH DAILY DAIRY','SPEEDY SCOOTER SERVICE'],
-nameCell:{text:'BANYAN MAIDAN',bg:'#2E7A5A',fg:'#F4F1E6',ac:'#F2C230'},
+nameCell:{text:'SHIVAJI PARK',bg:'#2E7A5A',fg:'#F4F1E6',ac:'#F2C230'},
 signCells:[{text:'NO SCOOTERS ON THE OUTFIELD',bg:'#F4F2EC',fg:'#2E7A5A',ac:'#D8342C'},{text:'NETS EVERY MORNING AT SIX',bg:'#2E7A5A',fg:'#FFFFFF'}],
 fans:{home:['#1E88E5','#FB8C00'],away:['#2E8A4A','#F4F1E6']}
 },
@@ -64,7 +64,7 @@ grass:{light:'#A4A65E',dark:'#949652',edge:'#A49064'},
 earth:['#BCA076','#C8AE84','#AA9068'],
 sponsors:['TIP TOP TAILORS','CANAL VIEW CHAI','GOLDEN BAKERS','STAR CABLE NETWORK','FAST TRACK COURIER','GREEN VALLEY ACADEMY',
 'NEW MODEL SHOES','PRINCE MOBILE CENTRE','MOONLIGHT TENT SERVICE','CITY TYRE SHOP','FALCON SPORTS','FRESH MILK SHOP'],
-nameCell:{text:'OLD CANAL GROUND',bg:'#1B6A3A',fg:'#F4F1E6',ac:'#F2C230'},
+nameCell:{text:'MODEL TOWN GROUND',bg:'#1B6A3A',fg:'#F4F1E6',ac:'#F2C230'},
 signCells:[{text:'NO SCOOTERS ON THE OUTFIELD',bg:'#F4F2EC',fg:'#1B6A3A',ac:'#D8342C'},{text:'A BALL IN THE CANAL IS GONE',bg:'#1B6A3A',fg:'#FFFFFF'}],
 fans:{home:['#1B6A3A','#F4F1E6'],away:['#1E88E5','#F2C230']}
 }

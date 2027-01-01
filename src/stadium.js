@@ -69,15 +69,15 @@ var PI=Math.PI,TAU=PI*2,DEG=PI/180;
 
 
 var VENUES=[
-{id:'westville',name:'Westville Oval',short:'Westville',country:null,time:'day',kind:'club',capacity:6500,
+{id:'westville',name:'St George\'s Park',short:'St George\'s',country:null,time:'day',kind:'club',capacity:6500,
 ambience:['suburb','birds','lawnmower','barbecue'],
 pitch:{pace:0.45,spin:0.6,bounce:0.45,kind:'dry'},
 blurb:'Leafy suburban ground. Picket fence, pavilion clock, half the street out on the banks.'},
-{id:'docks',name:'Docks Park',short:'Docks',country:null,time:'night',kind:'stadium',capacity:14000,
+{id:'docks',name:'Edgbaston',short:'Edgbaston',country:null,time:'night',kind:'stadium',capacity:14000,
 ambience:['harbour','ship-horn','gulls','cranes'],
 pitch:{pace:0.65,spin:0.3,bounce:0.55,kind:'green'},
 blurb:'Floodlit cricket between the warehouses. Containers at cow corner. Mind the cranes.'},
-{id:'grand',name:'The Grand',short:'The Grand',country:null,time:'dusk',kind:'arena',capacity:40000,
+{id:'grand',name:'The Gabba',short:'The Gabba',country:null,time:'dusk',kind:'arena',capacity:40000,
 ambience:['big-crowd','pa','city'],
 pitch:{pace:0.6,spin:0.45,bounce:0.6,kind:'flat'},
 blurb:'The big bowl at dusk. Forty thousand blank faces and one very large screen.'}

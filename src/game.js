@@ -940,6 +940,7 @@ running:'auto',
 
 camera:'classic',
 commentary:true,
+commentaryLang:'en',
 
 
 batControls:'normal'};
@@ -996,6 +997,7 @@ s.running=s.running==='manual'?'manual':'auto';
 s.batControls=s.batControls==='advanced'||s.batControls==='swipe'?s.batControls:'normal';
 s.camera=normCam(s.camera);
 s.commentary=s.commentary!==false;
+s.commentaryLang=s.commentaryLang==='hi'?'hi':'en';
 return s;
 }
 
@@ -1052,6 +1054,7 @@ if((all||keys.musicVolume)&&typeof A.setMusicVolume==='function')A.setMusicVolum
 if(TC.CommentaryAudio){
 if((all||keys.commentary)&&typeof TC.CommentaryAudio.setEnabled==='function')TC.CommentaryAudio.setEnabled(s.commentary!==false);
 if((all||keys.commentaryVolume)&&typeof TC.CommentaryAudio.setVolume==='function')TC.CommentaryAudio.setVolume(s.commentaryVolume);
+if((all||keys.commentaryLang)&&typeof TC.CommentaryAudio.setLang==='function')TC.CommentaryAudio.setLang(s.commentaryLang);
 }
 }catch(e){report(e,'audio.settings');}
 }
@@ -1142,8 +1145,8 @@ var before={};
 changed.forEach(function(k){before[k]=was[k];});
 bus.emit('settings',{keys:changed,settings:U.shallowMerge({},G.settings),before:before});
 }
-var au={sound:has(partial,'sound'),volume:has(partial,'volume'),crowdVolume:has(partial,'crowdVolume'),musicVolume:has(partial,'musicVolume'),commentary:has(partial,'commentary'),commentaryVolume:has(partial,'commentaryVolume')};
-if(au.sound||au.volume||au.crowdVolume||au.musicVolume||au.commentary||au.commentaryVolume)applyAudioSettings(au);
+var au={sound:has(partial,'sound'),volume:has(partial,'volume'),crowdVolume:has(partial,'crowdVolume'),musicVolume:has(partial,'musicVolume'),commentary:has(partial,'commentary'),commentaryVolume:has(partial,'commentaryVolume'),commentaryLang:has(partial,'commentaryLang')};
+if(au.sound||au.volume||au.crowdVolume||au.musicVolume||au.commentary||au.commentaryVolume||au.commentaryLang)applyAudioSettings(au);
 if(has(partial,'haptics')||has(partial,'hapticsStrength'))try{TC.Input.setHaptics(hapticsOn());}catch(e){}
 applyControlPrefs();
 if(has(partial,'camera'))camStyleSync();
@@ -14257,6 +14260,9 @@ var ropeSix= !!(c.catchRes&&c.catchRes.ev&&c.catchRes.ev.catch&&c.catchRes.ev.ca
 if(ropeSix&& !c.fl.boundary){
 c.fl.boundary=true;
 try{TC.UI.popup('six',{text:'ON THE ROPE',sub:'CAUGHT · A BOOT ON IT'});}catch(e){}
+if(!G.tut&&TC.CommentaryAudio&&typeof TC.CommentaryAudio.onBoundary==='function'){
+try{TC.CommentaryAudio.onBoundary(true,c.contact&&c.contact.shotName||'',(c.hit&&c.hit.stop?U.dist2(S.x,S.z,c.hit.stop.x,c.hit.stop.z):90),false);}catch(eCA){}
+}
 signal('signal_six',0.25);
 }else if(br.boundary&& !c.fl.boundary&&c.hit&&c.hit.boundary){
 if(RNS.on&& !c.replay)rnBoundary(c);

@@ -23,15 +23,15 @@ var K=TC.Stadium.kit||{};
 
 
 var META={
-lantern:{id:'lantern',name:'The Lantern Arena',short:'The Lantern',country:null,time:'night',kind:'arena',capacity:62000,premium:true,
+lantern:{id:'lantern',name:'Brabourne Stadium',short:'Brabourne',country:null,time:'night',kind:'arena',capacity:62000,premium:true,
 ambience:['big-crowd','drums','horns','pa','city'],
 pitch:{pace:0.6,spin:0.4,bounce:0.65,kind:'flat'},
 blurb:'Sixty-two thousand seats under a roof that glows like a paper lantern. You can see the light towers from the next city.'},
-highmist:{id:'highmist',name:'Highmist Meadow',short:'Highmist',country:null,time:'day',kind:'club',capacity:4000,premium:true,
+highmist:{id:'highmist',name:'University Oval',short:'University Oval',country:null,time:'day',kind:'club',capacity:4000,premium:true,
 ambience:['mountain-wind','birds','cowbells','sheep'],
 pitch:{pace:0.55,spin:0.45,bounce:0.6,kind:'green'},
 blurb:'A meadow between the mountains, with mist in the valley until eleven. A waterfall runs behind long-on.'},
-wrenfield:{id:'wrenfield',name:'Wrenfield Old Ground',short:'Wrenfield',country:null,time:'day',kind:'stadium',capacity:18000,premium:true,
+wrenfield:{id:'wrenfield',name:'St Lawrence Ground',short:'St Lawrence',country:null,time:'day',kind:'stadium',capacity:18000,premium:true,
 ambience:['birds','church-bells','pigeons'],
 pitch:{pace:0.45,spin:0.6,bounce:0.45,kind:'dry'},
 blurb:'Founded 1868. The pavilion clock strikes eleven for the first ball and has never been wrong about it. The picket fence is painted by hand, every spring.'}
@@ -780,7 +780,7 @@ fog:['#2E2848',280,1150],hemi:['#727AB8','#2A2030',0.55],sun:['#FFFFFF',1.3],amb
 clouds:null,stars:260,led:true,zing:true,crowdMax:1800,seat:'#2A2F6E',seatDark:'#1C2050',
 grass:{light:'#5EB44C',dark:'#4A9E3C',edge:'#3E8C34'},grassTint:'#F4FFF0',mow:'checker',mowWidth:7.4,mowContrast:1.25,rope:'cushion',
 cushion:{cols:['#FFB848','#141A3A','#3EE6FF','#141A3A'],len:6},screens:'black',boards:'full',exitA:170,
-nameCell:{text:'THE LANTERN ARENA',bg:'#141A3A',fg:'#FFC468',ac:'#3EE6FF'},
+nameCell:{text:'BRABOURNE STADIUM',bg:'#141A3A',fg:'#FFC468',ac:'#3EE6FF'},
 signCells:[{text:'LIGHTS: 9,000 LUX',bg:'#FFC468',fg:'#141A3A',ac:'#3EE6FF'},{text:'SEATS: 62,000',bg:'#141A3A',fg:'#FFC468'}],
 sponsors:['NIGHT OWL NOODLES','FLOODLIGHT FRIES','TWILIGHT TAXIS','MOTHWATCH SECURITY'],
 shirts:['#FFC468','#141A3A','#3EE6FF','#FFFFFF','#F4F1EA','#FF5A8C','#1E5AA8','#FFC468','#43A047','#141A3A','#F2A24A','#FFFFFF','#7A5CD0','#00ACC1']
@@ -790,7 +790,7 @@ sky:{top:'#3A86D6',mid:'#8EC4EC',horizon:'#EEF2F2',bottom:'#EEF2F2',midH:0.3,sun
 fog:['#DCE7F0',480,2100],hemi:['#E6F0FF','#5E8448',0.6],sun:['#FFF0D4',1.02],amb:['#F4F8FF',0.06],sunPos:[58,40,34],
 clouds:{count:8,top:'#FFFFFF',bottom:'#D4DEE8',warm:'#FFF6EA'},crowdMax:420,
 grass:{light:'#66B050',dark:'#539C42',edge:'#4A8A3A'},mow:'lengthwise',mowWidth:5.6,rope:'rope',screens:'wheeled',boards:'sparse',exitA:12,
-nameCell:{text:'HIGHMIST MEADOW',bg:'#2F6B4A',fg:'#F4F2EC',ac:'#D8344A'},
+nameCell:{text:'UNIVERSITY OVAL',bg:'#2F6B4A',fg:'#F4F2EC',ac:'#D8344A'},
 signCells:[{text:'PLEASE CLOSE THE GATE',bg:'#F4F2EC',fg:'#2F6B4A',ac:'#D8344A'},{text:'COWS HAVE RIGHT OF WAY',bg:'#2F6B4A',fg:'#F4F2EC'}],
 sponsors:['HIGH PASTURE CHEESE','MISTY MORNING MUESLI','CABLE CAR CARPETS','LONG WALK BOOTS'],
 shirts:['#D32F2F','#2F6B4A','#F2C230','#1E5AA8','#F4F1EA','#FF7A1A','#6A1B9A','#00897B','#FFFFFF','#C62828','#37474F','#8BC34A']
@@ -800,7 +800,7 @@ sky:{top:'#3C7FCC',mid:'#8EC0E8',horizon:'#E6EEF0',bottom:'#E6EEF0',midH:0.29,su
 fog:['#E6EEF0',230,820],hemi:['#E0EEFF','#647F44',0.6],sun:['#FFF2D8',1.02],amb:['#FFFFFF',0.05],sunPos:[44,56,40],
 clouds:{count:13,top:'#FFFFFF',bottom:'#C8D4E2',warm:'#FFF6E6'},crowdMax:900,seat:'#C8B898',seatDark:'#A89878',
 grass:{light:'#62AC4E',dark:'#4F9640',edge:'#468A38'},mow:'bands',mowWidth:6.0,mowContrast:1.15,rope:'rope',screens:'wheeled',boards:'sparse',exitA:8,
-nameCell:{text:'WRENFIELD OLD GROUND',bg:'#1E4D2B',fg:'#E8C547',ac:'#F4ECD8'},
+nameCell:{text:'ST LAWRENCE GROUND',bg:'#1E4D2B',fg:'#E8C547',ac:'#F4ECD8'},
 signCells:[{text:'EST. 1868',bg:'#F4ECD8',fg:'#1E4D2B',ac:'#8E2A2A'},{text:'MEMBERS ONLY',bg:'#1E4D2B',fg:'#F4ECD8'}],
 sponsors:['WILLOW & SONS BATMAKERS','BRAMBLEWICK JAMS','HEAVY ROLLER HIRE','LINSEED & CO.'],
 shirts:['#F4F1EA','#FFFFFF','#1E4D2B','#E8C547','#F2E6C8','#B7D3C9','#8E2A2A','#A9C4DE','#D8C08A','#14264A','#F4F1EA','#2F5B45']
