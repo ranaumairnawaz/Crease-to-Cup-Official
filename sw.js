@@ -1,4 +1,4 @@
-const CACHE_NAME = 'matchday-cricket-v12';
+const CACHE_NAME = 'matchday-cricket-v14';
 const CORE_ASSETS = [
   './',
   './assets/audio/commentary/manifest.json',
@@ -29,11 +29,7 @@ const CORE_ASSETS = [
   './assets/audio/crowd/trophy.m4a',
   './assets/audio/crowd/wicket-1.m4a',
   './assets/audio/crowd/wicket-2.m4a',
-  './assets/audio/music/level-up.m4a',
-  './assets/audio/music/lose.m4a',
   './assets/audio/music/menu-theme.m4a',
-  './assets/audio/music/wicket-sting.m4a',
-  './assets/audio/music/win.m4a',
   './assets/audio/ui/card-slide-1.m4a',
   './assets/audio/ui/card-slide-2.m4a',
   './assets/audio/ui/card-slide-3.m4a',

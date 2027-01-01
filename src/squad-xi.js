@@ -207,6 +207,15 @@ if(patch.shirtName!==undefined){
 var psn=String(patch.shirtName||'').trim().toUpperCase().slice(0,14);
 if(psn)c.shirtName=psn;else delete c.shirtName;
 }
+if(patch.look&&isObj(patch.look)){
+c.look=mergeLook(c.look,patch.look);
+if(patch.look.height!==undefined)c.heightCm=heightToCm(patch.look.height);
+}
+if(patch.heightCm!==undefined&&isFinite(Number(patch.heightCm))){
+c.heightCm=clampHeightCm(patch.heightCm);
+if(!c.look)c.look={};
+c.look.height=cmToHeight(c.heightCm);
+}
 c._edited=true;
 c._editKey=editKey||'';
 return c;
@@ -300,6 +309,13 @@ origId:String(origId||''),
 origName:String(origName||cleanName),
 updatedAt:Date.now()
 };
+if(data.look&&isObj(data.look)){
+patch.look=normalizeLook(data.look,prev&&prev.look);
+patch.heightCm=heightToCm(patch.look.height);
+}else if(prev&&isObj(prev.look)){
+patch.look=clone(prev.look);
+if(prev.heightCm!==undefined)patch.heightCm=prev.heightCm;
+}
 ps.edits[key]=patch;
 if(!playerStoreSet(ps))return null;
 syncRenameInSavedXIs(normName(prevName),normName(cleanName));
@@ -366,6 +382,10 @@ createdAt:Date.now()
 };
 if(addShirtNo!==undefined){cp.shirtNo=addShirtNo;cp._shirtSrc='custom';}
 if(addShirtName)cp.shirtName=addShirtName;
+if(data.look&&isObj(data.look)){
+cp.look=normalizeLook(data.look);
+cp.heightCm=heightToCm(cp.look.height);
+}
 ps.custom.push(cp);
 if(!playerStoreSet(ps))return null;
 return clone(cp);
@@ -410,6 +430,13 @@ updatedAt:Date.now()
 };
 if(updShirtNo!==''){updated.shirtNo=updShirtNo;updated._shirtSrc='custom';}
 if(updShirtName)updated.shirtName=updShirtName;
+if(data.look&&isObj(data.look)){
+updated.look=normalizeLook(data.look,old.look);
+updated.heightCm=heightToCm(updated.look.height);
+}else if(old.look&&isObj(old.look)){
+updated.look=clone(old.look);
+if(old.heightCm!==undefined)updated.heightCm=old.heightCm;
+}
 ps.custom[idx]=updated;
 if(!playerStoreSet(ps))return null;
 syncRenameInSavedXIs(normName(old.name),normName(cleanName));
@@ -2215,6 +2242,135 @@ catching:clampRating(fBase)
 };
 }
 
+var PE_HEIGHT_MIN=160,PE_HEIGHT_MAX=206,PE_HEIGHT_BASE=180;
+function clampHeightCm(v){
+var n=Math.round(Number(v));
+if(!isFinite(n))return PE_HEIGHT_BASE;
+return Math.max(PE_HEIGHT_MIN,Math.min(PE_HEIGHT_MAX,n));
+}
+function cmToHeight(cm){
+return Math.round(Math.max(0.88,Math.min(1.15,clampHeightCm(cm)/PE_HEIGHT_BASE))*1000)/1000;
+}
+function heightToCm(h){
+var n=Number(h);
+if(!isFinite(n)||n<=0)return PE_HEIGHT_BASE;
+return clampHeightCm(n*PE_HEIGHT_BASE);
+}
+function fmtFtIn(cm){
+var totalIn=Math.round(clampHeightCm(cm)/2.54);
+var ft=Math.floor(totalIn/12),inch=totalIn%12;
+return ft+'\''+inch+'"';
+}
+var PE_HEAD_SHAPES=[
+{k:'round',l:'ROUND'},{k:'oval',l:'OVAL'},{k:'square',l:'SQUARE'},{k:'long',l:'LONG'}
+];
+var PE_BUILDS=[
+{k:'thin',l:'SLIM'},{k:'average',l:'AVG'},{k:'tall',l:'ATHLETIC'},{k:'stocky',l:'STOCKY'},{k:'heavy',l:'HEAVY'}
+];
+var PE_SKINS=[
+['#F7DECE','Pale'],['#F3D7C2','Porcelain'],['#F1C9A5','Fair'],['#EFC1A5','Rosy'],
+['#E9BC95','Light'],['#E0AC80','Tan'],['#D49D71','Wheat'],['#C68A5E','Olive'],
+['#B47A50','Caramel'],['#A0663F','Chestnut'],['#8D5A3B','Brown'],['#744629','Umber'],
+['#5C3A26','Deep'],['#472A1B','Ebony']
+];
+var PE_HAIR_COLORS=[
+['#1A1A1A','Black'],['#3B2A1E','Dark Brown'],['#5A3A22','Medium Brown'],['#8C6A44','Sandy'],
+['#B5532A','Auburn'],['#C27543','Ginger'],['#D8B26A','Blonde'],['#6A6560','Salt & Pepper'],
+['#9C9C9C','Grey'],['#DAD6CF','Silver']
+];
+var PE_HAIR_LIST=[
+'bald','buzz','sidepart','undercut','spiky','curly','afro','bowl','curtains','mullet',
+'mohawk','receding','long','long_curly','ponytail','high_pony','low_pony','bun','top_bun',
+'sleek_bun','curly_pony','bob','fringe_bob','pixie','plait','long_braid','double_buns',
+'crown_braid','box_braids','cornrows','afro_puff','half_up','waves'
+];
+var PE_FACIAL_LIST=[
+'none','stubble','goatee','mustache','beard','boxed','long_beard','chinstrap','handlebar'
+];
+var PE_BROW_LIST=[
+'thick','thin','angry','worried','arched','thin_arch','soft_straight','rounded',
+'high_arch','feathered','short_soft','tapered'
+];
+var PE_GLASSES_LIST=[
+'none','square','round','shades','thick','aviators','sport','monocle'
+];
+var PE_ENUM_LABELS={
+none:'None',bald:'Bald / Shaved',buzz:'Buzz Cut',sidepart:'Side Part',undercut:'Undercut Fade',
+spiky:'Spiky',curly:'Short Curly',afro:'Afro',bowl:'Classic Bowl',curtains:'Curtains',
+mullet:'Mullet',mohawk:'Mohawk',receding:'Receding',long:'Long Flow',long_curly:'Long Curly',
+ponytail:'Ponytail',high_pony:'High Ponytail',low_pony:'Low Ponytail',bun:'Man Bun / Bun',
+top_bun:'Top Bun',sleek_bun:'Sleek Bun',curly_pony:'Curly Ponytail',bob:'Bob',
+fringe_bob:'Fringe Bob',pixie:'Pixie Cut',plait:'Plait',long_braid:'Long Braid',
+double_buns:'Double Buns',crown_braid:'Crown Braid',box_braids:'Box Braids',cornrows:'Cornrows',
+afro_puff:'Afro Puff',half_up:'Half Up',waves:'Waves',
+stubble:'Light Stubble',goatee:'Goatee',mustache:'Mustache',beard:'Full Beard',
+boxed:'Boxed Beard',long_beard:'Long Beard',chinstrap:'Chinstrap',handlebar:'Handlebar',
+thick:'Thick',thin:'Thin',angry:'Sharp / Intense',worried:'Soft',arched:'Arched',
+thin_arch:'Thin Arch',soft_straight:'Straight',rounded:'Rounded',high_arch:'High Arch',
+feathered:'Feathered',short_soft:'Short Soft',tapered:'Tapered'
+};
+var PE_GLASSES_LABELS={
+none:'None',square:'Square Glasses',round:'Round Glasses',shades:'Sunglasses',
+thick:'Thick Frames',aviators:'Aviators',sport:'Sport Visor',monocle:'Monocle'
+};
+function labelOfEnum(k,map){
+var src=map||PE_ENUM_LABELS;
+if(src[k])return src[k];
+return String(k||'').replace(/_/g,' ').replace(/\b\w/g,function(m){return m.toUpperCase();});
+}
+function isHex6(v){return typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v);}
+function darkenHex(hex,f){
+if(!isHex6(hex))return'#2A1C12';
+var r=Math.max(0,Math.min(255,Math.round(parseInt(hex.slice(1,3),16)*f)));
+var g=Math.max(0,Math.min(255,Math.round(parseInt(hex.slice(3,5),16)*f)));
+var b=Math.max(0,Math.min(255,Math.round(parseInt(hex.slice(5,7),16)*f)));
+return'#'+('0'+r.toString(16)).slice(-2)+('0'+g.toString(16)).slice(-2)+('0'+b.toString(16)).slice(-2);
+}
+function mergeLook(base,over){
+var out={};
+if(isObj(base))Object.keys(base).forEach(function(k){out[k]=isObj(base[k])?clone(base[k]):base[k];});
+if(isObj(over))Object.keys(over).forEach(function(k){if(over[k]!==undefined)out[k]=isObj(over[k])?clone(over[k]):over[k];});
+return out;
+}
+function normalizeLook(src,base){
+var o=mergeLook(base,src);
+var out={};
+out.skin=isHex6(o.skin)?o.skin.toUpperCase():'#C68A5E';
+out.height=cmToHeight(o.height!==undefined?heightToCm(o.height):PE_HEIGHT_BASE);
+out.build=PE_BUILDS.some(function(b){return b.k===o.build;})?o.build:'average';
+out.headShape=PE_HEAD_SHAPES.some(function(s){return s.k===o.headShape;})?o.headShape:'oval';
+var hairPool=(TC.Characters&&TC.Characters.ENUMS&&Array.isArray(TC.Characters.ENUMS.hair))?TC.Characters.ENUMS.hair:PE_HAIR_LIST;
+out.hair=hairPool.indexOf(o.hair)>=0?o.hair:'sidepart';
+out.hairColor=isHex6(o.hairColor)?o.hairColor.toUpperCase():'#1A1A1A';
+out.brows=PE_BROW_LIST.indexOf(o.brows)>=0?o.brows:'thick';
+out.browColor=isHex6(o.browColor)?o.browColor.toUpperCase():darkenHex(out.hairColor,0.68);
+out.facialHair=PE_FACIAL_LIST.indexOf(o.facialHair)>=0?o.facialHair:'none';
+out.glasses=PE_GLASSES_LIST.indexOf(o.glasses)>=0?o.glasses:'none';
+if(o.eyes&&isObj(o.eyes))out.eyes=clone(o.eyes);
+if(o.mouth)out.mouth=o.mouth;
+if(o.g==='f')out.g='f';
+if(o.fieldHeadwear)out.fieldHeadwear=o.fieldHeadwear;
+if(o.headwear)out.headwear=o.headwear;
+return out;
+}
+function resolveInitialLook(p,teamId,isAdd){
+if(!isAdd&&p){
+var base=null;
+if(TC.Characters&&typeof TC.Characters.appearanceFor==='function'){
+try{base=TC.Characters.appearanceFor(p,rawTeam(teamId)||null);}catch(e){}
+}
+var merged=mergeLook(base,p.look);
+if(p.heightCm!==undefined&&isFinite(Number(p.heightCm)))merged.height=cmToHeight(p.heightCm);
+return normalizeLook(merged);
+}
+var f=isFemaleTeamId(teamId);
+return normalizeLook({
+skin:'#C68A5E',height:1.0,build:'average',headShape:'oval',
+hair:f?'ponytail':'sidepart',hairColor:'#1A1A1A',brows:'thick',
+facialHair:'none',glasses:'none',g:f?'f':undefined
+});
+}
+
 function openPlayerEditor(opts){
 opts=opts||{};
 closePlayerEditor(true);
@@ -2252,6 +2408,7 @@ var initAutoNo=isAdd&&(TC.JerseyNumbers&&typeof TC.JerseyNumbers.pickUnused==='f
 var initHasCustomNo=!isAdd&&srcP&&srcP._shirtSrc==='custom'&&srcP.shirtNo!==undefined&&srcP.shirtNo!==null&&srcP.shirtNo!=='';
 var initShirtNo=isAdd?String(initAutoNo!==undefined&&initAutoNo!==null?initAutoNo:''):(initHasCustomNo?String(srcP.shirtNo):'');
 var initShirtName=isAdd?'':(srcP&&typeof srcP.shirtName==='string'?srcP.shirtName:'');
+var initLook=resolveInitialLook(srcP,teamId,isAdd);
 var form={
 name:isAdd?'':String(srcP.name||''),
 short:isAdd?'':origShort,
@@ -2264,8 +2421,11 @@ bat:(!isAdd&&srcP.bat==='L')?'L':'R',
 arm:initArm,
 bowlType:initBowl,
 keeper:initKeeper,
+look:initLook,
+heightCm:heightToCm(initLook.height),
 ratings:isAdd?calcPePreset('pro','batter',false,false):normalizeRatings(srcP.ratings,initRole,initBowl!=='none')
 };
+var lookPreviewTimer=null;
 var delArmed=false;
 var errMsg='';
 
@@ -2476,6 +2636,163 @@ render();
 });
 body.appendChild(h('div','rcpe-field',null,[h('label','rcpe-label',{for:'rcpe-bowl-style',text:'BOWLING STYLE'}),bowlSel]));
 
+// Section 2B: Appearance & Height (face shape, build, skin, hair, beard, brows, glasses, height)
+var lookSec=h('section','rcpe-look');
+var lookHead=h('div','rcpe-look-head',null,[
+h('h3','rcpe-look-title',{text:'APPEARANCE & HEIGHT'}),
+(function(){
+var rndB=h('button','rcpe-pbtn',{type:'button'},'RANDOM LOOK');
+rndB.addEventListener('click',function(){
+var skinPick=PE_SKINS[Math.floor(Math.random()*PE_SKINS.length)][0];
+var hairColPick=PE_HAIR_COLORS[Math.floor(Math.random()*PE_HAIR_COLORS.length)][0];
+var hairPool=form.look.g==='f'?['ponytail','high_pony','low_pony','bob','fringe_bob','long','long_curly','waves','bun','sleek_bun','curly_pony','pixie','plait','box_braids']:PE_HAIR_LIST.slice(0,16);
+var hPick=hairPool[Math.floor(Math.random()*hairPool.length)];
+var fhPick=form.look.g==='f'?'none':PE_FACIAL_LIST[Math.floor(Math.random()*PE_FACIAL_LIST.length)];
+var hsPick=PE_HEAD_SHAPES[Math.floor(Math.random()*PE_HEAD_SHAPES.length)].k;
+var bdPick=PE_BUILDS[Math.floor(Math.random()*PE_BUILDS.length)].k;
+var cmPick=168+Math.floor(Math.random()*30);
+form.heightCm=cmPick;
+form.look=mergeLook(form.look,{skin:skinPick,hairColor:hairColPick,browColor:darkenHex(hairColPick,0.68),hair:hPick,facialHair:fhPick,headShape:hsPick,build:bdPick,height:cmToHeight(cmPick)});
+sfx('ui_tap');render();
+});
+return rndB;
+})()
+]);
+lookSec.appendChild(lookHead);
+
+var lookTop=h('div','rcpe-look-top');
+var prevWrap=h('div','rcpe-look-prev');
+var prevImg=h('img','rcpe-look-img',{alt:'Player preview'});
+prevImg.style.display='none';
+var prevFallback=h('div','rcpe-look-fb',{text:'3D'});
+var prevHtBadge=h('span','rcpe-look-ht num',{text:form.heightCm+' cm \u00b7 '+fmtFtIn(form.heightCm)});
+prevWrap.appendChild(prevImg);
+prevWrap.appendChild(prevFallback);
+prevWrap.appendChild(prevHtBadge);
+function refreshLookPreview(){
+if(prevHtBadge)prevHtBadge.textContent=form.heightCm+' cm \u00b7 '+fmtFtIn(form.heightCm);
+if(lookPreviewTimer)window.clearTimeout(lookPreviewTimer);
+lookPreviewTimer=window.setTimeout(function(){
+lookPreviewTimer=null;
+var G=TC.Game||root.Game;
+if(!G||typeof G.portraitFor!=='function')return;
+try{
+var rt=rawTeam(form.teamId)||null;
+var kit=(rt&&rt.kit)?{shirt:rt.kit.shirt||'#0e2236',trousers:rt.kit.trousers||'#0b1b2b',accent:rt.kit.accent||'#2ce0d4'}:{shirt:'#0e2236',trousers:'#0b1b2b',accent:'#2ce0d4'};
+var lk=normalizeLook(form.look);
+var url=G.portraitFor(lk,{kit:kit,size:144,headwear:'none'});
+if(url){prevImg.src=url;prevImg.style.display='block';prevFallback.style.display='none';}
+}catch(e){}
+},35);
+}
+
+var lookMeta=h('div','rcpe-look-meta');
+// Height slider
+var htValEl=h('span','rcpe-look-htval num',{text:form.heightCm+' cm  ('+fmtFtIn(form.heightCm)+')'});
+var htRng=h('input','rcpe-range rcpe-range--ht',{type:'range',min:String(PE_HEIGHT_MIN),max:String(PE_HEIGHT_MAX),step:'1',value:String(form.heightCm),'aria-label':'Player height in centimeters'});
+htRng.addEventListener('input',function(){
+var cm=clampHeightCm(htRng.value);
+form.heightCm=cm;
+form.look.height=cmToHeight(cm);
+htValEl.textContent=cm+' cm  ('+fmtFtIn(cm)+')';
+refreshLookPreview();
+});
+lookMeta.appendChild(h('div','rcpe-field',null,[
+h('label','rcpe-label rcpe-label--row',null,[h('span',null,{text:'PLAYER HEIGHT'}),htValEl]),
+htRng
+]));
+
+// Face shape segmented
+var fsSeg=h('div','rcpe-seg',{role:'group','aria-label':'Face shape'});
+PE_HEAD_SHAPES.forEach(function(s){
+var b=h('button','rcpe-segbtn'+(form.look.headShape===s.k?' is-on':''),{type:'button'},s.l);
+b.addEventListener('click',function(){form.look.headShape=s.k;sfx('ui_tap');render();});
+fsSeg.appendChild(b);
+});
+lookMeta.appendChild(h('div','rcpe-field',null,[h('span','rcpe-label',{text:'FACE TYPE / SHAPE'}),fsSeg]));
+
+// Body build segmented
+var bdSeg=h('div','rcpe-seg',{role:'group','aria-label':'Body build'});
+PE_BUILDS.forEach(function(bd){
+var b=h('button','rcpe-segbtn'+(form.look.build===bd.k?' is-on':''),{type:'button'},bd.l);
+b.addEventListener('click',function(){form.look.build=bd.k;sfx('ui_tap');render();});
+bdSeg.appendChild(b);
+});
+lookMeta.appendChild(h('div','rcpe-field',null,[h('span','rcpe-label',{text:'BODY BUILD'}),bdSeg]));
+
+lookTop.appendChild(prevWrap);
+lookTop.appendChild(lookMeta);
+lookSec.appendChild(lookTop);
+
+// Skin tone swatches
+var skinRow=h('div','rcpe-swatches',{role:'group','aria-label':'Skin tone'});
+var curSkin=String(form.look.skin||'').toUpperCase();
+PE_SKINS.forEach(function(sk){
+var sw=h('button','rcpe-swatch'+(curSkin===sk[0].toUpperCase()?' is-on':''),{type:'button',title:sk[1],'aria-label':'Skin tone '+sk[1]});
+sw.style.background=sk[0];
+sw.addEventListener('click',function(){form.look.skin=sk[0];sfx('ui_tap');render();});
+skinRow.appendChild(sw);
+});
+lookSec.appendChild(h('div','rcpe-field',null,[h('span','rcpe-label',{text:'SKIN TONE'}),skinRow]));
+
+// Hair color swatches
+var hcRow=h('div','rcpe-swatches',{role:'group','aria-label':'Hair color'});
+var curHC=String(form.look.hairColor||'').toUpperCase();
+PE_HAIR_COLORS.forEach(function(hc){
+var sw=h('button','rcpe-swatch'+(curHC===hc[0].toUpperCase()?' is-on':''),{type:'button',title:hc[1],'aria-label':'Hair color '+hc[1]});
+sw.style.background=hc[0];
+sw.addEventListener('click',function(){
+form.look.hairColor=hc[0];
+form.look.browColor=darkenHex(hc[0],0.68);
+sfx('ui_tap');render();
+});
+hcRow.appendChild(sw);
+});
+lookSec.appendChild(h('div','rcpe-field',null,[h('span','rcpe-label',{text:'HAIR COLOR'}),hcRow]));
+
+// Dropdowns: Hairstyle, Facial Hair, Eyebrows, Glasses
+var lookDdGrid=h('div','rcpe-grid2');
+var hairPool=(TC.Characters&&TC.Characters.ENUMS&&Array.isArray(TC.Characters.ENUMS.hair))?TC.Characters.ENUMS.hair:PE_HAIR_LIST;
+var hairSel=h('select','rcpe-select',{id:'rcpe-hair'});
+hairPool.forEach(function(hk){
+var opt=h('option',null,{value:hk,text:labelOfEnum(hk)});
+if(hk===form.look.hair)opt.selected=true;
+hairSel.appendChild(opt);
+});
+hairSel.addEventListener('change',function(){form.look.hair=hairSel.value;sfx('ui_tap');refreshLookPreview();});
+lookDdGrid.appendChild(h('div','rcpe-field',null,[h('label','rcpe-label',{for:'rcpe-hair',text:'HAIRSTYLE'}),hairSel]));
+
+var fhSel=h('select','rcpe-select',{id:'rcpe-facial'});
+PE_FACIAL_LIST.forEach(function(fk){
+var opt=h('option',null,{value:fk,text:labelOfEnum(fk)});
+if(fk===form.look.facialHair)opt.selected=true;
+fhSel.appendChild(opt);
+});
+fhSel.addEventListener('change',function(){form.look.facialHair=fhSel.value;sfx('ui_tap');refreshLookPreview();});
+lookDdGrid.appendChild(h('div','rcpe-field',null,[h('label','rcpe-label',{for:'rcpe-facial',text:'FACIAL HAIR / BEARD'}),fhSel]));
+
+var brSel=h('select','rcpe-select',{id:'rcpe-brows'});
+PE_BROW_LIST.forEach(function(bk){
+var opt=h('option',null,{value:bk,text:labelOfEnum(bk)});
+if(bk===form.look.brows)opt.selected=true;
+brSel.appendChild(opt);
+});
+brSel.addEventListener('change',function(){form.look.brows=brSel.value;sfx('ui_tap');refreshLookPreview();});
+lookDdGrid.appendChild(h('div','rcpe-field',null,[h('label','rcpe-label',{for:'rcpe-brows',text:'EYEBROWS'}),brSel]));
+
+var glSel=h('select','rcpe-select',{id:'rcpe-glasses'});
+PE_GLASSES_LIST.forEach(function(gk){
+var opt=h('option',null,{value:gk,text:labelOfEnum(gk,PE_GLASSES_LABELS)});
+if(gk===form.look.glasses)opt.selected=true;
+glSel.appendChild(opt);
+});
+glSel.addEventListener('change',function(){form.look.glasses=glSel.value;sfx('ui_tap');refreshLookPreview();});
+lookDdGrid.appendChild(h('div','rcpe-field',null,[h('label','rcpe-label',{for:'rcpe-glasses',text:'GLASSES / SHADES'}),glSel]));
+
+lookSec.appendChild(lookDdGrid);
+body.appendChild(lookSec);
+refreshLookPreview();
+
 // Section 3: Ability Presets + 12 Ratings Sliders
 var pBar=h('div','rcpe-presets',null,[h('span','rcpe-label',{text:'ABILITY PRESETS'})]);
 var pBtns=h('div','rcpe-preset-btns');
@@ -2578,6 +2895,8 @@ arm:form.arm,
 bowlType:form.bowlType,
 keeper:form.keeper,
 role:form.role,
+look:normalizeLook(mergeLook(form.look,{height:cmToHeight(form.heightCm)})),
+heightCm:form.heightCm,
 ratings:form.ratings
 };
 var saved=null;

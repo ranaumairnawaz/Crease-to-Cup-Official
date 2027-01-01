@@ -870,10 +870,10 @@ j.tone({type:'sine',t:t,f:n[1]*3.03,a:0.002,d:0.2,amp:0.05*g,dest:bp});
 };
 
 SOUNDS.card_sweep=function(j){
-var pan=j.panner(-0.5,0.2,0.3);
-j.noise({buf:'pink',a:0.06,d:0.24,amp:0.34,bp:600,q:1.2,bpPath:[[0.12,2600],[0.3,1200]],dest:pan});
-j.tone({type:'sine',t:0.08,f:210,path:[[0.14,150]],a:0.004,d:0.16,amp:0.2});
-j.tone({type:'triangle',t:0.1,f:1046.5,a:0.003,d:0.18,amp:0.05});
+/* Soft paper/cloth broadcast slate slide */
+var pan=j.panner(-0.45,0.2,0.22);
+j.noise({buf:'pink',a:0.035,d:0.16,amp:0.28,bp:720,q:1.1,bpPath:[[0.09,1850],[0.2,920]],dest:pan});
+j.noise({buf:'brown',a:0.02,d:0.14,amp:0.16,lp:420,dest:pan});
 };
 
 
@@ -959,13 +959,15 @@ if(b)j.sample({buffer:b,rate:R(0.86,0.92),a:up,hold:hold,d:1.0,amp:0.8*amp,dest:
 j.noise({buf:'clap',t:up*0.4,a:up*0.6,hold:hold,d:1.0,amp:0.1*P*(1.3-0.6*S),hp:1100,lp:5200});
 };
 SOUNDS.six_horn=function(j){
-/* Realistic stadium crowd roar swell + warm low brass blast instead of buzzing cartoon synth horn */
+/* Authentic stadium crowd eruption + clap wave + subtle warm low air horn */
 var b=j.crowdReady(['cheer1','cheer0']);
-if(b)j.sample({buffer:b,rate:R(0.95,1.03),a:0.04,hold:0.5,d:0.9,amp:0.62,lp:2800});
-j.noise({buf:'clap',a:0.12,hold:0.45,d:0.7,amp:0.32,hp:1000,lp:5200});
-var lp=j.filter('lowpass',1150,0.8);
-j.tone({type:'sawtooth',f:196,path:[[0.04,198]],t:0.02,a:0.045,hold:0.32,d:0.22,amp:0.06,dest:lp});
-j.tone({type:'sawtooth',f:293.66,t:0.02,a:0.05,hold:0.3,d:0.24,amp:0.045,dest:lp});
+if(b)j.sample({buffer:b,rate:R(0.96,1.03),a:0.03,hold:0.65,d:1.0,amp:0.74,lp:3100});
+j.noise({buf:'clap',a:0.08,hold:0.55,d:0.85,amp:0.38,hp:950,lp:5200});
+j.tone({type:'sine',f:92,path:[[0.22,62]],a:0.003,d:0.32,amp:0.24});
+j.noise({buf:'brown',a:0.003,d:0.26,amp:0.22,lp:320});
+var bp=j.filter('lowpass',740,0.7);
+j.tone({type:'sawtooth',f:146.83,t:0.04,a:0.07,hold:0.34,d:0.28,amp:0.032,dest:bp});
+j.tone({type:'sawtooth',f:220.0,t:0.04,a:0.07,hold:0.32,d:0.3,amp:0.022,dest:bp});
 };
 SOUNDS.fireworks=function(j,o){
 var n=o.intensity>0.75?4:3;
@@ -979,33 +981,38 @@ j.noise({buf:'crackle',t:t+0.12+R(0,0.08),a:0.02,hold:0.2,d:0.65,amp:0.34*I,hp:1
 };
 
 SOUNDS.wicket_sting=function(j){
-/* Restrained broadcast tension drum hit + subtle low chord */
-j.tone({type:'sine',f:92,path:[[0.26,56]],a:0.002,d:0.36,amp:0.46});
-j.noise({buf:'brown',a:0.001,d:0.22,amp:0.36,lp:280});
-var f1=j.filter('lowpass',780,0.8,undefined,[[0.45,320]]);
-[146.83,174.61,220.0].forEach(function(f){
-j.tone({type:'triangle',t:0.01,f:f,a:0.02,hold:0.14,d:0.46,amp:0.09,dest:f1});
-});
-j.noise({buf:'pink',t:0.01,a:0.08,hold:0.2,d:0.55,amp:0.16,bp:900,q:0.9});
+/* Realistic broadcast OUT moment: deep stadium drum thump + timber echo + crowd surge */
+var w=j.crowdReady(['cheer1','cheer0','ooh0']);
+if(w)j.sample({buffer:w,rate:R(0.95,1.02),a:0.015,hold:0.42,d:0.85,amp:0.48,lp:2600});
+j.noise({buf:'clap',t:0.04,a:0.06,hold:0.32,d:0.65,amp:0.24,hp:1000,lp:4800});
+j.tone({type:'sine',f:98,path:[[0.24,48]],a:0.002,d:0.38,amp:0.5});
+j.noise({buf:'brown',a:0.001,d:0.26,amp:0.44,lp:260});
+j.noise({buf:'pink',t:0.004,a:0.002,d:0.085,amp:0.24,bp:860,q:2.1});
+var lp=j.filter('lowpass',520,0.7);
+j.tone({type:'triangle',t:0.02,f:110,a:0.015,hold:0.18,d:0.48,amp:0.09,dest:lp});
+j.tone({type:'triangle',t:0.02,f:164.81,a:0.015,hold:0.16,d:0.46,amp:0.06,dest:lp});
 };
 SOUNDS.win=function(j){
-/* Warm stadium applause + dignified broadcast brass fifth (no cartoon arpeggio) */
+/* Realistic stadium victory roar + sustained applause + dignified timpani roll */
 var b=j.crowdReady(['cheer0','cheer1']);
-if(b)j.sample({buffer:b,rate:R(0.96,1.02),a:0.08,hold:0.75,d:1.1,amp:0.65,lp:2900});
-j.noise({buf:'clap',a:0.15,hold:0.8,d:1.0,amp:0.34,hp:950,lp:5400});
-var lp=j.filter('lowpass',1400,0.7);
-[261.63,392.0,523.25].forEach(function(f,i){
-j.tone({type:'triangle',t:i*0.08,f:f,a:0.025,hold:0.36,d:0.78,amp:0.11-i*0.015,dest:lp});
+if(b)j.sample({buffer:b,rate:R(0.97,1.03),a:0.04,hold:1.15,d:1.4,amp:0.78,lp:3200});
+j.noise({buf:'clap',a:0.1,hold:1.0,d:1.25,amp:0.42,hp:950,lp:5400});
+j.tone({type:'sine',f:82,path:[[0.2,52]],a:0.003,d:0.42,amp:0.34});
+j.tone({type:'sine',t:0.16,f:98,path:[[0.28,58]],a:0.003,d:0.56,amp:0.38});
+j.noise({buf:'brown',t:0.16,a:0.004,d:0.44,amp:0.28,lp:290});
+var lp=j.filter('lowpass',860,0.65);
+[196.0,293.66].forEach(function(f,i){
+j.tone({type:'triangle',t:0.16+i*0.04,f:f,a:0.05,hold:0.45,d:0.95,amp:0.075-i*0.015,dest:lp});
 });
 };
 SOUNDS.lose=function(j){
-/* Restrained low crowd sigh + muted minor swell (no sad-trombone wah-wah!) */
+/* Authentic subdued crowd groan + respectful scatter of applause + deep drum fade */
 var g=j.crowdReady(['groan0','groan1','ooh0']);
-if(g)j.sample({buffer:g,rate:R(0.94,1.0),a:0.06,hold:0.45,d:0.9,amp:0.58,lp:1900});
-var lp=j.filter('lowpass',620,0.7);
-[164.81,196.0].forEach(function(f){
-j.tone({type:'triangle',t:0.04,f:f,a:0.06,hold:0.3,d:0.8,amp:0.09,dest:lp});
-});
+if(g)j.sample({buffer:g,rate:R(0.93,0.99),a:0.05,hold:0.55,d:1.1,amp:0.68,lp:1850});
+j.noise({buf:'clap',t:0.25,a:0.18,hold:0.4,d:0.9,amp:0.14,hp:950,lp:3600});
+j.tone({type:'sine',f:78,path:[[0.4,44]],a:0.01,d:0.75,amp:0.26});
+var lp=j.filter('lowpass',420,0.6);
+j.tone({type:'triangle',t:0.05,f:110,a:0.08,hold:0.35,d:0.9,amp:0.06,dest:lp});
 };
 SOUNDS.ui_tap=function(j){
 /* Crisp, subtle tactile broadcast UI tick */
@@ -1094,10 +1101,11 @@ j.tone({type:'sine',f:210,path:[[0.06,150]],a:0.002,d:0.06,amp:0.18*I});
 };
 
 SOUNDS.replay_wipe=function(j){
+/* Clean broadcast camera-whoosh transition (no arcade sine bell) */
 var pan=j.panner(-0.6,0.6,0.22);
-j.noise({buf:'pink',a:0.04,d:0.16,amp:0.4,bp:900,q:1,bpPath:[[0.1,3400],[0.22,1600]],dest:pan});
-j.tone({type:'sine',t:0.12,f:1046.5,a:0.002,d:0.16,amp:0.07});
-j.tone({type:'sine',t:0.12,f:1568,a:0.002,d:0.1,amp:0.035});
+j.noise({buf:'pink',a:0.035,d:0.16,amp:0.36,bp:760,q:0.9,bpPath:[[0.1,2400],[0.22,1100]],dest:pan});
+j.noise({buf:'brown',a:0.025,d:0.14,amp:0.22,lp:420,dest:pan});
+j.tone({type:'sine',t:0.06,f:110,path:[[0.12,68]],a:0.004,d:0.12,amp:0.12});
 };
 
 SOUNDS.whistle_up=function(j){
@@ -1254,107 +1262,92 @@ j.tone({type:'sawtooth',t:t,f:f,path:[[d*0.3,f*1.12],[d,f*0.82]],a:0.012,hold:d*
 
 
 SOUNDS.coin_tick=function(j){
-/* Subtle metallic tick instead of arcade coin chime */
-j.noise({buf:'white',a:0.00015,d:0.006,amp:0.2,bp:3200,q:4.5});
-j.tone({type:'sine',f:1680,a:0.0005,d:0.022,amp:0.08});
+/* Crisp subtle metallic counter tick */
+j.noise({buf:'white',a:0.00015,d:0.005,amp:0.22,bp:2900,q:3.8});
+j.noise({buf:'pink',a:0.0002,d:0.007,amp:0.14,bp:1200,q:2.4});
 };
 
 SOUNDS.star_pop=function(j){
-/* Clean soft harmonic confirm chime instead of cartoon bubble pop */
-j.tone({type:'triangle',f:587.33,a:0.003,d:0.18,amp:0.14});
-j.tone({type:'sine',t:0.04,f:880,a:0.003,d:0.22,amp:0.12});
-j.noise({buf:'white',a:0.0002,d:0.004,amp:0.08,bp:2800,q:2.5});
+/* Tactile scoreboard notch click (no cartoon pop) */
+j.noise({buf:'pink',a:0.0004,d:0.016,amp:0.32,bp:1100,q:2.0});
+j.noise({buf:'white',a:0.0002,d:0.006,amp:0.18,bp:2800,q:2.8});
+j.tone({type:'sine',f:280,path:[[0.028,195]],a:0.001,d:0.038,amp:0.12});
 };
 
 SOUNDS.level_up=function(j){
-var run=[392,523.25,659.25,783.99,1046.5],step=0.065,i;
-for(i=0;i<run.length;i++){
-j.tone({type:'triangle',t:i*step,f:run[i],a:0.003,d:0.2,amp:0.16});
-j.tone({type:'square',t:i*step,f:run[i],a:0.003,d:0.12,amp:0.035});
-}
-var t=run.length*step,chord=[523.25,659.25,783.99,1046.5];
-for(i=0;i<chord.length;i++){
-j.tone({type:'triangle',t:t,f:chord[i],a:0.012,hold:0.35,d:0.75,amp:0.1-i*0.012,vib:{rate:6,depth:chord[i]*0.006}});
-}
-j.tone({type:'sine',t:t,f:2093,a:0.01,hold:0.2,d:0.8,amp:0.05,vib:{rate:7,depth:12}});
-j.tone({type:'sine',t:t,f:130.81,a:0.005,d:0.55,amp:0.3});
-j.noise({buf:'white',t:t-0.05,a:0.05,d:0.6,amp:0.08,bp:6000,q:0.8,bpPath:[[0.6,9000]]});
+/* Realistic stadium milestone applause + warm double timpani hit (no arcade arpeggio) */
+var b=j.crowdReady(['cheer0','cheer1']);
+if(b)j.sample({buffer:b,rate:R(0.97,1.03),a:0.05,hold:0.55,d:0.9,amp:0.46,lp:2600});
+j.noise({buf:'clap',a:0.08,hold:0.5,d:0.85,amp:0.3,hp:950,lp:5000});
+j.tone({type:'sine',f:92,path:[[0.18,60]],a:0.003,d:0.28,amp:0.32});
+j.tone({type:'sine',t:0.14,f:123.5,path:[[0.26,74]],a:0.003,d:0.42,amp:0.34});
+j.noise({buf:'brown',t:0.14,a:0.003,d:0.3,amp:0.24,lp:300});
+var lp=j.filter('lowpass',720,0.7);
+j.tone({type:'triangle',t:0.14,f:246.94,a:0.02,hold:0.22,d:0.58,amp:0.055,dest:lp});
 };
 
 SOUNDS.bag_shake=function(j){
+/* Realistic canvas kitbag shuffle and leather gear rustle */
 for(var i=0;i<3;i++){
 var t=i*0.11+R(0,0.015);
-j.noise({buf:'pink',t:t,a:0.01,d:0.07,amp:0.5,bp:R(1100,1600),q:1.1});
-j.noise({buf:'brown',t:t,a:0.004,d:0.05,amp:0.4,lp:400});
-for(var c=0;c<3;c++){
-j.noise({buf:'white',t:t+R(0.01,0.06),a:0.0004,d:R(0.008,0.02),amp:R(0.12,0.24),bp:R(2500,4500),q:6});
-}
+j.noise({buf:'pink',t:t,a:0.012,d:0.075,amp:0.46,bp:R(780,1200),q:1.0});
+j.noise({buf:'brown',t:t,a:0.006,d:0.06,amp:0.42,lp:360});
+j.noise({buf:'white',t:t+R(0.01,0.045),a:0.001,d:0.022,amp:0.12,bp:R(1900,2900),q:3.0});
 }
 };
 
 SOUNDS.bag_burst=function(j){
-j.noise({buf:'white',a:0.0008,d:0.25,amp:0.5,lp:7000,lpPath:[[0.25,700]]});
-j.tone({type:'sine',f:180,path:[[0.12,60]],a:0.002,d:0.2,amp:0.5});
-j.noise({buf:'crackle',t:0.06,a:0.01,d:0.45,amp:0.28,hp:2500});
-[1046.5,1318.5,1568].forEach(function(f,i){
-j.tone({type:'triangle',t:0.08+i*0.045,f:f,a:0.003,d:0.35,amp:0.1});
-});
+/* Realistic kitbag zipper open + soft leather thud (no arcade sparkle burst) */
+j.noise({buf:'pink',a:0.004,d:0.18,amp:0.46,bp:1400,q:1.2,bpPath:[[0.16,2800]]});
+j.noise({buf:'brown',a:0.003,d:0.14,amp:0.44,lp:420});
+j.tone({type:'sine',f:112,path:[[0.09,54]],a:0.002,d:0.14,amp:0.34});
 };
 
 SOUNDS.reveal_common=function(j){
-j.tone({type:'sine',f:659.25,a:0.003,d:0.35,amp:0.3});
-j.tone({type:'sine',f:1318.5,a:0.002,d:0.16,amp:0.08});
-j.noise({buf:'white',a:0.0005,d:0.01,amp:0.06,hp:3000});
+/* Subtle tactile card snap */
+j.noise({buf:'pink',a:0.0006,d:0.028,amp:0.34,bp:980,q:1.6});
+j.noise({buf:'white',a:0.0003,d:0.01,amp:0.16,bp:2400,q:2.2});
+j.tone({type:'sine',f:165,path:[[0.04,108]],a:0.001,d:0.05,amp:0.14});
 };
 SOUNDS.reveal_rare=function(j){
-[[0,659.25],[0.09,987.77]].forEach(function(n){
-j.tone({type:'sine',t:n[0],f:n[1],a:0.003,d:0.5,amp:0.25});
-j.tone({type:'sine',t:n[0],f:n[1]*2.76,a:0.002,d:0.18,amp:0.05});
-j.tone({type:'triangle',t:n[0],f:n[1]/2,a:0.004,d:0.3,amp:0.08});
-});
-j.noise({buf:'white',t:0.08,a:0.02,d:0.35,amp:0.05,bp:7000,q:1});
+/* Crisp weighted card snap + soft muted low drum pulse */
+j.noise({buf:'pink',a:0.0006,d:0.036,amp:0.38,bp:920,q:1.4});
+j.tone({type:'sine',f:132,path:[[0.12,72]],a:0.002,d:0.18,amp:0.28});
+j.noise({buf:'brown',a:0.002,d:0.1,amp:0.24,lp:360});
 };
 SOUNDS.reveal_epic=function(j){
-j.noise({buf:'pink',a:0.22,d:0.1,amp:0.22,bp:900,q:0.7,bpPath:[[0.26,3600]]});
-var notes=[587.33,739.99,880,1174.66],T=0.24;
-for(var i=0;i<notes.length;i++){
-j.tone({type:'triangle',t:T+i*0.07,f:notes[i],a:0.003,d:0.6,amp:0.14});
-j.tone({type:'sine',t:T+i*0.07,f:notes[i]*2,a:0.002,d:0.25,amp:0.04});
-}
-j.tone({type:'sine',t:T,f:146.83,a:0.005,d:0.6,amp:0.3});
-j.noise({buf:'white',t:T,a:0.02,d:0.7,amp:0.06,bp:8000,q:0.8});
+/* Broadcast reveal swell + warm low drum + light stadium clap */
+j.noise({buf:'pink',a:0.14,d:0.12,amp:0.22,bp:680,q:0.8,bpPath:[[0.2,1800]]});
+j.tone({type:'sine',t:0.16,f:110,path:[[0.24,58]],a:0.003,d:0.38,amp:0.38});
+j.noise({buf:'brown',t:0.16,a:0.003,d:0.24,amp:0.3,lp:320});
+j.noise({buf:'clap',t:0.18,a:0.05,hold:0.2,d:0.55,amp:0.22,hp:950,lp:4600});
 };
 
 SOUNDS.reveal_legendary=function(j){
-var T=0.55,i;
-j.noise({buf:'pink',a:0.5,d:0.08,amp:0.3,bp:500,q:0.8,bpPath:[[0.55,5200]]});
-var rlp=j.filter('lowpass',2600,0.8);
-j.tone({type:'sawtooth',f:220,path:[[0.55,880]],a:0.45,d:0.08,amp:0.05,dest:rlp});
-j.tone({type:'sine',t:T,f:77.78,path:[[0.5,58]],a:0.004,d:0.9,amp:0.42});
-j.noise({buf:'brown',t:T,a:0.003,d:0.5,amp:0.3,lp:300});
-var chord=[311.13,392,466.16,622.25,783.99];
-for(i=0;i<chord.length;i++){
-j.tone({type:'triangle',t:T,f:chord[i],a:0.004,hold:0.45,d:1.2,amp:0.085,vib:{rate:5.5,depth:chord[i]*0.005}});
-}
-var bells=[1244.5,1567.98,1864.66,2489];
-for(i=0;i<bells.length;i++)j.tone({type:'sine',t:T+i*0.03,f:bells[i],a:0.002,d:1.0,amp:0.05});
-var ah=j.filter('lowpass',2400,0.7),vow=j.filter('bandpass',900,1.5,ah);
-[311.13,466.16,622.25].forEach(function(f){
-j.tone({type:'sawtooth',t:T,f:f,a:0.12,hold:0.6,d:1.0,amp:0.05,detune:R(-9,9),dest:vow});
+/* Stadium championship reveal: crowd cheer lift + double timpani + applause */
+var b=j.crowdReady(['cheer1','cheer0']);
+if(b)j.sample({buffer:b,t:0.28,rate:R(0.96,1.02),a:0.06,hold:0.65,d:1.0,amp:0.56,lp:2900});
+j.noise({buf:'pink',a:0.26,d:0.08,amp:0.24,bp:480,q:0.8,bpPath:[[0.3,2200]]});
+j.tone({type:'sine',t:0.28,f:88,path:[[0.34,48]],a:0.004,d:0.58,amp:0.46});
+j.noise({buf:'brown',t:0.28,a:0.004,d:0.42,amp:0.34,lp:280});
+j.noise({buf:'clap',t:0.32,a:0.08,hold:0.55,d:0.95,amp:0.34,hp:950,lp:5200});
+var lp=j.filter('lowpass',780,0.65);
+[196.0,293.66].forEach(function(f){
+j.tone({type:'triangle',t:0.3,f:f,a:0.05,hold:0.38,d:0.85,amp:0.065,dest:lp});
 });
-for(i=0;i<8;i++)j.tone({type:'sine',t:T+0.05+i*0.045,f:3951*Math.pow(0.917,i),a:0.002,d:0.25,amp:0.045});
-j.noise({buf:'crackle',t:T+0.05,a:0.02,hold:0.3,d:0.9,amp:0.18,hp:3000});
 };
 
 SOUNDS.ui_toggle=function(j){
-j.noise({buf:'white',a:0.0002,d:0.004,amp:0.2,hp:3500});
-j.tone({type:'sine',f:1400,path:[[0.025,2000]],a:0.0008,d:0.03,amp:0.2});
-j.tone({type:'triangle',t:0.035,f:2400,a:0.0006,d:0.02,amp:0.08});
+/* Crisp physical switch click (no chirp) */
+j.noise({buf:'white',a:0.00015,d:0.005,amp:0.26,bp:2200,q:2.4});
+j.noise({buf:'pink',a:0.00025,d:0.01,amp:0.2,bp:820,q:2.0});
+j.tone({type:'sine',f:240,path:[[0.015,150]],a:0.0008,d:0.018,amp:0.1});
 };
 
 SOUNDS.wait_tick=function(j){
-j.tone({type:'sine',f:1760,path:[[0.015,1500]],a:0.0005,d:0.025,amp:0.2});
-j.noise({buf:'white',a:0.0003,d:0.012,amp:0.12,bp:2800,q:4});
+/* Soft mechanical broadcast clock tick */
+j.noise({buf:'white',a:0.0002,d:0.006,amp:0.18,bp:2100,q:3.4});
+j.noise({buf:'pink',a:0.0003,d:0.01,amp:0.14,bp:760,q:2.5});
 };
 
 
@@ -1371,52 +1364,49 @@ j.noise({buf:'brown',t:0.04,a:0.003,d:0.1,amp:0.36*I,lp:760});
 };
 
 SOUNDS.eye_up=function(j){
-[[0,880],[0.055,1108.73],[0.11,1318.51]].forEach(function(n,i){
-j.tone({type:'sine',t:n[0],f:n[1],a:0.003,d:0.2+i*0.07,amp:0.2});
-j.tone({type:'triangle',t:n[0],f:n[1]*2,a:0.002,d:0.07,amp:0.045});
-});
-j.tone({type:'sine',t:0.11,f:2637,a:0.004,d:0.3,amp:0.05});
+/* Subtle confident bat tap & breath cue instead of rising triad chime */
+j.noise({buf:'pink',a:0.0005,d:0.022,amp:0.34,bp:820,q:2.0});
+j.tone({type:'sine',f:210,path:[[0.03,140]],a:0.001,d:0.036,amp:0.22});
+j.noise({buf:'pink',t:0.09,a:0.0005,d:0.02,amp:0.26,bp:940,q:2.0});
+j.tone({type:'sine',t:0.09,f:245,path:[[0.028,162]],a:0.001,d:0.032,amp:0.16});
 };
 
 SOUNDS.rhythm_tick=function(j){
-j.tone({type:'sine',f:1318.51,path:[[0.05,1300]],a:0.0008,d:0.09,amp:0.26});
-j.tone({type:'triangle',f:2637,a:0.0006,d:0.035,amp:0.07});
-j.noise({buf:'white',a:0.0003,d:0.006,amp:0.08,bp:3200,q:3});
+/* Crisp wooden stump/bat rhythm click (no sine ping) */
+j.noise({buf:'white',a:0.0002,d:0.006,amp:0.22,bp:2200,q:3.0});
+j.noise({buf:'pink',a:0.0004,d:0.014,amp:0.24,bp:860,q:2.6});
+j.tone({type:'sine',f:320,path:[[0.018,210]],a:0.0008,d:0.02,amp:0.1});
 };
 
 
 SOUNDS.callout=function(j){
-var k=R(0.985,1.015),g=R(0.085,0.11);
-j.tone({type:'triangle',f:520*k,path:[[0.06,470*k]],a:0.0015,d:0.07,amp:0.3});
-j.noise({buf:'white',a:0.0005,d:0.03,amp:0.2,bp:900,q:2});
-[[0.03,1046.5],[0.03+g,1567.98]].forEach(function(n){
-j.tone({type:'sine',t:n[0],f:n[1]*k,a:0.002,d:0.22,amp:0.17});
-j.tone({type:'triangle',t:n[0],f:n[1]*2*k,a:0.002,d:0.06,amp:0.035});
-});
+/* Subtle broadcast scoreboard lower-third tick (no cartoon ding-dong) */
+j.noise({buf:'pink',a:0.001,d:0.024,amp:0.28,bp:920,q:1.8});
+j.noise({buf:'white',a:0.0004,d:0.01,amp:0.14,bp:2200,q:2.4});
+j.tone({type:'sine',t:0.01,f:180,path:[[0.05,126]],a:0.002,d:0.075,amp:0.14});
 };
 
 SOUNDS.tutorial_ok=function(j){
-[[0,783.99],[0.09,1174.66]].forEach(function(n){
-j.tone({type:'sine',t:n[0],f:n[1],a:0.002,d:0.28,amp:0.24});
-j.tone({type:'triangle',t:n[0],f:n[1]*2,a:0.002,d:0.1,amp:0.05});
-});
+/* Warm wooden confirmation tap + soft click */
+j.noise({buf:'pink',a:0.0004,d:0.022,amp:0.32,bp:880,q:2.2});
+j.tone({type:'sine',f:260,path:[[0.04,175]],a:0.001,d:0.055,amp:0.18});
+j.noise({buf:'white',t:0.05,a:0.0003,d:0.008,amp:0.14,bp:2500,q:2.6});
 };
 
 
 
 
 SOUNDS.focus_on=function(j){
-j.noise({buf:'pink',a:0.03,d:0.5,amp:0.55,bp:2800,q:1.1,bpPath:[[0.5,520]]});
-j.tone({type:'sine',f:784,path:[[0.42,196]],a:0.012,d:0.44,amp:0.2});
-j.tone({type:'triangle',f:392,path:[[0.42,98]],a:0.012,d:0.48,amp:0.15});
-j.tone({type:'sine',t:0.02,f:64,path:[[0.45,41]],a:0.004,d:0.55,amp:0.2});
-j.tone({type:'sine',t:0.01,f:1568,a:0.03,d:0.4,amp:0.05,vib:{rate:8.5,depth:16}});
+/* Realistic deep stadium hush / air-pressure drop (no sci-fi laser sweep) */
+j.noise({buf:'brown',a:0.04,d:0.42,amp:0.42,lp:420,lpPath:[[0.4,190]]});
+j.noise({buf:'pink',a:0.03,d:0.36,amp:0.24,bp:900,q:0.7,bpPath:[[0.35,340]]});
+j.tone({type:'sine',t:0.01,f:68,path:[[0.38,44]],a:0.006,d:0.44,amp:0.22});
 };
 
 SOUNDS.focus_off=function(j){
-j.noise({buf:'pink',a:0.08,d:0.18,amp:0.5,bp:700,q:1.1,bpPath:[[0.3,3000]]});
-j.tone({type:'sine',f:330,path:[[0.26,990]],a:0.05,d:0.2,amp:0.18});
-j.tone({type:'triangle',t:0.2,f:1318.5,a:0.002,d:0.09,amp:0.07});
+/* Realistic stadium ambience exhale / release (no synth chirp up) */
+j.noise({buf:'pink',a:0.05,d:0.22,amp:0.26,bp:480,q:0.8,bpPath:[[0.22,1250]]});
+j.noise({buf:'brown',a:0.04,d:0.2,amp:0.18,lp:360});
 };
 
 
@@ -1972,14 +1962,7 @@ coin_tick:{group:'ui',files:[['ui/coins-small',0.84]],cap:3},
 page_flip:{group:'ui',files:[['ui/page-1',1.02],['ui/page-2',1.57],['ui/page-3',1.43]],cap:2},
 card_sweep:{group:'ui',files:CARD_SLIDES,cap:1},
 ui_whoosh:{group:'ui',files:CARD_SLIDES,cap:1,only:true},
-ui_swish:{group:'ui',files:CARD_SLIDES,cap:1,only:true},
-
-
-
-win:{group:'music',files:[['music/win',1.74]],cap:1},
-lose:{group:'music',files:[['music/lose',1.14]],cap:1},
-wicket_sting:{group:'music',files:[['music/wicket-sting',0.72]],cap:1},
-level_up:{group:'music',files:[['music/level-up',1.04]],cap:1}
+ui_swish:{group:'ui',files:CARD_SLIDES,cap:1,only:true}
 };
 
 

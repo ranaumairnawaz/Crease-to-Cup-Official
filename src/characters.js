@@ -562,16 +562,17 @@ n.setXYZ(i,_v.x,_v.y,_v.z);
 function faceLayout(a){
 var hs=headShape(a.headShape);
 var es=clamp(a.eyes&&a.eyes.size!==undefined?a.eyes.size:1,0.8,1.25);
-var R=0.0435*es*Math.sqrt(hs.rx/0.126);
-var ex=R*1.42;
-var ey=hs.cy-0.002;
-var ez=surfaceZ(hs,ex-R*0.5,ey)-R*0.42;
+/* Realistic athletic eye scale & interpupillary spacing (replaces oversized cartoon eyes) */
+var R=0.029*es*Math.sqrt(hs.rx/0.126);
+var ex=R*1.78;
+var ey=hs.cy+0.003;
+var ez=surfaceZ(hs,ex-R*0.42,ey)-R*0.56;
 var chinY=hs.cy-hs.ry*(1-hs.taper);
-var mouthY=lerp(ey,chinY,0.65);
+var mouthY=lerp(ey,chinY,0.66);
 return{
 hs:hs,R:R,ex:ex,ey:ey,ez:ez,chinY:chinY,
-browY:ey+R*1.2+0.012,
-noseY:lerp(ey,mouthY,0.5),
+browY:ey+R*1.28+0.016,
+noseY:lerp(ey,mouthY,0.52),
 mouthY:mouthY
 };
 }
@@ -917,11 +918,11 @@ b.add(surfaceSeg(hs,[fx,fy],[fx+s*0.0035,fy+0.0075],T*0.38,bb.d,0.0045),fc,{flat
 }
 return;
 }
-var yi=y0-Math.tan(tilt)*0.034,ym=y0+bb.arch,yo=y0-0.009+Math.tan(tilt)*0.012;
+var yi=y0-Math.tan(tilt)*0.02,ym=y0+bb.arch*0.85,yo=y0-0.005+Math.tan(tilt)*0.012;
 
-var bd=bb.d||0.018,bl=bb.d?0.004:0.005;
-b.add(surfaceSeg(hs,[xi,yi],[xm,ym],bb.t*bt,bd,bl),bc,{flat:true});
-b.add(surfaceSeg(hs,[xm,ym],[xo,yo],bb.t*bt*0.86,bd,bl),bc,{flat:true});
+var bd=bb.d||0.014,bl=bb.d?0.0036:0.0042;
+b.add(surfaceSeg(hs,[xi,yi],[xm,ym],bb.t*bt*0.82,bd,bl),bc,{flat:true});
+b.add(surfaceSeg(hs,[xm,ym],[xo,yo],bb.t*bt*0.7,bd,bl),bc,{flat:true});
 });
 var m=a.mouth;
 if(expr==='happy')m='smirk_small';
@@ -2351,7 +2352,7 @@ if(avi)fc='#C9A24A';
 [-1,1].forEach(function(s){
 var cx=s*L.ex;
 if(type==='round'){
-b.add(new THREE.TorusGeometry(R*(helm?1.08:1.18),0.0034,4,20),fc,{p:[cx,cy+(helm?R*0.06:0),zF]});
+b.add(new THREE.TorusGeometry(R*(helm?1.04:1.1),0.0027,4,20),fc,{p:[cx,cy+(helm?R*0.04:0),zF]});
 }else if(avi){
 
 
@@ -2613,9 +2614,10 @@ return(fh==='beard'||fh==='long_beard')?0.011:fh==='boxed'?0.0095:
 
 
 var RIG={
-hipsY:0.98,spineY:0.05,chestY:0.10,neckY:0.342,headY:0.0,headScale:1.13,
-shoulderX:0.184,shoulderY:0.30,upperArm:0.31,lowerArm:0.265,fist:0.048,
-hipX:0.085,hipY: -0.06,upperLeg:0.435,lowerLeg:0.385,ankle:0.10
+/* Realistic adult cricketer proportions (~1:7.4 head-to-body ratio, leg sum = 0.98 = hipsY) */
+hipsY:0.98,spineY:0.05,chestY:0.10,neckY:0.338,headY:0.0,headScale:0.95,
+shoulderX:0.194,shoulderY:0.30,upperArm:0.31,lowerArm:0.27,fist:0.048,
+hipX:0.088,hipY:-0.055,upperLeg:0.445,lowerLeg:0.39,ankle:0.09
 };
 var BUILDS={
 thin:{w:0.86,limb:0.84,belly:0.96},
@@ -3836,12 +3838,12 @@ return m;
 }
 function bodyMaterial(){
 var L=litCache();
-if(!L.mat)L.mat=litMaterial({vertexColors:true,roughness:0.56,metalness:0.02},'body');
+if(!L.mat)L.mat=litMaterial({vertexColors:true,roughness:0.66,metalness:0.0},'body');
 return L.mat;
 }
 function clothMaterial(){
 var L=litCache();
-if(!L.clothMat)L.clothMat=litMaterial({vertexColors:true,roughness:0.86,metalness:0.0},'cloth');
+if(!L.clothMat)L.clothMat=litMaterial({vertexColors:true,roughness:0.92,metalness:0.0},'cloth');
 return L.clothMat;
 }
 function leatherMaterial(){
@@ -7140,7 +7142,7 @@ var d=DEFAULT_APPEARANCE,e=src.eyes||{},de=d.eyes;
 var hc=isHex(src.hairColor)?src.hairColor:d.hairColor;
 var out={
 skin:isHex(src.skin)?src.skin:d.skin,
-height:num(src.height,0.9,1.12,src.build==='tall'?1.07:d.height),
+height:num(src.height,0.88,1.15,src.build==='tall'?1.07:d.height),
 build:oneOf(src.build,ENUMS.build,d.build),
 headShape:oneOf(src.headShape,ENUMS.headShape,d.headShape),
 hair:oneOf(src.hair,ENUMS.hair,d.hair),
